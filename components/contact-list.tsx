@@ -1,7 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
-import { whatsappGreeting } from "@/components/whatsapp-fab";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappGreeting, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** The three direct ways to reach the practice, as large tappable rows. */

@@ -6,7 +6,6 @@ import { ExampleApproaches } from "@/components/example-approaches";
 import { FabGate } from "@/components/fab-gate";
 import { Faq } from "@/components/faq";
 import { HowWeWork } from "@/components/how-we-work";
-import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { JsonLd } from "@/components/json-ld";
 import { LatestPosts } from "@/components/latest-posts";
 import { Drift } from "@/components/motion/drift";
@@ -20,9 +19,9 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { RequestBand } from "@/components/request-band";
 import { TrustBar } from "@/components/trust-bar";
 import { buttonClasses } from "@/components/ui/button";
-import { whatsappQuestion } from "@/components/whatsapp-fab";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { portraitImage } from "@/lib/media";
-import { services, topics, whatsappLink } from "@/lib/site";
+import { services, topics } from "@/lib/site";
 import { faqGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -79,15 +78,7 @@ export default function HomePage() {
             </HeroLine>
             <HeroLine className="mt-6 lg:mt-9">
               <FabGate className="flex">
-                <a
-                  href={whatsappLink(whatsappQuestion)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}
-                >
-                  <WhatsAppIcon className="size-5 text-[#25d366]" />
-                  WhatsApp’tan Hızlı Sor
-                </a>
+                <WhatsAppButton className="w-full sm:w-auto" />
               </FabGate>
             </HeroLine>
           </HeroText>

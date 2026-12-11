@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import { AppointmentForm } from "@/components/appointment-form";
 import { ContactList } from "@/components/contact-list";
 import { JsonLd } from "@/components/json-ld";
-import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { PageIntro } from "@/components/page-intro";
-import { buttonClasses } from "@/components/ui/button";
-import { whatsappGreeting } from "@/components/whatsapp-fab";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { isAppointmentFormEnabled } from "@/lib/env";
-import { emergencyNote, site, whatsappLink } from "@/lib/site";
+import { emergencyNote, site } from "@/lib/site";
 import { breadcrumbGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -53,15 +51,7 @@ export default function AppointmentPage() {
                 <p className="mt-5 max-w-[34rem] text-ink-soft">
                   Butona dokunduğunuzda WhatsApp, ilk mesajı yazılmış olarak açılır; dilerseniz mesajı değiştirip gönderebilirsiniz.
                 </p>
-                <a
-                  href={whatsappLink(whatsappGreeting)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonClasses({ size: "lg", className: "mt-8 w-full sm:w-auto" })}
-                >
-                  <WhatsAppIcon className="size-5 text-[#25d366]" />
-                  WhatsApp’tan yazın
-                </a>
+                <WhatsAppButton className="mt-8 w-full sm:w-auto" />
               </>
             )}
           </div>

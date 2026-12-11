@@ -7,10 +7,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { BrandMark } from "@/components/brand-mark";
-import { WhatsAppIcon } from "@/components/icons/whatsapp";
-import { whatsappGreeting } from "@/components/whatsapp-fab";
-import { buttonClasses } from "@/components/ui/button";
-import { navigation, site, whatsappLink } from "@/lib/site";
+import { WhatsAppButton } from "@/components/whatsapp-button";
+import { navigation, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string | null, href: string) {
@@ -115,29 +113,21 @@ export function SiteHeader() {
       <div className="shell flex h-[4.75rem] items-center justify-between gap-6">
         <Wordmark />
 
-        <nav aria-label="Ana menü" className="hidden min-[1160px]:block">
+        <nav aria-label="Ana menü" className="hidden min-[1200px]:block">
           <Suspense fallback={<DesktopLinks pathname={null} />}>
             <ActiveDesktopLinks />
           </Suspense>
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <a
-            href={whatsappLink(whatsappGreeting)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClasses({ size: "sm", className: "hidden sm:inline-flex" })}
-          >
-            <WhatsAppIcon className="size-[1.125rem]" />
-            WhatsApp’tan yazın
-          </a>
+          <WhatsAppButton size="sm" className="hidden sm:inline-flex" />
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger asChild>
               <button
                 type="button"
                 aria-label="Menüyü aç"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-300 hover:border-ink/50 min-[1160px]:hidden"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-300 hover:border-ink/50 min-[1200px]:hidden"
               >
                 <Menu aria-hidden="true" className="size-5" strokeWidth={1.5} />
               </button>
@@ -169,16 +159,7 @@ export function SiteHeader() {
                 </nav>
 
                 <div className="mt-auto space-y-5 px-[1.375rem] pb-[max(2rem,env(safe-area-inset-bottom))] pt-10 md:px-10">
-                  <a
-                    href={whatsappLink(whatsappGreeting)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={close}
-                    className={buttonClasses({ size: "lg", className: "w-full" })}
-                  >
-                    <WhatsAppIcon className="size-5 text-[#25d366]" />
-                    WhatsApp’tan yazın
-                  </a>
+                  <WhatsAppButton className="w-full" onClick={close} />
                   <p className="text-[0.95rem] leading-relaxed text-ink-soft">
                     <a href={site.phoneHref} className="link-quiet text-ink">
                       {site.phoneDisplay}

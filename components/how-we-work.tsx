@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { Reveal } from "@/components/motion/reveal";
-import { buttonClasses } from "@/components/ui/button";
-import { whatsappGreeting } from "@/components/whatsapp-fab";
-import { whatsappLink, workSteps } from "@/lib/site";
+import { WhatsAppButton } from "@/components/whatsapp-button";
+import { workSteps } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const rise = { hidden: { opacity: 0, y: 26 }, shown: { opacity: 1, y: 0 } };
@@ -91,15 +89,7 @@ export function HowWeWork() {
           </motion.ol>
 
           <Reveal className="relative mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-cream/20 pt-8 lg:mt-12">
-            <a
-              href={whatsappLink(whatsappGreeting)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses({ variant: "light", size: "lg", className: "w-full sm:w-auto" })}
-            >
-              <WhatsAppIcon className="size-5" />
-              WhatsApp’tan yazın
-            </a>
+            <WhatsAppButton variant="light" className="w-full sm:w-auto" />
             <Link href="/terapi-yaklasimim" className="link-quiet py-2 text-[0.98rem] font-medium">
               Terapi yaklaşımımın tamamını okuyun
             </Link>

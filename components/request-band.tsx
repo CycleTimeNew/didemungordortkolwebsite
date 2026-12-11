@@ -1,10 +1,8 @@
 import { DirectionsLinks } from "@/components/directions-links";
-import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { Drift } from "@/components/motion/drift";
 import { Reveal } from "@/components/motion/reveal";
-import { whatsappGreeting } from "@/components/whatsapp-fab";
-import { buttonClasses } from "@/components/ui/button";
-import { site, whatsappLink } from "@/lib/site";
+import { WhatsAppButton } from "@/components/whatsapp-button";
+import { site } from "@/lib/site";
 
 /** Closing block on most pages: the WhatsApp button for asking for an appointment, and where the practice is. */
 export function RequestBand() {
@@ -14,20 +12,12 @@ export function RequestBand() {
       <div className="shell section-y relative grid gap-x-12 gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
           <h2 id="randevu-cagri-baslik" className="display-lg max-w-[18ch]">
-            Randevu için WhatsApp’tan yazın.
+            Randevu ve bilgi için WhatsApp’tan yazın.
           </h2>
           <p className="lead mt-6 max-w-[33rem]">
-            Görüşmeler randevu ile yapılır. Talebinizi WhatsApp’tan iletin; size dönüş yapıp uygun bir zamanı birlikte planlayalım.
+            Görüşmeler randevu ile yapılır. Randevu talebinizi ya da sorunuzu WhatsApp’tan iletin; size dönüş yapayım.
           </p>
-          <a
-            href={whatsappLink(whatsappGreeting)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClasses({ size: "lg", className: "mt-9 w-full sm:w-auto" })}
-          >
-            <WhatsAppIcon className="size-5 text-[#25d366]" />
-            WhatsApp’tan yazın
-          </a>
+          <WhatsAppButton className="mt-9 w-full sm:w-auto" />
         </Reveal>
 
         <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>

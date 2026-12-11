@@ -44,6 +44,12 @@ export const directions = {
   apple: `https://maps.apple.com/?daddr=${mapDestination}`,
 } as const;
 
+/** What every contact button says. The WhatsApp icon beside it names the channel. */
+export const contactLabel = "Randevu ve Bilgi Talebi";
+
+/** The first message, already written when WhatsApp opens. */
+export const whatsappGreeting = "Merhaba, randevu ve bilgi talebinde bulunmak istiyorum.";
+
 export function whatsappLink(message: string) {
   return `${site.whatsappHref}?text=${encodeURIComponent(message)}`;
 }
