@@ -72,7 +72,7 @@ export default function HomePage() {
                 />
               </div>
               <p className="max-w-[35rem] text-[1rem] leading-[1.6] text-ink-soft sm:text-[1.15rem] lg:text-[clamp(1.1rem,1.35vw,1.3rem)] lg:leading-[1.65]">
-                Uzman Klinik Psikolog <span translate="no">Didem Üngör Dörtkol</span> ile Üsküdar’da yüz yüze ve online Yetişkin &amp; Çift
+                Uzman Klinik Psikolog <span translate="no">Didem Üngör Dörtkol</span> ile Üsküdar’da yüz yüze Yetişkin &amp; Çift
                 Terapisi (BDT Odaklı).
               </p>
             </HeroLine>

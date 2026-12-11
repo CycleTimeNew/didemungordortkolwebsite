@@ -30,7 +30,7 @@ export function GET() {
     `- Telefon ve WhatsApp: ${site.phoneDisplay}`,
     `- E-posta: ${site.email}`,
     ...site.hours.map((entry) => `- ${entry.days}: ${entry.time}`),
-    "- Görüşmeler randevu ile, yüz yüze ya da online yapılır.",
+    "- Görüşmeler randevu ile yapılır.",
     "",
     "## Sık sorulan sorular",
     ...faqs.flatMap((item) => [`### ${item.question}`, item.answer, ""]),

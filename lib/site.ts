@@ -10,7 +10,7 @@ export const site = {
   role: "Klinik Psikolog",
   roleLong: "Klinik Psikolog ve Aile Danışmanı",
   description:
-    "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı’ndaki kliniğinde yüz yüze ve online olarak 18 yaş ve üzeri yetişkinlerle ve çiftlerle Bilişsel Davranışçı Terapi odaklı çalışıyor.",
+    "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı’ndaki kliniğinde 18 yaş ve üzeri yetişkinlerle ve çiftlerle Bilişsel Davranışçı Terapi odaklı çalışıyor.",
   email: "didem_ungor@hotmail.com",
   phoneDisplay: "+90 533 612 39 63",
   phoneHref: "tel:+905336123963",
@@ -234,7 +234,7 @@ export const faqs = [
   {
     question: "Görüşmeler nerede yapılıyor?",
     answer:
-      "Görüşmeler yüz yüze ya da online yapılır. Yüz yüze görüşmelerin adresi Üsküdar Bağlarbaşı’ndaki kliniğimdir: Barbaros Mah. Serçe Sk. No: 24, Kurtuluş Apartmanı, Daire 4, Üsküdar / İstanbul.",
+      "Görüşmeler Üsküdar Bağlarbaşı’ndaki kliniğimde yapılır: Barbaros Mah. Serçe Sk. No: 24, Kurtuluş Apartmanı, Daire 4, Üsküdar / İstanbul.",
   },
   {
     question: "Çalışma saatleriniz nedir?",

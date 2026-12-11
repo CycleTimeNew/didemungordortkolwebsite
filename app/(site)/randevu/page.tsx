@@ -11,14 +11,14 @@ import { breadcrumbGraph } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "Randevu Talebi",
   description:
-    "Klinik Psikolog Didem Üngör Dörtkol ile görüşmek için randevu talebinizi WhatsApp’tan iletin. Görüşmeler randevu ile, Üsküdar Bağlarbaşı’nda yüz yüze ya da online yapılır.",
+    "Klinik Psikolog Didem Üngör Dörtkol ile görüşmek için randevu talebinizi WhatsApp’tan iletin. Görüşmeler Üsküdar Bağlarbaşı’nda, randevu ile yapılır.",
   alternates: { canonical: "/randevu" },
 };
 
 const steps = [
   "Talebinizi WhatsApp’tan iletirsiniz.",
   "Çalışma saatleri içinde size dönüş yapar, uygun bir zamanı birlikte planlarız.",
-  "Görüşme, Üsküdar Bağlarbaşı’ndaki klinikte yüz yüze ya da online yapılır.",
+  "Görüşme, Üsküdar Bağlarbaşı’ndaki klinikte yapılır.",
 ];
 
 export default function AppointmentPage() {
