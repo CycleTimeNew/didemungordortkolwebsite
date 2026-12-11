@@ -1,9 +1,94 @@
-# Didem Üngör Dörtkol — Klinik Psikolog web sitesi
+# Didem Üngör Dörtkol — Klinik Psikolog
 
-Statik site (HTML/CSS/JS, derleme adımı yok). Apple tarzı tasarım: sistem fontu, açık/koyu bölümler, tek vurgu rengi.
+Kişisel web sitesi: <https://didem.dortkol.app>
 
-- `index.html` — ana sayfa (Hakkımda, Çalışma alanları, Eğitim ve deneyim, İletişim)
-- `kvkk.html` — Gizlilik ve KVKK aydınlatma metni (yayın öncesi gözden geçirin)
-- `styles.css`, `script.js` — stil ve kaydırma animasyonları (hareket azaltma tercihine uyar)
+Next.js (App Router), React, TypeScript, Tailwind CSS ve Motion ile yazıldı; Vercel'de yayınlanır.
+`main` dalına yapılan her gönderim canlı siteyi günceller.
 
-Sitede form, çerez veya analiz aracı yoktur. Vercel'de: Framework "Other", build komutu yok.
+## Sayfalar
+
+| Adres | İçerik |
+| --- | --- |
+| `/` | Ana sayfa |
+| `/hakkimda` | Özgeçmiş, eğitim, deneyim, sertifikalar |
+| `/calisma-alanlarim` | Yetişkin ve çift terapisi, çalışılan konular |
+| `/terapi-yaklasimim` | Bilişsel Davranışçı Terapi ve süreç |
+| `/blog`, `/blog/[slug]` | Yazılar (veritabanından) |
+| `/iletisim` | Telefon, WhatsApp, e-posta, adres, saatler |
+| `/randevu` | Randevu talebi |
+| `/kvkk` | Gizlilik ve KVKK aydınlatma metni |
+| `/yonetim` | Yönetim paneli: talepler ve blog yazıları (girişle) |
+
+Ayrıca `/sitemap.xml`, `/robots.txt`, `/llms.txt` ve her sayfada yapılandırılmış veri (JSON-LD) üretilir.
+
+## Geliştirme
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
+```
+
+## İçeriği değiştirmek
+
+- İletişim bilgileri, saatler, özgeçmiş listeleri, sık sorulan sorular: `lib/site.ts`
+- Sayfa metinleri: `app/(site)/` altındaki ilgili `page.tsx`
+- Renkler ve yazı ölçüleri: `app/globals.css`
+- Logo (Ψ işareti): `components/brand-mark.tsx`, `app/icon.svg`
+
+### Portre fotoğrafı
+
+Kemerli çerçevelerde şu an bir natürmort görseli duruyor. Gerçek fotoğrafı kullanmak için:
+
+1. Fotoğrafı `public/images/didem-portre.jpg` olarak ekleyin (dikey, en az 1400 piksel genişlik).
+2. `lib/media.ts` dosyasında içe aktarılan görseli bununla değiştirin, `alt` metnini yazın ve `isPortrait` değerini `true` yapın.
+
+Yapay zekâ ile üretilmiş ya da stok portre kullanılmaz.
+
+## Sunucu tarafı (isteğe bağlı)
+
+Site hiçbir ortam değişkeni olmadan derlenir ve çalışır. Bu durumda blog boş görünür, randevu sayfası
+WhatsApp, telefon ve e-posta seçeneklerini gösterir. Aşağıdaki değişkenler eklendikçe özellikler açılır.
+
+| Değişken | Ne için |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Sitenin adresi (varsayılan `https://didem.dortkol.app`) |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Blog, yönetim paneli, taleplerin saklanması |
+| `APPOINTMENT_GATE_SECRET` | Talepleri yalnızca bu sunucunun kaydedebilmesi için gizli değer |
+| `RESEND_API_KEY`, `RESEND_FROM`, `APPOINTMENT_NOTIFY_TO` | Yeni talep geldiğinde e-posta bildirimi |
+| `APPOINTMENT_FORM` | `on`: formu e-posta bildirimi olmadan da göster. `off`: formu gizle |
+
+Gizli değerler yalnızca Vercel proje ayarlarına girilir; depoya ya da sohbetlere yazılmaz.
+Değişken ekledikten sonra yeniden yayınlama gerekir.
+
+### Veritabanı kurulumu (Supabase)
+
+1. `supabase/migrations/0001_init.sql` dosyasını projede çalıştırın.
+2. Uzun, rastgele bir gizli değer üretin (`openssl rand -base64 48`). Değerin kendisini Vercel'de
+   `APPOINTMENT_GATE_SECRET` olarak kaydedin; veritabanına yalnızca özetini yazın:
+
+   ```sql
+   insert into private.settings (gate_hash)
+   values (encode(sha256(convert_to('GİZLİ_DEĞER', 'UTF8')), 'hex'));
+   ```
+
+3. Supabase panelinde Authentication bölümünden yönetici kullanıcısını oluşturun (e-postası onaylı olmalı)
+   ve e-posta adresini küçük harfle yönetici listesine ekleyin:
+
+   ```sql
+   insert into private.admin_emails (email) values ('yonetici@ornek.com');
+   ```
+
+4. Authentication ayarlarında yeni üye kaydını kapatın.
+
+### Güvenlik özeti
+
+- Tarayıcı Supabase ya da Resend ile doğrudan konuşmaz; bütün çağrılar sunucuda yapılır.
+- Ziyaretçiler yalnızca yayımlanmış yazıları okuyabilir. Talep tablosuna doğrudan erişim yoktur; kayıt,
+  gizli değeri bilen sunucunun çağırdığı bir veritabanı işleviyle yapılır.
+- Talepler saatte kaynak başına 3, toplamda 40 ile sınırlıdır. IP adresi saklanmaz; yalnızca anahtarlı
+  özeti bir gün tutulur.
+- Bildirim e-postası kişisel veri içermez; ayrıntılar yalnızca giriş yapılan panelde görünür.
+- Yönetici yetkisi veritabanında satır düzeyinde güvenlik (RLS) ile denetlenir.
+- İçerik Güvenliği Politikası (CSP), HSTS ve diğer güvenlik başlıkları `next.config.ts` içindedir.
