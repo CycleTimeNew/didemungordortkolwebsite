@@ -183,6 +183,11 @@
   border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%;
 }
 
+/* One wide corner, three tight ones. For a portrait whose subject sits off-centre. */
+@utility leaf {
+  border-radius: 46% 1.25rem 1.25rem 1.25rem / 36% 1.25rem 1.25rem 1.25rem;
+}
+
 /* Long-form text (blog posts, legal page) ---------------------------- */
 
 .prose-site {

@@ -3,20 +3,23 @@
 import Image, { type StaticImageData } from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 type HeroArtProps = {
   image: StaticImageData;
   alt: string;
+  /** "arch" for a picture with a centred subject, "leaf" for a portrait whose subject sits to one side. */
+  shape?: "arch" | "leaf";
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /**
- * The arched frame beside the hero text. Two flat shapes sit behind it; while
+ * The picture frame beside the hero text. Two flat shapes sit behind it; while
  * the hero scrolls away they drift apart and the picture moves inside its frame.
  * Where the frame starts below the fold it also grows as it comes up.
  */
-export function HeroArt({ image, alt }: HeroArtProps) {
+export function HeroArt({ image, alt, shape = "arch" }: HeroArtProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 20%", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "13%"]);
@@ -53,7 +56,7 @@ export function HeroArt({ image, alt }: HeroArtProps) {
       <motion.div data-scroll-fx="" className="relative origin-bottom" style={{ y: frameY, scale: frameScale }}>
         <motion.div
           data-reveal=""
-          className="arch relative aspect-[4/5] overflow-hidden bg-sand-soft"
+          className={cn("relative aspect-[4/5] overflow-hidden bg-sand-soft", shape === "leaf" ? "leaf" : "arch")}
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.5, ease, delay: 0.1 }}
@@ -63,7 +66,8 @@ export function HeroArt({ image, alt }: HeroArtProps) {
               src={image}
               alt={alt}
               fill
-              priority
+              preload
+              fetchPriority="high"
               placeholder="blur"
               sizes="(min-width: 1024px) 38vw, (min-width: 640px) 26rem, 86vw"
               className="object-cover"

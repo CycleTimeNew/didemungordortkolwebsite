@@ -1,3 +1,4 @@
+import { clinicPath, portraitPath } from "@/lib/media";
 import { faqs, site, siteUrl, topics } from "@/lib/site";
 
 const personId = `${siteUrl}/#didem-ungor-dortkol`;
@@ -16,6 +17,7 @@ export function siteGraph() {
         jobTitle: site.roleLong,
         description: site.description,
         url: siteUrl,
+        image: `${siteUrl}${portraitPath}`,
         email: `mailto:${site.email}`,
         telephone: site.phoneDisplay,
         knowsLanguage: "tr",
@@ -33,7 +35,7 @@ export function siteGraph() {
         name: `${site.role} ${site.name}`,
         description: site.description,
         url: siteUrl,
-        image: `${siteUrl}/og.png`,
+        image: [`${siteUrl}${clinicPath}`, `${siteUrl}/og.png`],
         telephone: site.phoneDisplay,
         email: site.email,
         founder: { "@id": personId },

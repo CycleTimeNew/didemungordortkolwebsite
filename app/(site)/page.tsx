@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClinicPhotos } from "@/components/clinic-photos";
 import { Faq } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { LatestPosts } from "@/components/latest-posts";
@@ -14,7 +15,7 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { ProcessSteps } from "@/components/process-steps";
 import { RequestBand } from "@/components/request-band";
 import { buttonClasses } from "@/components/ui/button";
-import { heroImage } from "@/lib/media";
+import { portraitImage } from "@/lib/media";
 import { services, site, topics } from "@/lib/site";
 import { faqGraph } from "@/lib/structured-data";
 
@@ -81,7 +82,7 @@ export default function HomePage() {
           </HeroText>
 
           <div className="px-7 sm:px-0 lg:col-span-5 lg:col-start-8">
-            <HeroArt image={heroImage.src} alt={heroImage.alt} />
+            <HeroArt image={portraitImage.src} alt={portraitImage.alt} shape="leaf" />
           </div>
         </div>
       </section>
@@ -194,6 +195,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ClinicPhotos />
 
       <LatestPosts />
 

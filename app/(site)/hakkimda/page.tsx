@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { JsonLd } from "@/components/json-ld";
 import { ArchImage } from "@/components/motion/arch-image";
 import { Drift } from "@/components/motion/drift";
 import { Reveal } from "@/components/motion/reveal";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
-import { heroImage } from "@/lib/media";
+import { diplomaImage, portraitImage } from "@/lib/media";
 import { certificates, education, experience, trainings } from "@/lib/site";
 import { breadcrumbGraph } from "@/lib/structured-data";
 
@@ -29,7 +30,7 @@ export default function AboutPage() {
           <div className="lg:col-span-4">
             <div className="relative mx-auto max-w-[22rem] lg:sticky lg:top-32 lg:mx-0">
               <Drift className="absolute -bottom-8 -left-8 aspect-square w-[55%] rounded-full bg-sand" y={46} scale={1.15} />
-              <ArchImage image={heroImage.src} alt={heroImage.alt} sizes="(min-width: 1024px) 28vw, 22rem" />
+              <ArchImage image={portraitImage.src} alt={portraitImage.alt} shape="leaf" travel={3} sizes="(min-width: 1024px) 28vw, 22rem" />
             </div>
           </div>
 
@@ -72,6 +73,13 @@ export default function AboutPage() {
             <h2 id="egitim-baslik" className="display-lg">
               Eğitim
             </h2>
+            <Image
+              src={diplomaImage.src}
+              alt={diplomaImage.alt}
+              placeholder="blur"
+              sizes="(min-width: 1024px) 28vw, (min-width: 640px) 24rem, 90vw"
+              className="mt-9 h-auto w-full max-w-[24rem] rounded-[1.25rem]"
+            />
           </Reveal>
           <ol className="border-t border-ink/12 lg:col-span-7 lg:col-start-6">
             {education.map((item) => (
