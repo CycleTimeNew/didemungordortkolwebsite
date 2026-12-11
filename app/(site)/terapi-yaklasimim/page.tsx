@@ -7,14 +7,20 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { PageIntro } from "@/components/page-intro";
 import { ProcessSteps } from "@/components/process-steps";
 import { RequestBand } from "@/components/request-band";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
+import { approach, processSteps } from "@/lib/site";
+import { entity, listNode, pageGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+const page = {
   title: "Terapi Yaklaşımım",
   description:
     "Bilişsel Davranışçı Terapi odaklı çalışma biçimi: iş birliği, yapılandırılmış görüşmeler, gizlilik ve ilk iletişimden düzenli görüşmelere uzanan süreç.",
-  alternates: { canonical: "/terapi-yaklasimim" },
+  path: "/terapi-yaklasimim",
 };
+
+const processHeading = "Süreç nasıl ilerler?";
+
+export const metadata: Metadata = pageMetadata(page);
 
 const principles = [
   {
@@ -39,14 +45,11 @@ export default function ApproachPage() {
         lead="Görüşmelerimde ağırlıklı olarak Bilişsel Davranışçı Terapi yaklaşımını kullanıyorum."
       />
 
-      <section className="pb-[clamp(4.5rem,10vw,9rem)]">
+      <section id="bdt" className="scroll-mt-28 pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell grid gap-x-12 gap-y-10 lg:grid-cols-12">
-          <h2 className="display-lg lg:col-span-5">Bilişsel Davranışçı Terapi</h2>
+          <h2 className="display-lg lg:col-span-5">{approach.name}</h2>
           <div className="space-y-6 lg:col-span-6 lg:col-start-7">
-            <p className="font-display text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.32]">
-              Bilişsel Davranışçı Terapi (BDT); düşünceler, duygular ve davranışlar arasındaki ilişkiye odaklanan bir psikoterapi
-              yaklaşımıdır.
-            </p>
+            <p className="font-display text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.32]">{approach.definition}</p>
             <p className="text-ink-soft">
               Görüşmeler belirli hedefler etrafında yapılandırılır ve danışanla iş birliği içinde yürütülür. Zorlayıcı durumlarda devreye
               giren düşünce ve davranış örüntülerini birlikte fark etmeye, bunların yerine işe yarayan yollar denemeye çalışırız.
@@ -86,7 +89,7 @@ export default function ApproachPage() {
             <div className="lg:sticky lg:top-32">
               <Reveal>
                 <h2 id="surec-baslik" className="display-lg">
-                  Süreç nasıl ilerler?
+                  {processHeading}
                 </h2>
                 <p className="mt-6 max-w-[27rem] text-ink-soft">
                   Her danışanın ihtiyacı farklıdır; aşağıdaki adımlar genel çerçeveyi anlatır. Görüşmelerin sıklığını ve süreyi birlikte
@@ -105,7 +108,14 @@ export default function ApproachPage() {
       </section>
 
       <RequestBand />
-      <JsonLd data={breadcrumbGraph([{ name: "Terapi Yaklaşımım", path: "/terapi-yaklasimim" }])} />
+      <JsonLd
+        data={pageGraph({
+          ...page,
+          trail: [{ name: "Terapi Yaklaşımım", path: page.path }],
+          about: entity.approach,
+          mentions: listNode(processHeading, processSteps, { ordered: true }),
+        })}
+      />
     </>
   );
 }

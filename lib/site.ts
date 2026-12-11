@@ -42,6 +42,9 @@ const mapDestination = encodeURIComponent("Barbaros Mah. Serçe Sk. No:24, Üsk�
 /** Google's keyless embed of the same address, for the map on the contact page. */
 export const mapEmbedSrc = `https://www.google.com/maps?q=${mapDestination}&z=16&hl=tr&output=embed`;
 
+/** The same address as a map search, for search engines. */
+export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapDestination}`;
+
 /** Links that open turn-by-turn directions to the practice from wherever the visitor is. */
 export const directions = {
   google: `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`,
@@ -71,6 +74,7 @@ export const services = [
   {
     slug: "yetiskin",
     title: "Yetişkin terapisi",
+    audience: "18 yaş ve üzeri yetişkinler",
     summary: "18 yaş ve üzeri danışanlarla, Bilişsel Davranışçı Terapi temelli bireysel görüşmeler.",
     detail:
       "Bireysel görüşmelerde, sizi zorlayan durumları ve bu durumlarda devreye giren düşünce, duygu ve davranışları birlikte ele alıyoruz. Görüşmelerin hedefini ve temposunu sizinle birlikte belirliyorum.",
@@ -78,6 +82,7 @@ export const services = [
   {
     slug: "cift",
     title: "Çift terapisi",
+    audience: "Çiftler",
     summary: "Aile Danışmanı unvanımla, çiftlerle birlikte yürüttüğüm görüşmeler.",
     detail:
       "Çift görüşmelerinde iki tarafın da kendini ifade edebildiği bir zemin kurmayı önemsiyorum. İlişkide tekrar eden döngüleri ve iletişimde zorlanılan noktaları birlikte konuşuyoruz.",
@@ -110,6 +115,25 @@ export const education = [
   { place: "Kadir Has Üniversitesi", detail: "Aile Danışmanlığı programı, Aile Danışmanı unvanı" },
 ] as const;
 
+/*
+ * The same schooling, titles and awards in a form search engines can read.
+ * Every line below repeats a fact from `education`; change both together and
+ * add nothing here that the pages do not say.
+ */
+export const universities = [
+  { name: "Doğuş Üniversitesi", url: "https://www.dogus.edu.tr/" },
+  { name: "Okan Üniversitesi", url: "https://www.okan.edu.tr/" },
+  { name: "Kadir Has Üniversitesi", url: "https://www.khas.edu.tr/" },
+] as const;
+
+export const credentials = [
+  { name: "Psikoloji lisans derecesi", category: "degree", level: "Lisans", issuer: "Doğuş Üniversitesi" },
+  { name: "Yetişkin odaklı Klinik Psikoloji yüksek lisans derecesi", category: "degree", level: "Yüksek lisans", issuer: "Okan Üniversitesi" },
+  { name: "Aile Danışmanı unvanı", category: "certificate", level: null, issuer: "Kadir Has Üniversitesi" },
+] as const;
+
+export const awards = ["Doğuş Üniversitesi Psikoloji bölüm birinciliği", "Doğuş Üniversitesi üstün başarı bursu"] as const;
+
 export const experience = [
   { place: "Bahçelievler Bakım, Rehabilitasyon ve Aile Danışma Merkezi", detail: "Lisans eğitimi süresince psikolog" },
   { place: "Erenköy Ruh ve Sinir Hastalıkları Hastanesi, NPİstanbul", detail: "Gönüllü; psikiyatri servisinde vizit ve grup çalışmalarına gözlemci katılım" },
@@ -128,7 +152,18 @@ export const certificates = [
   "Viyana Test Sistemi",
 ] as const;
 
+/** The association that approved the practitioner certificates above. */
+export const certificateIssuer = { name: "Türk Psikologlar Derneği", url: "https://www.psikolog.org.tr/" } as const;
+
 export const trainings = ["Kognitif Terapi", "Aile ve Çift Terapisi", "EMDR", "Depresyon", "Travmatik Stres Bozukluğu"] as const;
+
+/** The approach the practice works with. The definition opens the "Terapi Yaklaşımım" page. */
+export const approach = {
+  name: "Bilişsel Davranışçı Terapi",
+  short: "BDT",
+  definition:
+    "Bilişsel Davranışçı Terapi (BDT); düşünceler, duygular ve davranışlar arasındaki ilişkiye odaklanan bir psikoterapi yaklaşımıdır.",
+} as const;
 
 /**
  * The three credentials shown in the strip under the opening screen. Each one

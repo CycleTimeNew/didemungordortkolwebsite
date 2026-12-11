@@ -8,14 +8,17 @@ import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
 import { diplomaImage, portraitImage } from "@/lib/media";
 import { certificates, education, experience, trainings } from "@/lib/site";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
+import { entity, pageGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+const page = {
   title: "Hakkımda",
   description:
     "Klinik Psikolog ve Aile Danışmanı Didem Üngör Dörtkol’un eğitimi, klinik deneyimi ve Türk Psikologlar Derneği onaylı uygulayıcı sertifikaları.",
-  alternates: { canonical: "/hakkimda" },
+  path: "/hakkimda",
 };
+
+export const metadata: Metadata = pageMetadata(page);
 
 export default function AboutPage() {
   return (
@@ -150,7 +153,17 @@ export default function AboutPage() {
       </section>
 
       <RequestBand />
-      <JsonLd data={breadcrumbGraph([{ name: "Hakkımda", path: "/hakkimda" }])} />
+      <JsonLd
+        data={pageGraph({
+          ...page,
+          type: "ProfilePage",
+          trail: [{ name: "Hakkımda", path: page.path }],
+          mainEntity: entity.person,
+          picture: portraitImage,
+          pictures: [diplomaImage],
+          fullPerson: true,
+        })}
+      />
     </>
   );
 }

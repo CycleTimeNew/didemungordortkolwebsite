@@ -5,9 +5,10 @@ import { Suspense } from "react";
 import Markdown from "react-markdown";
 import { JsonLd } from "@/components/json-ld";
 import { RequestBand } from "@/components/request-band";
+import { shareCard } from "@/lib/metadata";
 import { getPublishedPost } from "@/lib/posts";
 import { site } from "@/lib/site";
-import { breadcrumbGraph, postGraph } from "@/lib/structured-data";
+import { postGraph } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
 
 type PostPageProps = { params: Promise<{ slug: string }> };
@@ -17,19 +18,24 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const post = await getPublishedPost(slug);
   if (!post) return { title: "Yazı bulunamadı", robots: { index: false, follow: false } };
 
+  const title = `${post.title} | ${site.name}`;
+  const description = post.excerpt || undefined;
+
   return {
     title: post.title,
-    description: post.excerpt || undefined,
+    description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt || undefined,
+      ...shareCard,
+      title,
+      description,
       url: `/blog/${post.slug}`,
       publishedTime: post.published_at,
       modifiedTime: post.updated_at,
       authors: [site.name],
     },
+    twitter: { card: "summary_large_image", title, description, images: shareCard.images.map((image) => image.url) },
   };
 }
 
@@ -71,7 +77,6 @@ async function PostBody({ params }: PostPageProps) {
         </div>
       </div>
       <JsonLd data={postGraph(post)} />
-      <JsonLd data={breadcrumbGraph([{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
     </>
   );
 }

@@ -21,8 +21,8 @@ import { TrustBar } from "@/components/trust-bar";
 import { buttonClasses } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { portraitImage } from "@/lib/media";
-import { services, topics } from "@/lib/site";
-import { faqGraph } from "@/lib/structured-data";
+import { services, site, topics } from "@/lib/site";
+import { entity, faqQuestions, pageGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -200,7 +200,17 @@ export default function HomePage() {
       </section>
 
       <RequestBand />
-      <JsonLd data={faqGraph()} />
+      <JsonLd
+        data={pageGraph({
+          path: "/",
+          description: site.description,
+          type: ["WebPage", "FAQPage"],
+          about: entity.practice,
+          mainEntity: faqQuestions(),
+          picture: portraitImage,
+          fullPerson: true,
+        })}
+      />
     </>
   );
 }

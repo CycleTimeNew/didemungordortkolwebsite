@@ -8,14 +8,19 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
 import { services, topics } from "@/lib/site";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
+import { entity, listNode, pageGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+const page = {
   title: "Çalışma Alanlarım",
   description:
-    "Yetişkin terapisi ve çift terapisi. Kaygı ve stres yönetimi, depresif süreçler, özdeğer algısı ve ilişkilerde sınırlar üzerine Bilişsel Davranışçı Terapi odaklı çalışma.",
-  alternates: { canonical: "/calisma-alanlarim" },
+    "Yetişkin ve çift terapisi. Kaygı ve stres yönetimi, depresif süreçler, özdeğer algısı ve ilişkilerde sınırlar üzerine Bilişsel Davranışçı Terapi odaklı çalışma.",
+  path: "/calisma-alanlarim",
 };
+
+const topicsHeading = "En sık çalıştığım konular";
+
+export const metadata: Metadata = pageMetadata(page);
 
 export default function AreasPage() {
   return (
@@ -46,7 +51,7 @@ export default function AreasPage() {
         <div className="shell relative grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 id="konular-baslik" className="display-lg">
-              En sık çalıştığım konular
+              {topicsHeading}
             </h2>
           </Reveal>
           <Stagger as="ul" className="border-b border-cream/20 lg:col-span-7 lg:col-start-6">
@@ -77,7 +82,14 @@ export default function AreasPage() {
       </section>
 
       <RequestBand />
-      <JsonLd data={breadcrumbGraph([{ name: "Çalışma Alanlarım", path: "/calisma-alanlarim" }])} />
+      <JsonLd
+        data={pageGraph({
+          ...page,
+          trail: [{ name: "Çalışma Alanlarım", path: page.path }],
+          about: entity.services,
+          mentions: listNode(topicsHeading, topics),
+        })}
+      />
     </>
   );
 }

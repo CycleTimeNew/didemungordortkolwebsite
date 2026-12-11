@@ -1,112 +1,403 @@
-import { clinicPath, portraitPath } from "@/lib/media";
-import { faqs, site, siteUrl, topics } from "@/lib/site";
+import type { StaticImageData } from "next/image";
+import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
+import { defaultTitle } from "@/lib/metadata";
+import {
+  approach,
+  awards,
+  certificateIssuer,
+  certificates,
+  credentials,
+  faqs,
+  mapUrl,
+  services,
+  site,
+  siteUrl,
+  topics,
+  trainings,
+  universities,
+} from "@/lib/site";
 
-const personId = `${siteUrl}/#didem-ungor-dortkol`;
-const practiceId = `${siteUrl}/#klinik`;
-const websiteId = `${siteUrl}/#website`;
+/*
+ * What search engines are told about the site, as one linked graph per page.
+ *
+ * Every page describes itself (what kind of page it is, where it sits, what
+ * it is about) and carries the same description of the practice, of Didem
+ * Üngör Dörtkol and of the services. The nodes point at each other by "@id",
+ * so a search engine reads them as one person, one practice and one site
+ * however many pages it visits.
+ *
+ * Nothing here may say more than the pages do: no ratings, no prices, no
+ * service or title that a visitor cannot read on the site.
+ */
 
-/** Person, practice and website, linked to each other. Rendered on every page. */
-export function siteGraph() {
+type Node = Record<string, unknown>;
+type Crumb = { name: string; path: string };
+type Picture = { path: string; alt: string; src?: StaticImageData; width?: number; height?: number };
+
+const language = "tr-TR";
+
+/** The full address of a path on the site. */
+export function absoluteUrl(path: string) {
+  return path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
+}
+
+const ids = {
+  website: `${siteUrl}/#website`,
+  practice: `${siteUrl}/#klinik`,
+  person: `${siteUrl}/#didem-ungor-dortkol`,
+  approach: `${siteUrl}/terapi-yaklasimim#bdt`,
+  blog: `${siteUrl}/blog#blog`,
+  service: (slug: string) => `${siteUrl}/calisma-alanlarim#${slug}`,
+  page: (path: string) => `${absoluteUrl(path)}#webpage`,
+  breadcrumb: (path: string) => `${absoluteUrl(path)}#breadcrumb`,
+  article: (path: string) => `${absoluteUrl(path)}#article`,
+  /** A picture is identified by its own address. */
+  picture: (picture: Picture) => absoluteUrl(picture.path),
+};
+
+const ref = (id: string) => ({ "@id": id });
+const istanbul = { "@type": "City", name: site.address.city };
+
+function pictureNode(picture: Picture): Node {
+  const url = ids.picture(picture);
   return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": personId,
-        name: site.name,
-        jobTitle: site.roleLong,
-        description: site.description,
-        url: siteUrl,
-        image: `${siteUrl}${portraitPath}`,
-        email: `mailto:${site.email}`,
-        telephone: site.phoneDisplay,
-        knowsLanguage: "tr",
-        sameAs: [site.instagram.href],
-        alumniOf: [
-          { "@type": "CollegeOrUniversity", name: "Doğuş Üniversitesi" },
-          { "@type": "CollegeOrUniversity", name: "Okan Üniversitesi" },
-          { "@type": "CollegeOrUniversity", name: "Kadir Has Üniversitesi" },
-        ],
-        knowsAbout: ["Bilişsel Davranışçı Terapi", "Yetişkin terapisi", "Çift terapisi", ...topics.map((topic) => topic.title)],
-        worksFor: { "@id": practiceId },
-      },
-      {
-        "@type": "MedicalBusiness",
-        "@id": practiceId,
-        name: `${site.role} ${site.name}`,
-        description: site.description,
-        url: siteUrl,
-        image: [`${siteUrl}${clinicPath}`, `${siteUrl}/og.png`],
-        telephone: site.phoneDisplay,
-        email: site.email,
-        sameAs: [site.instagram.href],
-        founder: { "@id": personId },
-        employee: { "@id": personId },
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: `${site.address.street}, ${site.address.building}`,
-          addressLocality: site.address.district,
-          addressRegion: site.address.city,
-          addressCountry: site.address.country,
-        },
-        areaServed: { "@type": "City", name: "İstanbul" },
-        openingHoursSpecification: site.hours
-          .filter((entry) => entry.schema)
-          .map((entry) => ({
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: entry.schema!.days,
-            opens: entry.schema!.opens,
-            closes: entry.schema!.closes,
-          })),
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: `${site.name} | ${site.role}`,
-        url: siteUrl,
-        inLanguage: "tr-TR",
-        publisher: { "@id": personId },
-      },
+    "@type": "ImageObject",
+    "@id": url,
+    url,
+    contentUrl: url,
+    width: picture.src?.width ?? picture.width,
+    height: picture.src?.height ?? picture.height,
+    caption: picture.alt,
+    inLanguage: language,
+  };
+}
+
+const practicePictures: Picture[] = [clinicLeadImage, ...clinicImages];
+
+function websiteNode(): Node {
+  return {
+    "@type": "WebSite",
+    "@id": ids.website,
+    name: site.name,
+    alternateName: `${site.role} ${site.name}`,
+    url: absoluteUrl("/"),
+    description: site.description,
+    inLanguage: language,
+    publisher: ref(ids.practice),
+    copyrightHolder: ref(ids.person),
+  };
+}
+
+function practiceNode(): Node {
+  return {
+    "@type": "MedicalBusiness",
+    "@id": ids.practice,
+    name: `${site.role} ${site.name}`,
+    description: site.description,
+    url: absoluteUrl("/"),
+    logo: ref(ids.picture(logoImage)),
+    image: practicePictures.map((picture) => ref(ids.picture(picture))),
+    telephone: site.phoneDisplay,
+    email: site.email,
+    sameAs: [site.instagram.href],
+    founder: ref(ids.person),
+    employee: ref(ids.person),
+    knowsLanguage: "tr",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: `${site.address.street}, ${site.address.building}`,
+      addressLocality: site.address.district,
+      addressRegion: site.address.city,
+      addressCountry: site.address.country,
+    },
+    hasMap: mapUrl,
+    areaServed: [istanbul, { "@type": "AdministrativeArea", name: site.address.district }],
+    openingHoursSpecification: site.hours.flatMap((entry) =>
+      entry.schema
+        ? [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: entry.schema.days.map((day) => `https://schema.org/${day}`),
+              opens: entry.schema.opens,
+              closes: entry.schema.closes,
+            },
+          ]
+        : [],
+    ),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Randevu ve bilgi talebi",
+      telephone: site.phoneDisplay,
+      email: site.email,
+      url: site.whatsappHref,
+      availableLanguage: "tr",
+      areaServed: site.address.country,
+    },
+    knowsAbout: [approach.name, ...topics.map((topic) => topic.title)],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Çalışma alanları",
+      itemListElement: services.map((service) => ({ "@type": "Offer", itemOffered: ref(ids.service(service.slug)) })),
+    },
+  };
+}
+
+function serviceNodes(): Node[] {
+  return services.map((service) => ({
+    "@type": "Service",
+    "@id": ids.service(service.slug),
+    name: service.title,
+    description: `${service.summary} ${service.detail}`,
+    url: ids.service(service.slug),
+    provider: ref(ids.practice),
+    areaServed: istanbul,
+    audience: { "@type": "PeopleAudience", audienceType: service.audience, suggestedMinAge: 18 },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      name: "Klinikte yüz yüze görüşme",
+      serviceLocation: ref(ids.practice),
+      serviceUrl: absoluteUrl("/randevu"),
+    },
+  }));
+}
+
+function approachNode(): Node {
+  return {
+    "@type": "PsychologicalTreatment",
+    "@id": ids.approach,
+    name: approach.name,
+    alternateName: approach.short,
+    description: approach.definition,
+    url: absoluteUrl("/terapi-yaklasimim"),
+  };
+}
+
+/**
+ * Didem Üngör Dörtkol. The short form names her and links her to the
+ * practice; the full form adds her schooling, titles and certificates, and is
+ * used on the two pages where a visitor can read them.
+ */
+function personNode(full: boolean): Node {
+  const person: Node = {
+    "@type": "Person",
+    "@id": ids.person,
+    name: site.name,
+    jobTitle: site.roleLong,
+    description: site.description,
+    url: absoluteUrl("/hakkimda"),
+    image: ref(ids.picture(portraitImage)),
+    knowsLanguage: "tr",
+    sameAs: [site.instagram.href],
+    worksFor: ref(ids.practice),
+  };
+  if (!full) return person;
+
+  const university = (name: string) => {
+    const match = universities.find((entry) => entry.name === name);
+    return { "@type": "CollegeOrUniversity", name, ...(match ? { url: match.url } : {}) };
+  };
+
+  return {
+    ...person,
+    mainEntityOfPage: absoluteUrl("/hakkimda"),
+    telephone: site.phoneDisplay,
+    email: site.email,
+    workLocation: ref(ids.practice),
+    hasOccupation: { "@type": "Occupation", name: site.role, occupationLocation: istanbul },
+    alumniOf: universities.map((entry) => university(entry.name)),
+    award: [...awards],
+    hasCredential: [
+      ...credentials.map((credential) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: credential.name,
+        credentialCategory: credential.category,
+        ...(credential.level ? { educationalLevel: credential.level } : {}),
+        recognizedBy: university(credential.issuer),
+      })),
+      ...certificates.map((certificate) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: `${certificate} uygulayıcı sertifikası`,
+        credentialCategory: "certificate",
+        recognizedBy: { "@type": "Organization", name: certificateIssuer.name, url: certificateIssuer.url },
+      })),
+    ],
+    knowsAbout: [
+      ref(ids.approach),
+      ...services.map((service) => service.title),
+      ...topics.map((topic) => topic.title),
+      ...trainings,
     ],
   };
 }
 
-export function faqGraph() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
+/** The nodes every page carries. */
+function siteNodes(fullPerson: boolean): Node[] {
+  return [
+    websiteNode(),
+    practiceNode(),
+    personNode(fullPerson),
+    ...serviceNodes(),
+    approachNode(),
+    ...[logoImage, portraitImage, ...practicePictures].map(pictureNode),
+  ];
 }
 
-export function breadcrumbGraph(trail: { name: string; path: string }[]) {
+function breadcrumbNode(path: string, trail: Crumb[]): Node {
   return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": ids.breadcrumb(path),
     itemListElement: [{ name: "Ana Sayfa", path: "/" }, ...trail].map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${siteUrl}${item.path === "/" ? "" : item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
 
-export function postGraph(post: { slug: string; title: string; excerpt: string; published_at: string; updated_at: string }) {
+type PageInput = {
+  path: string;
+  /** The page's own title, without the site name. The home page leaves it out. */
+  title?: string;
+  description?: string;
+  /** The schema.org page type; an ordinary page is a "WebPage". */
+  type?: string | string[];
+  /** The way to this page from the home page. The home page has none. */
+  trail?: Crumb[];
+  about?: unknown;
+  mainEntity?: unknown;
+  mentions?: unknown;
+  /** The picture that best represents the page. */
+  picture?: Picture;
+  /** Pictures shown on this page only. */
+  pictures?: Picture[];
+  /** Use the full description of Didem Üngör Dörtkol; see `personNode`. */
+  fullPerson?: boolean;
+  /** Further nodes that belong to this page. */
+  nodes?: Node[];
+};
+
+/** Everything a search engine is told on one page, as a single graph. */
+export function pageGraph({ path, title, description, type, trail = [], about, mainEntity, mentions, picture, pictures = [], fullPerson = false, nodes = [] }: PageInput): Node {
+  const page: Node = {
+    "@type": type ?? "WebPage",
+    "@id": ids.page(path),
+    url: absoluteUrl(path),
+    name: title ? `${title} | ${site.name}` : defaultTitle,
+    ...(description ? { description } : {}),
+    inLanguage: language,
+    isPartOf: ref(ids.website),
+    ...(about ? { about } : {}),
+    ...(mainEntity ? { mainEntity } : {}),
+    ...(mentions ? { mentions } : {}),
+    ...(picture ? { primaryImageOfPage: ref(ids.picture(picture)) } : {}),
+    ...(trail.length > 0 ? { breadcrumb: ref(ids.breadcrumb(path)) } : {}),
+  };
+
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.published_at,
-    dateModified: post.updated_at,
-    inLanguage: "tr-TR",
-    mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
-    author: { "@id": personId },
-    publisher: { "@id": personId },
+    "@graph": [
+      page,
+      ...(trail.length > 0 ? [breadcrumbNode(path, trail)] : []),
+      ...nodes,
+      ...siteNodes(fullPerson),
+      ...pictures.map(pictureNode),
+    ],
   };
+}
+
+/** References for a page's `about` and `mainEntity`. */
+export const entity = {
+  practice: ref(ids.practice),
+  person: ref(ids.person),
+  approach: ref(ids.approach),
+  blog: ref(ids.blog),
+  services: services.map((service) => ref(ids.service(service.slug))),
+};
+
+/** The questions and answers shown on the home page. */
+export function faqQuestions(): Node[] {
+  return faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  }));
+}
+
+/** A titled list that a page shows, such as the topics or the steps of the process. */
+export function listNode(name: string, items: readonly { title: string; text: string }[], { ordered = false } = {}): Node {
+  return {
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    ...(ordered ? { itemListOrder: "https://schema.org/ItemListOrderAscending" } : {}),
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.title,
+      description: item.text,
+    })),
+  };
+}
+
+type PostFacts = { slug: string; title: string; excerpt: string; published_at: string; updated_at: string };
+
+/** The blog as a whole. `posts` lists what the page shows; a post page passes none. */
+export function blogNode(posts: PostFacts[] = []): Node {
+  return {
+    "@type": "Blog",
+    "@id": ids.blog,
+    name: `${site.name} Blog`,
+    description: "Psikoloji ve terapi süreci üzerine yazılar.",
+    url: absoluteUrl("/blog"),
+    inLanguage: language,
+    author: ref(ids.person),
+    publisher: ref(ids.practice),
+    ...(posts.length > 0
+      ? {
+          blogPost: posts.map((post) => ({
+            "@type": "BlogPosting",
+            "@id": ids.article(`/blog/${post.slug}`),
+            headline: post.title,
+            url: absoluteUrl(`/blog/${post.slug}`),
+            datePublished: post.published_at,
+            dateModified: post.updated_at,
+            author: ref(ids.person),
+          })),
+        }
+      : {}),
+  };
+}
+
+/** One blog post: the page, its place in the blog and the article itself. */
+export function postGraph(post: PostFacts & { content: string }): Node {
+  const path = `/blog/${post.slug}`;
+  return pageGraph({
+    path,
+    title: post.title,
+    description: post.excerpt || undefined,
+    trail: [
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path },
+    ],
+    mainEntity: ref(ids.article(path)),
+    nodes: [
+      {
+        "@type": "BlogPosting",
+        "@id": ids.article(path),
+        headline: post.title,
+        ...(post.excerpt ? { description: post.excerpt } : {}),
+        url: absoluteUrl(path),
+        datePublished: post.published_at,
+        dateModified: post.updated_at,
+        inLanguage: language,
+        wordCount: post.content.split(/\s+/).filter(Boolean).length,
+        mainEntityOfPage: ref(ids.page(path)),
+        isPartOf: ref(ids.blog),
+        author: ref(ids.person),
+        publisher: ref(ids.practice),
+      },
+      blogNode(),
+    ],
+  });
 }

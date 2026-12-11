@@ -3,13 +3,16 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+const page = {
   title: "Gizlilik ve KVKK Aydınlatma Metni",
   description: "6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca hazırlanan gizlilik ve aydınlatma metni.",
-  alternates: { canonical: "/kvkk" },
+  path: "/kvkk",
 };
+
+export const metadata: Metadata = pageMetadata(page);
 
 export default function PrivacyPage() {
   return (
@@ -104,7 +107,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <JsonLd data={breadcrumbGraph([{ name: "Gizlilik ve KVKK", path: "/kvkk" }])} />
+      <JsonLd data={pageGraph({ ...page, trail: [{ name: "Gizlilik ve KVKK", path: page.path }] })} />
     </>
   );
 }

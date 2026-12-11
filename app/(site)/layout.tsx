@@ -1,10 +1,8 @@
 import type { ReactNode } from "react";
-import { JsonLd } from "@/components/json-ld";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
-import { siteGraph } from "@/lib/structured-data";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -22,7 +20,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       </main>
       <SiteFooter />
       <WhatsAppFab />
-      <JsonLd data={siteGraph()} />
     </>
   );
 }

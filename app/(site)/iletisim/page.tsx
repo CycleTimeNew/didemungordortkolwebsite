@@ -6,14 +6,16 @@ import { MapEmbed } from "@/components/map-embed";
 import { Reveal } from "@/components/motion/reveal";
 import { PageIntro } from "@/components/page-intro";
 import { emergencyNote, site } from "@/lib/site";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
+import { entity, pageGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+const page = {
   title: "İletişim",
-  description:
-    "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı. Telefon, WhatsApp, e-posta, Instagram, adres ve çalışma saatleri.",
-  alternates: { canonical: "/iletisim" },
+  description: "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı. Telefon, WhatsApp, e-posta, Instagram, adres ve çalışma saatleri.",
+  path: "/iletisim",
 };
+
+export const metadata: Metadata = pageMetadata(page);
 
 export default function ContactPage() {
   return (
@@ -66,7 +68,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <JsonLd data={breadcrumbGraph([{ name: "İletişim", path: "/iletisim" }])} />
+      <JsonLd data={pageGraph({ ...page, type: "ContactPage", trail: [{ name: "İletişim", path: page.path }], mainEntity: entity.practice })} />
     </>
   );
 }

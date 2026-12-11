@@ -6,14 +6,17 @@ import { PageIntro } from "@/components/page-intro";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { isAppointmentFormEnabled } from "@/lib/env";
 import { emergencyNote, site } from "@/lib/site";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
+import { entity, pageGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+const page = {
   title: "Randevu Talebi",
   description:
     "Klinik Psikolog Didem Üngör Dörtkol ile görüşmek için randevu talebinizi WhatsApp’tan iletin. Görüşmeler Üsküdar Bağlarbaşı’nda, randevu ile yapılır.",
-  alternates: { canonical: "/randevu" },
+  path: "/randevu",
 };
+
+export const metadata: Metadata = pageMetadata(page);
 
 const steps = [
   "Talebinizi WhatsApp’tan iletirsiniz.",
@@ -91,7 +94,7 @@ export default function AppointmentPage() {
         </div>
       </section>
 
-      <JsonLd data={breadcrumbGraph([{ name: "Randevu Talebi", path: "/randevu" }])} />
+      <JsonLd data={pageGraph({ ...page, trail: [{ name: "Randevu Talebi", path: page.path }], about: entity.practice })} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { defaultTitle, shareCard } from "@/lib/metadata";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -19,8 +20,6 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const defaultTitle = `${site.name} | ${site.role}, Üsküdar`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: defaultTitle, template: `%s | ${site.name}` },
@@ -32,12 +31,10 @@ export const metadata: Metadata = {
   category: "health",
   openGraph: {
     type: "website",
-    locale: "tr_TR",
-    siteName: `${site.name} | ${site.role}`,
+    ...shareCard,
     title: defaultTitle,
     description: site.description,
     url: siteUrl,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
   },
   twitter: {
     card: "summary_large_image",
@@ -45,7 +42,8 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
+  // Every public page may be indexed, with full-length snippets and large image previews.
+  robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
   formatDetection: { telephone: false, address: false, email: false },
 };
 

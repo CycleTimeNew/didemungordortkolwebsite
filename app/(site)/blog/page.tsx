@@ -4,14 +4,17 @@ import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
 import { getPublishedPosts } from "@/lib/posts";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
+import { blogNode, entity, pageGraph } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+const page = {
   title: "Blog",
   description: "Klinik Psikolog Didem Üngör Dörtkol’un psikoloji ve terapi süreci üzerine yazıları.",
-  alternates: { canonical: "/blog" },
+  path: "/blog",
 };
+
+export const metadata: Metadata = pageMetadata(page);
 
 export default async function BlogPage() {
   const posts = await getPublishedPosts();
@@ -62,7 +65,15 @@ export default async function BlogPage() {
       </section>
 
       <RequestBand />
-      <JsonLd data={breadcrumbGraph([{ name: "Blog", path: "/blog" }])} />
+      <JsonLd
+        data={pageGraph({
+          ...page,
+          type: "CollectionPage",
+          trail: [{ name: "Blog", path: page.path }],
+          mainEntity: entity.blog,
+          nodes: [blogNode(posts)],
+        })}
+      />
     </>
   );
 }
