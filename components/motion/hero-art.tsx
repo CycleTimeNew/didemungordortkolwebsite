@@ -10,6 +10,8 @@ type HeroArtProps = {
   alt: string;
   /** "arch" for a picture with a centred subject, "leaf" for a portrait whose subject sits to one side. */
   shape?: "arch" | "leaf";
+  /** How wide the picture is drawn at each screen width, so the browser fetches a fitting file. */
+  sizes?: string;
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +21,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * the hero scrolls away they drift apart and the picture moves inside its frame.
  * Where the frame starts below the fold it also grows as it comes up.
  */
-export function HeroArt({ image, alt, shape = "arch" }: HeroArtProps) {
+export function HeroArt({ image, alt, shape = "arch", sizes = "(min-width: 1024px) 38vw, (min-width: 640px) 26rem, 86vw" }: HeroArtProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 20%", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "13%"]);
@@ -69,7 +71,7 @@ export function HeroArt({ image, alt, shape = "arch" }: HeroArtProps) {
               preload
               fetchPriority="high"
               placeholder="blur"
-              sizes="(min-width: 1024px) 38vw, (min-width: 640px) 26rem, 86vw"
+              sizes={sizes}
               className="object-cover"
             />
           </motion.div>

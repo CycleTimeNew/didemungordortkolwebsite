@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ClinicPhotos } from "@/components/clinic-photos";
+import { ExampleApproaches } from "@/components/example-approaches";
+import { FabGate } from "@/components/fab-gate";
 import { Faq } from "@/components/faq";
+import { HowWeWork } from "@/components/how-we-work";
+import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { JsonLd } from "@/components/json-ld";
 import { LatestPosts } from "@/components/latest-posts";
 import { Drift } from "@/components/motion/drift";
@@ -12,11 +17,12 @@ import { Reveal } from "@/components/motion/reveal";
 import { PinnedStatement } from "@/components/motion/pinned-statement";
 import { ScrollStrip } from "@/components/motion/scroll-strip";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
-import { ProcessSteps } from "@/components/process-steps";
 import { RequestBand } from "@/components/request-band";
+import { TrustBar } from "@/components/trust-bar";
 import { buttonClasses } from "@/components/ui/button";
+import { whatsappQuestion } from "@/components/whatsapp-fab";
 import { portraitImage } from "@/lib/media";
-import { services, site, topics } from "@/lib/site";
+import { services, topics, whatsappLink } from "@/lib/site";
 import { faqGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -45,47 +51,63 @@ const profile = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
+      {/* Opening screen: what is offered, by whom, how to get in touch, and why to trust it */}
       <section className="relative overflow-hidden pt-[4.75rem]">
-        <div className="shell grid items-center gap-x-12 gap-y-16 pb-[clamp(4.5rem,9vw,8rem)] pt-[clamp(2.75rem,6vw,5.5rem)] lg:grid-cols-12">
+        <div className="shell grid items-center gap-x-12 gap-y-12 pb-[clamp(2.25rem,min(3.6vw,5.5svh),3.25rem)] pt-[clamp(1.5rem,min(3.6vw,5.5svh),3.25rem)] lg:grid-cols-12">
           <HeroText className="lg:col-span-7">
             <HeroLine>
-              <p className="kicker flex items-center gap-3.5">
-                <span aria-hidden="true" className="h-px w-9 bg-forest/50" />
-                <span>
-                  Klinik Psikolog <span translate="no">{site.name}</span>
-                </span>
+              <h1 className="display-hero">Kaygı, tükenmişlik ve ilişki döngülerinde yapılandırılmış, bilimsel terapi.</h1>
+            </HeroLine>
+            <HeroLine className="mt-5 flex items-center gap-4 sm:gap-6 lg:mt-7 lg:block">
+              {/* On a phone the portrait sits beside the sentence that names her, so both fit on the first screen. */}
+              <div className="leaf relative aspect-[4/5] w-[36%] max-w-[11rem] shrink-0 overflow-hidden bg-sand-soft lg:hidden">
+                <Image
+                  src={portraitImage.src}
+                  alt={portraitImage.alt}
+                  fill
+                  preload
+                  fetchPriority="high"
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 1px, (min-width: 640px) 11rem, 36vw"
+                  className="object-cover object-[50%_22%]"
+                />
+              </div>
+              <p className="max-w-[35rem] text-[1rem] leading-[1.6] text-ink-soft sm:text-[1.15rem] lg:text-[clamp(1.1rem,1.35vw,1.3rem)] lg:leading-[1.65]">
+                Uzman Klinik Psikolog <span translate="no">Didem Üngör Dörtkol</span> ile Üsküdar’da yüz yüze ve online Yetişkin &amp; Çift
+                Terapisi (BDT Odaklı).
               </p>
             </HeroLine>
-            <HeroLine>
-              <h1 className="display-xl mt-6 max-w-[19ch]">Kendinizi anlamaya, keşfetmeye ve kendinize alan açmaya doğru.</h1>
-            </HeroLine>
-            <HeroLine>
-              <p className="lead mt-7 max-w-[35rem]">
-                Yaşamın farklı dönemlerinde karşılaştığınız duygusal ve psikolojik zorlukları anlamlandırabileceğiniz, kendinizi ifade
-                edebileceğiniz güvenli bir alan.
-              </p>
-            </HeroLine>
-            <HeroLine className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <Link href="/randevu" className={buttonClasses({ size: "lg" })}>
-                Randevu Talebi Oluştur
-              </Link>
-              <Link href="/hakkimda" className="link-quiet py-2 text-[0.98rem] font-medium">
-                Beni Daha Yakından Tanıyın
-              </Link>
-            </HeroLine>
-            <HeroLine>
-              <p className="mt-11 max-w-[31rem] border-t border-ink/12 pt-5 text-[0.95rem] text-ink-soft">
-                Üsküdar Bağlarbaşı’ndaki kliniğimde, 18 yaş ve üzeri yetişkinlerle ve çiftlerle çalışıyorum.
-              </p>
+            <HeroLine className="mt-6 lg:mt-9">
+              <FabGate className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
+                <Link href="/randevu" className={buttonClasses({ size: "lg" })}>
+                  Ön Görüşme / Randevu Talebi
+                </Link>
+                <a
+                  href={whatsappLink(whatsappQuestion)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses({ variant: "outline", size: "lg" })}
+                >
+                  <WhatsAppIcon className="size-5 text-forest" />
+                  WhatsApp’tan Hızlı Sor
+                </a>
+              </FabGate>
             </HeroLine>
           </HeroText>
 
-          <div className="px-7 sm:px-0 lg:col-span-5 lg:col-start-8">
-            <HeroArt image={portraitImage.src} alt={portraitImage.alt} shape="leaf" />
+          {/* The frame never grows taller than the screen allows, so the strip below stays on the first screen of a laptop. */}
+          <div className="hidden lg:col-span-5 lg:col-start-8 lg:block">
+            <div className="mx-auto w-full max-w-[clamp(17rem,calc((100svh-19.5rem)*0.8),100%)]">
+              <HeroArt image={portraitImage.src} alt={portraitImage.alt} shape="leaf" sizes="(min-width: 1024px) 34vw, 1px" />
+            </div>
           </div>
         </div>
+        <TrustBar />
       </section>
+
+      <HowWeWork />
+
+      <ExampleApproaches />
 
       <ScrollStrip words={["Anlamak", "Keşfetmek", "Alan açmak"]} />
 
@@ -170,31 +192,6 @@ export default function HomePage() {
           </div>
         </div>
       </ExpandBand>
-
-      {/* Approach and process */}
-      <section className="section-y" aria-labelledby="yaklasim-baslik">
-        <div className="shell grid gap-x-12 gap-y-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <Reveal>
-                <h2 id="yaklasim-baslik" className="display-lg">
-                  Terapi yaklaşımım
-                </h2>
-                <p className="mt-6 max-w-[28rem] text-ink-soft">
-                  Bilişsel Davranışçı Terapi; düşünceler, duygular ve davranışlar arasındaki ilişkiye odaklanan, belirli hedefler etrafında
-                  yapılandırılan ve danışanla iş birliği içinde yürütülen bir psikoterapi yaklaşımıdır.
-                </p>
-                <Link href="/terapi-yaklasimim" className="link-quiet mt-7 inline-block py-2 font-medium">
-                  Yaklaşımımı ve süreci okuyun
-                </Link>
-              </Reveal>
-            </div>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <ProcessSteps />
-          </div>
-        </div>
-      </section>
 
       <ClinicPhotos />
 

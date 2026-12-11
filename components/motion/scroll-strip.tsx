@@ -5,8 +5,8 @@ import { Fragment, useRef } from "react";
 
 /**
  * One line of large type that travels sideways as the page is scrolled past
- * it. Decorative: the words repeat the hero headline, so it is hidden from
- * assistive technology.
+ * it. Decorative: the words add nothing the surrounding sections do not say,
+ * so it is hidden from assistive technology.
  */
 export function ScrollStrip({ words }: { words: readonly string[] }) {
   const ref = useRef<HTMLDivElement>(null);

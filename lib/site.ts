@@ -10,7 +10,7 @@ export const site = {
   role: "Klinik Psikolog",
   roleLong: "Klinik Psikolog ve Aile Danışmanı",
   description:
-    "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı’ndaki kliniğinde 18 yaş ve üzeri yetişkinlerle ve çiftlerle Bilişsel Davranışçı Terapi odaklı çalışıyor.",
+    "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı’ndaki kliniğinde yüz yüze ve online olarak 18 yaş ve üzeri yetişkinlerle ve çiftlerle Bilişsel Davranışçı Terapi odaklı çalışıyor.",
   email: "didem_ungor@hotmail.com",
   phoneDisplay: "+90 533 612 39 63",
   phoneHref: "tel:+905336123963",
@@ -120,6 +120,78 @@ export const certificates = [
 
 export const trainings = ["Kognitif Terapi", "Aile ve Çift Terapisi", "EMDR", "Depresyon", "Travmatik Stres Bozukluğu"] as const;
 
+/**
+ * The three credentials shown in the strip under the opening screen. Each one
+ * repeats a fact from `education` or `certificates`; keep them in step.
+ */
+export const trustPoints = [
+  {
+    key: "egitim",
+    title: "Doğuş Üniversitesi Psikoloji bölüm birinciliği",
+    detail: "Okan Üniversitesi Klinik Psikoloji yüksek lisansı",
+  },
+  {
+    key: "supervizyon",
+    title: "Dr. Emel Stroup’tan BDT süpervizyonu",
+    detail: "Kadir Has Üniversitesi Aile Danışmanlığı programı",
+  },
+  {
+    key: "testler",
+    title: "Türk Psikologlar Derneği onaylı test yetkinliği",
+    detail: "MMPI ve WISC-R uygulayıcı sertifikaları",
+  },
+] as const;
+
+/** What working together looks like, from the first session on. Shown on the home page. */
+export const workSteps = [
+  {
+    phase: "İlk görüşme",
+    title: "Değerlendirme ve harita çıkarma",
+    text: "İlk görüşmede sizi buraya getiren konuyu, yaşam öykünüzü ve beklentilerinizi konuşuruz. Zorlanmanın nasıl başladığını ve neyin sürdürdüğünü birlikte haritalandırır, çalışma hedeflerini belirleriz.",
+  },
+  {
+    phase: "Düzenli seanslar",
+    title: "BDT ile düşünce ve davranış kalıplarını dönüştürme",
+    text: "Düşünce, duygu ve davranış arasındaki bağlantıları seanslarda birlikte inceleriz. Zorlayan kalıpları fark etmeyi, sınamayı ve yerlerine daha işlevsel olanları koymayı adım adım çalışırız.",
+  },
+  {
+    phase: "Seans aralarında ve sonrasında",
+    title: "Sürdürülebilir iyileşme ve seans dışı araçlar",
+    text: "Seansta çalıştıklarımızı gündelik hayata taşımanız için seans aralarında uygulayabileceğiniz çalışmalar ve araçlar belirleriz. Amaç, süreç bittikten sonra da kullanabileceğiniz becerilerle ilerlemenizdir.",
+  },
+] as const;
+
+/**
+ * General illustrations of how a common difficulty is approached. They are not
+ * client stories and must never be worded as one.
+ */
+export const exampleApproaches = [
+  {
+    key: "kaygi",
+    title: "Panik ve yaygın kaygı",
+    situation:
+      "Çarpıntı ya da nefes darlığı gibi bedensel belirtiler “başıma kötü bir şey gelecek” düşüncesiyle büyür; kişi bu duyumları tetikleyen yerlerden ve durumlardan kaçınmaya başlar.",
+    approach:
+      "BDT’de kaygı döngüsünü birlikte çözümler, felaketleştiren yorumları sınar ve kaçınılan durumlara kademeli olarak yaklaşmayı çalışırız.",
+  },
+  {
+    key: "iliski",
+    title: "İlişki ve çift çatışmaları",
+    situation:
+      "Aynı tartışma farklı konularla tekrar eder; taraflardan biri üstüne gittikçe diğeri geri çekilir ve ikisi de anlaşılmadığını hisseder.",
+    approach:
+      "Çift görüşmelerinde bu döngüyü görünür kılar, karşılıklı varsayımları ve iletişim alışkanlıklarını ele alır, sorun çözme becerilerini çalışırız.",
+  },
+  {
+    key: "ozdeger",
+    title: "Özdeğer ve tükenmişlik",
+    situation:
+      "Kişi ne kadar çalışırsa çalışsın yeterli olmadığını düşünür; dinlenmek suçluluk yaratır, enerji ve istek giderek azalır.",
+    approach:
+      "Katı kuralları ve mükemmeliyetçi beklentileri inceler, sınır koymayı ve değer verilen etkinliklere yeniden yer açmayı planlarız.",
+  },
+] as const;
+
 export const processSteps = [
   {
     title: "İlk iletişim",
@@ -156,7 +228,7 @@ export const faqs = [
   {
     question: "Görüşmeler nerede yapılıyor?",
     answer:
-      "Görüşmeler Üsküdar Bağlarbaşı’ndaki kliniğimde yapılır: Barbaros Mah. Serçe Sk. No: 24, Kurtuluş Apartmanı, Daire 4, Üsküdar / İstanbul.",
+      "Görüşmeler yüz yüze ya da online yapılır. Yüz yüze görüşmelerin adresi Üsküdar Bağlarbaşı’ndaki kliniğimdir: Barbaros Mah. Serçe Sk. No: 24, Kurtuluş Apartmanı, Daire 4, Üsküdar / İstanbul.",
   },
   {
     question: "Çalışma saatleriniz nedir?",
