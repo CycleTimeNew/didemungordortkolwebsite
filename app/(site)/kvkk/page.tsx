@@ -40,6 +40,11 @@ export default function PrivacyPage() {
               Site, barındırma hizmeti sağlayıcısı tarafından güvenlik ve hizmetin sürdürülmesi amacıyla teknik erişim kayıtları (ör. IP
               adresi, tarayıcı bilgisi) tutabilir.
             </p>
+            <p>
+              İletişim sayfasındaki harita Google tarafından sunulur ve yalnızca “Haritayı göster” düğmesine bastığınızda yüklenir. Harita
+              yüklendiğinde tarayıcınız Google’a bağlanır; Google bu sırada IP adresiniz gibi teknik verileri işleyebilir ve çerez
+              kullanabilir. Düğmeye basmadığınız sürece Google ile bir bağlantı kurulmaz.
+            </p>
 
             <h2>Randevu talebi formu</h2>
             <p>Sitedeki randevu talebi formunu doldurduğunuzda aşağıdaki veriler işlenir:</p>

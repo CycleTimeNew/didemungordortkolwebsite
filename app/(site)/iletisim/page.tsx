@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ContactList } from "@/components/contact-list";
 import { DirectionsLinks } from "@/components/directions-links";
 import { JsonLd } from "@/components/json-ld";
+import { MapEmbed } from "@/components/map-embed";
+import { Reveal } from "@/components/motion/reveal";
 import { PageIntro } from "@/components/page-intro";
 import { buttonClasses } from "@/components/ui/button";
 import { emergencyNote, site } from "@/lib/site";
@@ -57,6 +59,12 @@ export default function ContactPage() {
 
             <p className="border-l-2 border-sage pl-5 text-[0.95rem] text-ink-soft">{emergencyNote}</p>
           </div>
+        </div>
+
+        <div className="shell mt-[clamp(3.5rem,7vw,6rem)]">
+          <Reveal>
+            <MapEmbed />
+          </Reveal>
         </div>
       </section>
 

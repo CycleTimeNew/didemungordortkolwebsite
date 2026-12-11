@@ -35,6 +35,9 @@ export const site = {
  */
 const mapDestination = encodeURIComponent("Barbaros Mah. Serçe Sk. No:24, Üsküdar, İstanbul");
 
+/** Google's keyless embed of the same address, for the map on the contact page. */
+export const mapEmbedSrc = `https://www.google.com/maps?q=${mapDestination}&z=16&hl=tr&output=embed`;
+
 /** Links that open turn-by-turn directions to the practice from wherever the visitor is. */
 export const directions = {
   google: `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`,
