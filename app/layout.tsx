@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Animated blocks start transparent; without JavaScript they must simply be visible. */}
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}[data-scroll-line]{transform:none!important}"}</style>
+          <style>{"[data-reveal],[data-scroll-fx]{opacity:1!important;transform:none!important;clip-path:none!important}[data-scroll-line]{transform:none!important}[data-scroll-progress]{display:none}"}</style>
         </noscript>
       </head>
       <body className="min-h-dvh overflow-x-clip antialiased">

@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { WhatsAppIcon } from "@/components/icons/whatsapp";
+import { Drift } from "@/components/motion/drift";
 import { Reveal } from "@/components/motion/reveal";
+import { whatsappGreeting } from "@/components/whatsapp-fab";
 import { buttonClasses } from "@/components/ui/button";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -7,7 +10,7 @@ import { site, whatsappLink } from "@/lib/site";
 export function RequestBand() {
   return (
     <section className="relative overflow-hidden bg-sand-soft" aria-labelledby="randevu-cagri-baslik">
-      <div aria-hidden="true" className="pebble pointer-events-none absolute -left-28 -top-24 aspect-[5/6] w-[24rem] bg-sand/60" />
+      <Drift className="pebble pointer-events-none absolute -left-28 -top-24 aspect-[5/6] w-[24rem] bg-sand/60" y={80} rotate={-28} scale={1.18} />
       <div className="shell section-y relative grid gap-x-12 gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
           <h2 id="randevu-cagri-baslik" className="display-lg max-w-[18ch]">
@@ -21,11 +24,12 @@ export function RequestBand() {
               Randevu Talebi Oluştur
             </Link>
             <a
-              href={whatsappLink("Merhaba, randevu talebinde bulunmak istiyorum.")}
+              href={whatsappLink(whatsappGreeting)}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClasses({ variant: "outline", size: "lg" })}
             >
+              <WhatsAppIcon className="size-5 text-forest" />
               WhatsApp’tan yazın
             </a>
           </div>

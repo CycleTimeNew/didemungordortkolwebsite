@@ -12,11 +12,11 @@ type RevealProps = {
 };
 
 /**
- * A slow fade as a block enters the viewport. Used for a few key blocks per
+ * A slow rise and fade as a block enters the viewport. Used for a few key blocks per
  * page, not for every element. Without JavaScript the block is simply visible
  * (see the noscript rule in the root layout).
  */
-export function Reveal({ children, className, delay = 0, distance = 16 }: RevealProps) {
+export function Reveal({ children, className, delay = 0, distance = 38 }: RevealProps) {
   return (
     <motion.div
       data-reveal=""
@@ -24,7 +24,7 @@ export function Reveal({ children, className, delay = 0, distance = 16 }: Reveal
       initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay }}
+      transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </motion.div>

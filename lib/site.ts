@@ -3,7 +3,7 @@
  * the address or the opening hours is made in one place.
  */
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://didem.dortkol.app").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://klinikpsikologdidemungor.com").replace(/\/$/, "");
 
 export const site = {
   name: "Didem Üngör Dörtkol",

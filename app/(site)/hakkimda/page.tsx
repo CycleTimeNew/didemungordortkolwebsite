@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { JsonLd } from "@/components/json-ld";
+import { ArchImage } from "@/components/motion/arch-image";
+import { Drift } from "@/components/motion/drift";
 import { Reveal } from "@/components/motion/reveal";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
@@ -27,17 +28,8 @@ export default function AboutPage() {
         <div className="shell grid gap-x-12 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="relative mx-auto max-w-[22rem] lg:sticky lg:top-32 lg:mx-0">
-              <div aria-hidden="true" className="absolute -bottom-8 -left-8 aspect-square w-[55%] rounded-full bg-sand" />
-              <div className="arch relative aspect-[4/5] overflow-hidden bg-sand-soft">
-                <Image
-                  src={heroImage.src}
-                  alt={heroImage.alt}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 28vw, 22rem"
-                  className="object-cover"
-                />
-              </div>
+              <Drift className="absolute -bottom-8 -left-8 aspect-square w-[55%] rounded-full bg-sand" y={46} scale={1.15} />
+              <ArchImage image={heroImage.src} alt={heroImage.alt} sizes="(min-width: 1024px) 28vw, 22rem" />
             </div>
           </div>
 

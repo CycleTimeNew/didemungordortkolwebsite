@@ -1,6 +1,6 @@
 # Didem Üngör Dörtkol — Klinik Psikolog
 
-Kişisel web sitesi: <https://didem.dortkol.app>
+Kişisel web sitesi: <https://klinikpsikologdidemungor.com> (ayrıca <https://didem.dortkol.app>)
 
 Next.js (App Router), React, TypeScript, Tailwind CSS ve Motion ile yazıldı; Vercel'de yayınlanır.
 `main` dalına yapılan her gönderim canlı siteyi günceller.
@@ -53,7 +53,7 @@ WhatsApp, telefon ve e-posta seçeneklerini gösterir. Aşağıdaki değişkenle
 
 | Değişken | Ne için |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Sitenin adresi (varsayılan `https://didem.dortkol.app`) |
+| `NEXT_PUBLIC_SITE_URL` | Sitenin adresi (varsayılan `https://klinikpsikologdidemungor.com`); arama motorlarına bildirilen asıl adres |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Blog, yönetim paneli, taleplerin saklanması |
 | `APPOINTMENT_GATE_SECRET` | Talepleri yalnızca bu sunucunun kaydedebilmesi için gizli değer |
 | `RESEND_API_KEY`, `RESEND_FROM`, `APPOINTMENT_NOTIFY_TO` | Yeni talep geldiğinde e-posta bildirimi |

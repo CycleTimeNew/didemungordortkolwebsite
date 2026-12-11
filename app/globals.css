@@ -288,12 +288,35 @@
   }
 
   /* No fades or drawn lines: content is simply there. */
-  [data-reveal] {
+  [data-reveal],
+  [data-scroll-fx] {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
 
   [data-scroll-line] {
     transform: none !important;
   }
+
+  [data-scroll-progress] {
+    display: none;
+  }
+
+  .fab {
+    animation: none !important;
+  }
+}
+
+/* Floating WhatsApp shortcut ------------------------------------------ */
+
+@keyframes fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.fab {
+  animation: fab-in 0.9s var(--ease-gentle) 1.1s backwards;
 }

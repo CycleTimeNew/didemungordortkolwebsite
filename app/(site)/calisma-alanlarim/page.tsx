@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
+import { Drift } from "@/components/motion/drift";
+import { ExpandBand } from "@/components/motion/expand-band";
 import { Reveal } from "@/components/motion/reveal";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
 import { services, topics } from "@/lib/site";
@@ -38,24 +41,26 @@ export default function AreasPage() {
         </div>
       </section>
 
-      <section className="on-dark section-y relative overflow-hidden bg-forest text-cream" aria-labelledby="konular-baslik">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 aspect-square w-[32rem] rounded-full border border-cream/12" />
+      <ExpandBand className="on-dark section-y relative overflow-hidden bg-forest text-cream" labelledBy="konular-baslik">
+        <Drift className="pointer-events-none absolute -right-40 -top-40 aspect-square w-[32rem] rounded-full border border-cream/15" y={130} scale={1.2} />
         <div className="shell relative grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 id="konular-baslik" className="display-lg">
               En sık çalıştığım konular
             </h2>
           </Reveal>
-          <ul className="border-t border-cream/20 lg:col-span-7 lg:col-start-6">
+          <Stagger as="ul" className="border-b border-cream/20 lg:col-span-7 lg:col-start-6">
             {topics.map((topic) => (
-              <li key={topic.title} className="border-b border-cream/20 py-7">
-                <h3 className="display-md">{topic.title}</h3>
-                <p className="mt-3 max-w-[34rem] text-cream/75">{topic.text}</p>
-              </li>
+              <StaggerItem as="li" key={topic.title} line="top" lineClassName="bg-cream/25">
+                <div className="py-7">
+                  <h3 className="display-md">{topic.title}</h3>
+                  <p className="mt-3 max-w-[34rem] text-cream/75">{topic.text}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
         </div>
-      </section>
+      </ExpandBand>
 
       <section className="section-y">
         <div className="shell grid gap-x-12 gap-y-6 lg:grid-cols-12">

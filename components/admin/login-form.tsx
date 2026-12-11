@@ -16,7 +16,16 @@ export function LoginForm({ notice }: { notice?: string }) {
         <label htmlFor="email" className="text-[0.92rem] font-medium">
           E-posta
         </label>
-        <input id="email" name="email" type="email" autoComplete="username" spellCheck={false} required className={inputClass} />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          defaultValue={state?.values?.email}
+          autoComplete="username"
+          spellCheck={false}
+          required
+          className={inputClass}
+        />
       </div>
       <div>
         <label htmlFor="password" className="text-[0.92rem] font-medium">

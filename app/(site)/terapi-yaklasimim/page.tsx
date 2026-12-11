@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
+import { ExpandBand } from "@/components/motion/expand-band";
 import { Reveal } from "@/components/motion/reveal";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { PageIntro } from "@/components/page-intro";
 import { ProcessSteps } from "@/components/process-steps";
 import { RequestBand } from "@/components/request-band";
@@ -58,23 +60,25 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      <section className="on-dark section-y bg-forest text-cream" aria-labelledby="ilkeler-baslik">
+      <ExpandBand className="on-dark section-y bg-forest text-cream" labelledBy="ilkeler-baslik">
         <div className="shell">
           <Reveal>
             <h2 id="ilkeler-baslik" className="display-lg">
               Görüşmelerde gözettiklerim
             </h2>
           </Reveal>
-          <ul className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
+          <Stagger as="ul" gap={0.18} className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
             {principles.map((item) => (
-              <li key={item.title} className="border-t border-cream/25 pt-6">
-                <h3 className="display-md">{item.title}</h3>
-                <p className="mt-3 text-cream/75">{item.text}</p>
-              </li>
+              <StaggerItem as="li" key={item.title} line="top" lineClassName="bg-cream/30">
+                <div className="pt-6">
+                  <h3 className="display-md">{item.title}</h3>
+                  <p className="mt-3 text-cream/75">{item.text}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
         </div>
-      </section>
+      </ExpandBand>
 
       <section className="section-y" aria-labelledby="surec-baslik">
         <div className="shell grid gap-x-12 gap-y-14 lg:grid-cols-12">

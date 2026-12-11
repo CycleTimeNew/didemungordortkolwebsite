@@ -7,8 +7,10 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { BrandMark } from "@/components/brand-mark";
+import { WhatsAppIcon } from "@/components/icons/whatsapp";
+import { whatsappGreeting } from "@/components/whatsapp-fab";
 import { buttonClasses } from "@/components/ui/button";
-import { navigation, site } from "@/lib/site";
+import { navigation, site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string | null, href: string) {
@@ -120,6 +122,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <a
+            href={whatsappLink(whatsappGreeting)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp’tan yazın"
+            className="hidden size-11 items-center justify-center rounded-full border border-ink/20 text-forest transition-colors duration-300 hover:border-forest hover:bg-forest hover:text-cream sm:inline-flex"
+          >
+            <WhatsAppIcon className="size-5" />
+          </a>
           <Link href="/randevu" className={buttonClasses({ size: "sm", className: "hidden sm:inline-flex" })}>
             Randevu Talebi
           </Link>
@@ -164,6 +175,16 @@ export function SiteHeader() {
                   <Link href="/randevu" onClick={close} className={buttonClasses({ size: "lg", className: "w-full" })}>
                     Randevu Talebi Oluştur
                   </Link>
+                  <a
+                    href={whatsappLink(whatsappGreeting)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={close}
+                    className={buttonClasses({ variant: "outline", size: "lg", className: "w-full" })}
+                  >
+                    <WhatsAppIcon className="size-5 text-forest" />
+                    WhatsApp’tan yazın
+                  </a>
                   <p className="text-[0.95rem] leading-relaxed text-ink-soft">
                     <a href={site.phoneHref} className="link-quiet text-ink">
                       {site.phoneDisplay}

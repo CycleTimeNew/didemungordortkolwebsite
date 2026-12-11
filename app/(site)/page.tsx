@@ -3,9 +3,13 @@ import Link from "next/link";
 import { Faq } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { LatestPosts } from "@/components/latest-posts";
+import { Drift } from "@/components/motion/drift";
+import { ExpandBand } from "@/components/motion/expand-band";
 import { HeroArt } from "@/components/motion/hero-art";
 import { HeroLine, HeroText } from "@/components/motion/hero-text";
 import { Reveal } from "@/components/motion/reveal";
+import { ScrollWords } from "@/components/motion/scroll-words";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { ProcessSteps } from "@/components/process-steps";
 import { RequestBand } from "@/components/request-band";
 import { buttonClasses } from "@/components/ui/button";
@@ -84,14 +88,17 @@ export default function HomePage() {
       {/* About preview */}
       <section className="section-y border-t border-ink/10" aria-labelledby="hakkimda-baslik">
         <div className="shell grid gap-x-12 gap-y-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <h2 id="hakkimda-baslik" className="display-lg">
-              Hakkımda
-            </h2>
-            <p className="mt-8 font-display text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.32]">
-              Klinik psikolog ve aile danışmanıyım. Hastanelerde ve özel kliniklerde edindiğim deneyimin ardından, bugün Üsküdar
-              Bağlarbaşı’ndaki kendi kliniğimde danışanlarımla çalışıyorum.
-            </p>
+          <div className="lg:col-span-6">
+            <Reveal>
+              <h2 id="hakkimda-baslik" className="display-lg">
+                Hakkımda
+              </h2>
+            </Reveal>
+            <ScrollWords
+              className="mt-8 font-display text-[clamp(1.6rem,2.5vw,2.25rem)] leading-[1.3]"
+              text="Klinik psikolog ve aile danışmanıyım. Hastanelerde ve özel kliniklerde edindiğim deneyimin ardından, bugün Üsküdar Bağlarbaşı’ndaki kendi kliniğimde danışanlarımla çalışıyorum."
+            />
+            <Reveal>
             <p className="mt-6 max-w-[36rem] text-ink-soft">
               Doğuş Üniversitesi’nde psikoloji lisansımı bölüm birincisi olarak, ardından Okan Üniversitesi’nde yetişkin odaklı klinik
               psikoloji yüksek lisansımı tamamladım. Görüşmelerimde ağırlıklı olarak Bilişsel Davranışçı Terapi yaklaşımını
@@ -100,12 +107,13 @@ export default function HomePage() {
             <Link href="/hakkimda" className="link-quiet mt-8 inline-block py-2 font-medium">
               Özgeçmişimin tamamını okuyun
             </Link>
-          </Reveal>
+            </Reveal>
+          </div>
 
-          <Reveal className="lg:col-span-5 lg:col-start-8 lg:pt-4" delay={0.12}>
-            <dl className="border-t border-ink/12">
-              {profile.map((row) => (
-                <div key={row.label} className="grid gap-x-6 gap-y-2 border-b border-ink/12 py-6 sm:grid-cols-[9rem_1fr]">
+          <Stagger as="dl" className="border-b border-ink/12 lg:col-span-5 lg:col-start-8 lg:mt-4">
+            {profile.map((row) => (
+              <StaggerItem key={row.label} line="top">
+                <div className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[9rem_1fr]">
                   <dt className="text-[0.9rem] font-semibold text-forest">{row.label}</dt>
                   <dd className="space-y-1.5 text-[1rem] leading-snug">
                     {row.lines.map((line) => (
@@ -113,16 +121,16 @@ export default function HomePage() {
                     ))}
                   </dd>
                 </div>
-              ))}
-            </dl>
-          </Reveal>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 
       {/* Areas of work */}
-      <section className="on-dark section-y relative overflow-hidden bg-forest text-cream" aria-labelledby="alanlar-baslik">
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 aspect-square w-[34rem] rounded-full border border-cream/12" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-16 aspect-square w-[22rem] rounded-full border border-cream/12" />
+      <ExpandBand className="on-dark section-y relative overflow-hidden bg-forest text-cream" labelledBy="alanlar-baslik">
+        <Drift className="pointer-events-none absolute -bottom-40 -right-32 aspect-square w-[34rem] rounded-full border border-cream/15" y={110} scale={1.25} />
+        <Drift className="pointer-events-none absolute -bottom-24 -right-16 aspect-square w-[22rem] rounded-full border border-cream/15" y={190} scale={0.85} />
         <div className="shell relative">
           <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
@@ -133,33 +141,37 @@ export default function HomePage() {
                 18 yaş ve üzeri yetişkinlerle bireysel görüşmeler, çiftlerle de çift görüşmeleri yapıyorum.
               </p>
             </Reveal>
-            <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.1}>
-              <ul className="border-t border-cream/20">
-                {services.map((service) => (
-                  <li key={service.slug} className="border-b border-cream/20 py-7">
+            <Stagger as="ul" className="border-b border-cream/20 lg:col-span-6 lg:col-start-7">
+              {services.map((service) => (
+                <StaggerItem as="li" key={service.slug} line="top" lineClassName="bg-cream/25">
+                  <div className="py-7">
                     <h3 className="display-md">{service.title}</h3>
                     <p className="mt-3 max-w-[32rem] text-cream/75">{service.summary}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
           </div>
 
-          <Reveal className="mt-[clamp(3.5rem,7vw,6rem)]">
-            <h3 className="font-sans text-[0.95rem] font-semibold text-cream/80">En sık çalıştığım konular</h3>
-            <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-[clamp(3.5rem,7vw,6rem)]">
+            <Reveal>
+              <h3 className="font-sans text-[0.95rem] font-semibold text-cream/80">En sık çalıştığım konular</h3>
+            </Reveal>
+            <Stagger as="ul" gap={0.16} className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
               {topics.map((topic) => (
-                <li key={topic.title} className="border-t border-cream/20 pt-5 font-display text-[1.6rem] leading-[1.15]">
-                  {topic.title}
-                </li>
+                <StaggerItem as="li" key={topic.title} line="top" lineClassName="bg-cream/25">
+                  <p className="pt-5 font-display text-[1.6rem] leading-[1.15]">{topic.title}</p>
+                </StaggerItem>
               ))}
-            </ul>
-            <Link href="/calisma-alanlarim" className={buttonClasses({ variant: "outlineLight", className: "mt-12" })}>
-              Çalışma alanlarımı inceleyin
-            </Link>
-          </Reveal>
+            </Stagger>
+            <Reveal>
+              <Link href="/calisma-alanlarim" className={buttonClasses({ variant: "outlineLight", className: "mt-12" })}>
+                Çalışma alanlarımı inceleyin
+              </Link>
+            </Reveal>
+          </div>
         </div>
-      </section>
+      </ExpandBand>
 
       {/* Approach and process */}
       <section className="section-y" aria-labelledby="yaklasim-baslik">

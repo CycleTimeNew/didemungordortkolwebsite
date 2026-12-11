@@ -28,6 +28,15 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 export function PostForm({ post }: { post?: PostFormValues }) {
   const [state, action, pending] = useActionState(savePost, undefined);
   const errors = state?.fieldErrors ?? {};
+  // After a failed save, show what was typed rather than the stored version.
+  const typed = state?.values;
+  const current = {
+    title: typed?.title ?? post?.title ?? "",
+    slug: typed?.slug ?? post?.slug ?? "",
+    excerpt: typed?.excerpt ?? post?.excerpt ?? "",
+    content: typed?.content ?? post?.content ?? "",
+    published: typed ? typed.published === "on" : (post?.published ?? false),
+  };
 
   return (
     <form action={action} className="max-w-[46rem] space-y-7" noValidate>
@@ -40,7 +49,7 @@ export function PostForm({ post }: { post?: PostFormValues }) {
         <input
           id="title"
           name="title"
-          defaultValue={post?.title}
+          defaultValue={current.title}
           required
           maxLength={140}
           aria-invalid={Boolean(errors.title)}
@@ -57,7 +66,7 @@ export function PostForm({ post }: { post?: PostFormValues }) {
         <input
           id="slug"
           name="slug"
-          defaultValue={post?.slug}
+          defaultValue={current.slug}
           maxLength={96}
           spellCheck={false}
           autoCapitalize="none"
@@ -79,7 +88,7 @@ export function PostForm({ post }: { post?: PostFormValues }) {
         <textarea
           id="excerpt"
           name="excerpt"
-          defaultValue={post?.excerpt}
+          defaultValue={current.excerpt}
           rows={3}
           maxLength={320}
           aria-invalid={Boolean(errors.excerpt)}
@@ -99,7 +108,7 @@ export function PostForm({ post }: { post?: PostFormValues }) {
         <textarea
           id="content"
           name="content"
-          defaultValue={post?.content}
+          defaultValue={current.content}
           rows={22}
           aria-invalid={Boolean(errors.content)}
           aria-describedby={errors.content ? "content-hata content-ipucu" : "content-ipucu"}
@@ -112,7 +121,7 @@ export function PostForm({ post }: { post?: PostFormValues }) {
       </div>
 
       <label className="flex items-start gap-3 text-[0.98rem]">
-        <input type="checkbox" name="published" defaultChecked={post?.published} className="mt-1 size-5 accent-forest" />
+        <input type="checkbox" name="published" defaultChecked={current.published} className="mt-1 size-5 accent-forest" />
         <span>
           Yayında
           <span className="block text-[0.88rem] text-ink-soft">İşaretli değilse yazı taslak olarak kalır ve sitede görünmez.</span>

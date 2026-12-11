@@ -73,7 +73,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-cream/15">
-        <div className="shell flex flex-col gap-3 py-6 text-[0.85rem] text-cream/65 md:flex-row md:items-center md:justify-between">
+        <div className="shell flex flex-col gap-3 pb-24 pt-6 text-[0.85rem] text-cream/65 md:flex-row md:items-center md:justify-between">
           <p>
             © 2026 <span translate="no">{site.name}</span>. Tüm hakları saklıdır.
           </p>
