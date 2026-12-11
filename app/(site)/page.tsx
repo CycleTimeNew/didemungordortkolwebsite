@@ -8,7 +8,8 @@ import { ExpandBand } from "@/components/motion/expand-band";
 import { HeroArt } from "@/components/motion/hero-art";
 import { HeroLine, HeroText } from "@/components/motion/hero-text";
 import { Reveal } from "@/components/motion/reveal";
-import { ScrollWords } from "@/components/motion/scroll-words";
+import { PinnedStatement } from "@/components/motion/pinned-statement";
+import { ScrollStrip } from "@/components/motion/scroll-strip";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { ProcessSteps } from "@/components/process-steps";
 import { RequestBand } from "@/components/request-band";
@@ -85,21 +86,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ScrollStrip words={["Anlamak", "Keşfetmek", "Alan açmak"]} />
+
       {/* About preview */}
-      <section className="section-y border-t border-ink/10" aria-labelledby="hakkimda-baslik">
+      <section className="pb-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="hakkimda-baslik">
+        <PinnedStatement
+          heading="Hakkımda"
+          headingId="hakkimda-baslik"
+          text="Klinik psikolog ve aile danışmanıyım. Hastanelerde ve özel kliniklerde edindiğim deneyimin ardından, bugün Üsküdar Bağlarbaşı’ndaki kendi kliniğimde danışanlarımla çalışıyorum."
+        />
         <div className="shell grid gap-x-12 gap-y-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <h2 id="hakkimda-baslik" className="display-lg">
-                Hakkımda
-              </h2>
-            </Reveal>
-            <ScrollWords
-              className="mt-8 font-display text-[clamp(1.6rem,2.5vw,2.25rem)] leading-[1.3]"
-              text="Klinik psikolog ve aile danışmanıyım. Hastanelerde ve özel kliniklerde edindiğim deneyimin ardından, bugün Üsküdar Bağlarbaşı’ndaki kendi kliniğimde danışanlarımla çalışıyorum."
-            />
-            <Reveal>
-            <p className="mt-6 max-w-[36rem] text-ink-soft">
+          <Reveal className="lg:col-span-6">
+            <p className="max-w-[36rem] text-ink-soft">
               Doğuş Üniversitesi’nde psikoloji lisansımı bölüm birincisi olarak, ardından Okan Üniversitesi’nde yetişkin odaklı klinik
               psikoloji yüksek lisansımı tamamladım. Görüşmelerimde ağırlıklı olarak Bilişsel Davranışçı Terapi yaklaşımını
               kullanıyorum.
@@ -107,10 +105,9 @@ export default function HomePage() {
             <Link href="/hakkimda" className="link-quiet mt-8 inline-block py-2 font-medium">
               Özgeçmişimin tamamını okuyun
             </Link>
-            </Reveal>
-          </div>
+          </Reveal>
 
-          <Stagger as="dl" className="border-b border-ink/12 lg:col-span-5 lg:col-start-8 lg:mt-4">
+          <Stagger as="dl" className="border-b border-ink/12 lg:col-span-5 lg:col-start-8">
             {profile.map((row) => (
               <StaggerItem key={row.label} line="top">
                 <div className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[9rem_1fr]">

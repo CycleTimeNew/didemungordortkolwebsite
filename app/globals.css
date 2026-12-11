@@ -287,20 +287,12 @@
     scroll-behavior: auto !important;
   }
 
-  /* No fades or drawn lines: content is simply there. */
+  /* Movement, zoom and shape changes are removed. Fades and colour changes
+     stay, so the page still responds to scrolling without anything moving. */
   [data-reveal],
   [data-scroll-fx] {
-    opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
-  }
-
-  [data-scroll-line] {
-    transform: none !important;
-  }
-
-  [data-scroll-progress] {
-    display: none;
   }
 
   .fab {

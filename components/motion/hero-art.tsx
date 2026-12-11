@@ -14,6 +14,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /**
  * The arched frame beside the hero text. Two flat shapes sit behind it; while
  * the hero scrolls away they drift apart and the picture moves inside its frame.
+ * Where the frame starts below the fold it also grows as it comes up.
  */
 export function HeroArt({ image, alt }: HeroArtProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,6 +26,9 @@ export function HeroArt({ image, alt }: HeroArtProps) {
   const discScale = useTransform(scrollYProgress, [0, 1], [1, 1.22]);
   const ringY = useTransform(scrollYProgress, [0, 1], [0, 110]);
   const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  // On a phone the frame sits below the first screen: it grows into place as it is scrolled up.
+  const { scrollYProgress: arrival } = useScroll({ target: ref, offset: ["start end", "start 42%"] });
+  const frameScale = useTransform(arrival, [0, 1], [0.8, 1]);
 
   return (
     <div ref={ref} className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
@@ -46,7 +50,7 @@ export function HeroArt({ image, alt }: HeroArtProps) {
           transition={{ duration: 1.8, ease, delay: 0.7 }}
         />
       </motion.div>
-      <motion.div data-scroll-fx="" className="relative" style={{ y: frameY }}>
+      <motion.div data-scroll-fx="" className="relative origin-bottom" style={{ y: frameY, scale: frameScale }}>
         <motion.div
           data-reveal=""
           className="arch relative aspect-[4/5] overflow-hidden bg-sand-soft"
