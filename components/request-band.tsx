@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { DirectionsLinks } from "@/components/directions-links";
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { Drift } from "@/components/motion/drift";
@@ -7,7 +6,7 @@ import { whatsappGreeting } from "@/components/whatsapp-fab";
 import { buttonClasses } from "@/components/ui/button";
 import { site, whatsappLink } from "@/lib/site";
 
-/** Closing block on most pages: how to ask for an appointment, and where the practice is. */
+/** Closing block on most pages: the WhatsApp button for asking for an appointment, and where the practice is. */
 export function RequestBand() {
   return (
     <section className="relative overflow-hidden bg-sand-soft" aria-labelledby="randevu-cagri-baslik">
@@ -15,25 +14,20 @@ export function RequestBand() {
       <div className="shell section-y relative grid gap-x-12 gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
           <h2 id="randevu-cagri-baslik" className="display-lg max-w-[18ch]">
-            Görüşmek için randevu talebi oluşturun.
+            Randevu için WhatsApp’tan yazın.
           </h2>
           <p className="lead mt-6 max-w-[33rem]">
-            Görüşmeler randevu ile yapılır. Talebinizi iletin; size dönüş yapıp uygun bir zamanı birlikte planlayalım.
+            Görüşmeler randevu ile yapılır. Talebinizi WhatsApp’tan iletin; size dönüş yapıp uygun bir zamanı birlikte planlayalım.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3.5">
-            <Link href="/randevu" className={buttonClasses({ size: "lg" })}>
-              Randevu Talebi Oluştur
-            </Link>
-            <a
-              href={whatsappLink(whatsappGreeting)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses({ variant: "outline", size: "lg" })}
-            >
-              <WhatsAppIcon className="size-5 text-forest" />
-              WhatsApp’tan yazın
-            </a>
-          </div>
+          <a
+            href={whatsappLink(whatsappGreeting)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClasses({ size: "lg", className: "mt-9 w-full sm:w-auto" })}
+          >
+            <WhatsAppIcon className="size-5 text-[#25d366]" />
+            WhatsApp’tan yazın
+          </a>
         </Reveal>
 
         <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>

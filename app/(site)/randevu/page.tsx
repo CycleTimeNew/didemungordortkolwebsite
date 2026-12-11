@@ -2,20 +2,23 @@ import type { Metadata } from "next";
 import { AppointmentForm } from "@/components/appointment-form";
 import { ContactList } from "@/components/contact-list";
 import { JsonLd } from "@/components/json-ld";
+import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { PageIntro } from "@/components/page-intro";
+import { buttonClasses } from "@/components/ui/button";
+import { whatsappGreeting } from "@/components/whatsapp-fab";
 import { isAppointmentFormEnabled } from "@/lib/env";
-import { emergencyNote, site } from "@/lib/site";
+import { emergencyNote, site, whatsappLink } from "@/lib/site";
 import { breadcrumbGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Randevu Talebi",
   description:
-    "Klinik Psikolog Didem Üngör Dörtkol ile görüşmek için randevu talebi oluşturun. Görüşmeler randevu ile, Üsküdar Bağlarbaşı’nda yüz yüze ya da online yapılır.",
+    "Klinik Psikolog Didem Üngör Dörtkol ile görüşmek için randevu talebinizi WhatsApp’tan iletin. Görüşmeler randevu ile, Üsküdar Bağlarbaşı’nda yüz yüze ya da online yapılır.",
   alternates: { canonical: "/randevu" },
 };
 
 const steps = [
-  "Talebinizi iletirsiniz.",
+  "Talebinizi WhatsApp’tan iletirsiniz.",
   "Çalışma saatleri içinde size dönüş yapar, uygun bir zamanı birlikte planlarız.",
   "Görüşme, Üsküdar Bağlarbaşı’ndaki klinikte yüz yüze ya da online yapılır.",
 ];
@@ -30,7 +33,7 @@ export default function AppointmentPage() {
         lead={
           formEnabled
             ? "Formu doldurun; size dönüş yapıp uygun bir görüşme zamanını birlikte planlayalım."
-            : "Randevu talebinizi aşağıdaki yollardan biriyle iletin; size dönüş yapıp uygun bir görüşme zamanını birlikte planlayalım."
+            : "Randevu talebinizi WhatsApp’tan iletin; size dönüş yapıp uygun bir görüşme zamanını birlikte planlayalım."
         }
       />
 
@@ -46,8 +49,19 @@ export default function AppointmentPage() {
               </>
             ) : (
               <>
-                <h2 className="display-md">Talebinizi iletin</h2>
-                <ContactList className="mt-7" />
+                <h2 className="display-md">Talebinizi WhatsApp’tan iletin</h2>
+                <p className="mt-5 max-w-[34rem] text-ink-soft">
+                  Butona dokunduğunuzda WhatsApp, ilk mesajı yazılmış olarak açılır; dilerseniz mesajı değiştirip gönderebilirsiniz.
+                </p>
+                <a
+                  href={whatsappLink(whatsappGreeting)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses({ size: "lg", className: "mt-8 w-full sm:w-auto" })}
+                >
+                  <WhatsAppIcon className="size-5 text-[#25d366]" />
+                  WhatsApp’tan yazın
+                </a>
               </>
             )}
           </div>

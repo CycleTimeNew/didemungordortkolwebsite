@@ -2,8 +2,8 @@ import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { whatsappLink } from "@/lib/site";
 
 export const whatsappGreeting = "Merhaba, randevu talebinde bulunmak istiyorum.";
-/** First message for the "quick question" button on the opening screen. */
-export const whatsappQuestion = "Merhaba, görüşmeler hakkında bir sorum var.";
+/** First message for the button on the opening screen, which serves questions and appointment requests alike. */
+export const whatsappQuestion = "Merhaba, görüşmeler hakkında bilgi almak istiyorum.";
 
 /**
  * Shortcut to a WhatsApp chat, with the first message already written. It stays

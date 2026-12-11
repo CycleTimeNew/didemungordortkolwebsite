@@ -195,7 +195,7 @@ export const exampleApproaches = [
 export const processSteps = [
   {
     title: "İlk iletişim",
-    text: "Randevu talebinizi form, WhatsApp, telefon ya da e-posta ile iletirsiniz. Size dönüş yapar, uygun bir görüşme zamanını birlikte planlarız.",
+    text: "Randevu talebinizi WhatsApp’tan iletirsiniz. Size dönüş yapar, uygun bir görüşme zamanını birlikte planlarız.",
   },
   {
     title: "İlk görüşme",
@@ -223,7 +223,7 @@ export const faqs = [
   {
     question: "Randevu nasıl alabilirim?",
     answer:
-      "Görüşmeler randevu ile yapılır. Randevu talebinizi sitedeki randevu sayfasından, WhatsApp’tan, telefonla ya da e-posta ile iletebilirsiniz.",
+      "Görüşmeler randevu ile yapılır. Randevu talebinizi WhatsApp’tan iletebilirsiniz; size dönüş yapıp uygun bir zamanı birlikte planlarız.",
   },
   {
     question: "Görüşmeler nerede yapılıyor?",

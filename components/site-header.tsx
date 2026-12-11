@@ -126,14 +126,11 @@ export function SiteHeader() {
             href={whatsappLink(whatsappGreeting)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="WhatsApp’tan yazın"
-            className="hidden size-11 items-center justify-center rounded-full border border-ink/20 text-forest transition-colors duration-300 hover:border-forest hover:bg-forest hover:text-cream sm:inline-flex"
+            className={buttonClasses({ size: "sm", className: "hidden sm:inline-flex" })}
           >
-            <WhatsAppIcon className="size-5" />
+            <WhatsAppIcon className="size-[1.125rem]" />
+            WhatsApp’tan yazın
           </a>
-          <Link href="/randevu" className={buttonClasses({ size: "sm", className: "hidden sm:inline-flex" })}>
-            Randevu Talebi
-          </Link>
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger asChild>
@@ -172,17 +169,14 @@ export function SiteHeader() {
                 </nav>
 
                 <div className="mt-auto space-y-5 px-[1.375rem] pb-[max(2rem,env(safe-area-inset-bottom))] pt-10 md:px-10">
-                  <Link href="/randevu" onClick={close} className={buttonClasses({ size: "lg", className: "w-full" })}>
-                    Randevu Talebi Oluştur
-                  </Link>
                   <a
                     href={whatsappLink(whatsappGreeting)}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={close}
-                    className={buttonClasses({ variant: "outline", size: "lg", className: "w-full" })}
+                    className={buttonClasses({ size: "lg", className: "w-full" })}
                   >
-                    <WhatsAppIcon className="size-5 text-forest" />
+                    <WhatsAppIcon className="size-5 text-[#25d366]" />
                     WhatsApp’tan yazın
                   </a>
                   <p className="text-[0.95rem] leading-relaxed text-ink-soft">

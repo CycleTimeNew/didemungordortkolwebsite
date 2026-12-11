@@ -51,7 +51,7 @@ const profile = [
 export default function HomePage() {
   return (
     <>
-      {/* Opening screen: what is offered, by whom, how to get in touch, and why to trust it */}
+      {/* Opening screen: what is offered, by whom, the one way to get in touch (WhatsApp), and why to trust it */}
       <section className="relative overflow-hidden pt-[4.75rem]">
         <div className="shell grid items-center gap-x-12 gap-y-12 pb-[clamp(2.25rem,min(3.6vw,5.5svh),3.25rem)] pt-[clamp(1.5rem,min(3.6vw,5.5svh),3.25rem)] lg:grid-cols-12">
           <HeroText className="lg:col-span-7">
@@ -78,17 +78,14 @@ export default function HomePage() {
               </p>
             </HeroLine>
             <HeroLine className="mt-6 lg:mt-9">
-              <FabGate className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
-                <Link href="/randevu" className={buttonClasses({ size: "lg" })}>
-                  Ön Görüşme / Randevu Talebi
-                </Link>
+              <FabGate className="flex">
                 <a
                   href={whatsappLink(whatsappQuestion)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonClasses({ variant: "outline", size: "lg" })}
+                  className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}
                 >
-                  <WhatsAppIcon className="size-5 text-forest" />
+                  <WhatsAppIcon className="size-5 text-[#25d366]" />
                   WhatsApp’tan Hızlı Sor
                 </a>
               </FabGate>
