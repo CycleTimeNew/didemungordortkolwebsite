@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactList } from "@/components/contact-list";
+import { DirectionsLinks } from "@/components/directions-links";
 import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
 import { buttonClasses } from "@/components/ui/button";
@@ -39,9 +40,7 @@ export default function ContactPage() {
                 <br />
                 {site.address.district} / {site.address.city}
               </address>
-              <a href={site.mapsHref} target="_blank" rel="noopener noreferrer" className="link-quiet mt-4 inline-block py-2 font-medium">
-                Haritada açın
-              </a>
+              <DirectionsLinks className="mt-6" />
             </div>
 
             <div>

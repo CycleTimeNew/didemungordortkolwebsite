@@ -22,13 +22,23 @@ export const site = {
     city: "İstanbul",
     country: "TR",
   },
-  mapsHref:
-    "https://www.google.com/maps/search/?api=1&query=Barbaros+Mah.+Ser%C3%A7e+Sk.+No%3A24+%C3%9Csk%C3%BCdar+%C4%B0stanbul",
   hours: [
     { days: "Pazartesi – Cuma", time: "12.00 – 20.00", schema: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "12:00", closes: "20:00" } },
     { days: "Cumartesi", time: "09.00 – 14.00", schema: { days: ["Saturday"], opens: "09:00", closes: "14:00" } },
     { days: "Pazar", time: "Kapalı", schema: null },
   ],
+} as const;
+
+/**
+ * What the map apps are asked to find. It is the written address; replace it
+ * with "latitude,longitude" if the pin ever lands on the wrong door.
+ */
+const mapDestination = encodeURIComponent("Barbaros Mah. Serçe Sk. No:24, Üsküdar, İstanbul");
+
+/** Links that open turn-by-turn directions to the practice from wherever the visitor is. */
+export const directions = {
+  google: `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`,
+  apple: `https://maps.apple.com/?daddr=${mapDestination}`,
 } as const;
 
 export function whatsappLink(message: string) {

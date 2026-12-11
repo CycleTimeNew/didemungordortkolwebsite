@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DirectionsLinks } from "@/components/directions-links";
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { Drift } from "@/components/motion/drift";
 import { Reveal } from "@/components/motion/reveal";
@@ -45,6 +46,7 @@ export function RequestBand() {
                 {site.address.building}
                 <br />
                 {site.address.district} / {site.address.city}
+                <DirectionsLinks className="mt-4" size="sm" />
               </dd>
             </div>
             <div>
