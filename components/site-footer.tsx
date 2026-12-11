@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
+import { InstagramIcon } from "@/components/icons/instagram";
 import { emergencyNote, navigation, site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -58,6 +59,19 @@ export function SiteFooter() {
                 className="text-cream/75 transition-colors duration-300 hover:text-cream"
               >
                 WhatsApp’tan yazın
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.instagram.href}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="inline-flex items-center gap-2 text-cream/75 transition-colors duration-300 hover:text-cream"
+              >
+                <InstagramIcon className="size-[1.05rem]" />
+                <span>
+                  Instagram<span className="sr-only">: @{site.instagram.handle}</span>
+                </span>
               </a>
             </li>
           </ul>

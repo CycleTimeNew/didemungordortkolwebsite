@@ -29,6 +29,7 @@ export function GET() {
     `- Adres: ${site.address.street}, ${site.address.building}, ${site.address.district} / ${site.address.city}`,
     `- Telefon ve WhatsApp: ${site.phoneDisplay}`,
     `- E-posta: ${site.email}`,
+    `- Instagram: ${site.instagram.href}`,
     ...site.hours.map((entry) => `- ${entry.days}: ${entry.time}`),
     "- Görüşmeler randevu ile yapılır.",
     "",

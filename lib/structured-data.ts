@@ -21,6 +21,7 @@ export function siteGraph() {
         email: `mailto:${site.email}`,
         telephone: site.phoneDisplay,
         knowsLanguage: "tr",
+        sameAs: [site.instagram.href],
         alumniOf: [
           { "@type": "CollegeOrUniversity", name: "Doğuş Üniversitesi" },
           { "@type": "CollegeOrUniversity", name: "Okan Üniversitesi" },
@@ -38,6 +39,7 @@ export function siteGraph() {
         image: [`${siteUrl}${clinicPath}`, `${siteUrl}/og.png`],
         telephone: site.phoneDisplay,
         email: site.email,
+        sameAs: [site.instagram.href],
         founder: { "@id": personId },
         employee: { "@id": personId },
         address: {

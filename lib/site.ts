@@ -15,6 +15,10 @@ export const site = {
   phoneDisplay: "+90 533 612 39 63",
   phoneHref: "tel:+905336123963",
   whatsappHref: "https://wa.me/905336123963",
+  instagram: {
+    handle: "klinikpsikologdidemungor",
+    href: "https://www.instagram.com/klinikpsikologdidemungor/",
+  },
   address: {
     street: "Barbaros Mah. Serçe Sk. No: 24",
     building: "Kurtuluş Apartmanı, Daire 4",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactList } from "@/components/contact-list";
+import { ContactList, SocialList } from "@/components/contact-list";
 import { DirectionsLinks } from "@/components/directions-links";
 import { JsonLd } from "@/components/json-ld";
 import { MapEmbed } from "@/components/map-embed";
@@ -11,7 +11,7 @@ import { breadcrumbGraph } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "İletişim",
   description:
-    "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı. Telefon, WhatsApp, e-posta, adres ve çalışma saatleri.",
+    "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı. Telefon, WhatsApp, e-posta, Instagram, adres ve çalışma saatleri.",
   alternates: { canonical: "/iletisim" },
 };
 
@@ -25,6 +25,9 @@ export default function ContactPage() {
           <div className="lg:col-span-6">
             <h2 className="display-md">Bana ulaşın</h2>
             <ContactList className="mt-7" />
+
+            <h2 className="display-md mt-14">Sosyal medya</h2>
+            <SocialList className="mt-7" />
           </div>
 
           <div className="space-y-12 lg:col-span-5 lg:col-start-8">
