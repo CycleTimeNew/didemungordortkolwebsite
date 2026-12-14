@@ -26,7 +26,7 @@ export function HowWeWork({ whatsappChatHref }: { whatsappChatHref: string }) {
           </Reveal>
           <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.08}>
             <p className="max-w-[31rem] text-ink-soft">
-              İlk seansta ne olacağını ve sonrasında nasıl ilerlediğimizi baştan bilmeniz için süreci üç adımda özetledim.
+              İlk seansta sizi neler beklediğini ve sonrasında sürecin nasıl ilerlediğini bilmeniz için akışı sizin için özetledim.
             </p>
           </Reveal>
         </div>
