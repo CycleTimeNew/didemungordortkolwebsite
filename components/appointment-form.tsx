@@ -6,7 +6,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { submitAppointment } from "@/app/(site)/randevu/actions";
 import { Button } from "@/components/ui/button";
-import { whatsappLink } from "@/lib/site";
+import { whatsappGreeting, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { appointmentSchema, serviceOptions, type AppointmentInput } from "@/lib/validation";
 
@@ -232,7 +232,7 @@ export function AppointmentForm() {
           <p role="alert" className="rounded-xl border border-danger/30 bg-danger/5 px-5 py-4 text-[0.95rem] text-danger">
             {serverError}{" "}
             <a
-              href={whatsappLink("Merhaba, randevu talebinde bulunmak istiyorum.")}
+              href={whatsappLink(whatsappGreeting)}
               target="_blank"
               rel="noopener noreferrer"
               className="link-quiet font-medium"

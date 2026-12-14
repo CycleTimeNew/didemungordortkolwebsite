@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { InstagramIcon } from "@/components/icons/instagram";
-import { emergencyNote, navigation, site } from "@/lib/site";
+import { emergencyNote, navigation, site, whatsappGreeting, whatsappLink } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -53,7 +53,7 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href={site.whatsappHref}
+                href={whatsappLink(whatsappGreeting)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cream/75 transition-colors duration-300 hover:text-cream"

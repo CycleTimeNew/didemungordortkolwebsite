@@ -55,7 +55,7 @@ export const directions = {
 export const contactLabel = "Randevu ve Bilgi Talebi";
 
 /** The first message, already written when WhatsApp opens. */
-export const whatsappGreeting = "Merhaba, randevu ve bilgi talebinde bulunmak istiyorum.";
+export const whatsappGreeting = "Merhaba, bilgi ve randevu almak istiyorum.";
 
 export function whatsappLink(message: string) {
   return `${site.whatsappHref}?text=${encodeURIComponent(message)}`;
