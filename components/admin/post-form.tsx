@@ -112,7 +112,7 @@ export function PostForm({ post }: { post?: PostFormValues }) {
           rows={22}
           aria-invalid={Boolean(errors.content)}
           aria-describedby={errors.content ? "content-hata content-ipucu" : "content-ipucu"}
-          className={`${inputClass} font-mono text-[0.95rem] leading-relaxed`}
+          className={`${inputClass} font-mono leading-relaxed`}
         />
         <p id="content-ipucu" className="mt-2 text-[0.88rem] text-ink-soft">
           Markdown kullanabilirsiniz: ara başlık için satır başına ##, kalın için **metin**, liste için satır başına tire.

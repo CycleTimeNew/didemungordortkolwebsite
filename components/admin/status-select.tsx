@@ -18,7 +18,7 @@ export function StatusSelect({ id, status, name }: { id: string; status: string;
         name="status"
         defaultValue={status}
         onChange={() => formRef.current?.requestSubmit()}
-        className="h-11 w-full rounded-full border border-ink/25 bg-white px-4 text-[0.92rem] text-ink"
+        className="h-11 w-full rounded-full border border-ink/25 bg-white px-4 text-base text-ink"
       >
         {requestStatuses.map((option) => (
           <option key={option.value} value={option.value}>

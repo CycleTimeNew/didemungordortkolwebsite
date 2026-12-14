@@ -19,16 +19,16 @@ export default function PanelLayout({ children }: { children: ReactNode }) {
             Yönetim
           </p>
           <nav aria-label="Yönetim menüsü">
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.95rem]">
+            <ul className="flex flex-wrap items-center gap-x-6 text-[0.95rem]">
               {links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="link-quiet">
+                  <Link href={link.href} className="link-quiet inline-flex min-h-11 items-center">
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/" className="link-quiet text-ink-soft">
+                <Link href="/" className="link-quiet inline-flex min-h-11 items-center text-ink-soft">
                   Siteyi aç
                 </Link>
               </li>
