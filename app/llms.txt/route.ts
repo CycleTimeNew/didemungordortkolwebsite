@@ -1,20 +1,24 @@
-import { certificates, education, experience, faqs, services, site, siteUrl, topics } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { certificates, education, experience, site, siteUrl } from "@/lib/site";
 
 /**
  * A plain-text summary for AI assistants and answer engines (the llms.txt
  * convention): who the psychologist is, what she offers and where to find it.
  */
-export function GET() {
+export async function GET() {
+  const { areas, contact, faqs, hours } = await getContent();
+  const { address } = contact;
+
   const body = [
     `# ${site.name}, ${site.roleLong}`,
     "",
     `> ${site.description}`,
     "",
     "## Hizmetler",
-    ...services.map((service) => `- ${service.title}: ${service.summary}`),
+    ...areas.services.map((service) => `- ${service.title}: ${service.summary}`),
     "",
     "## En sık çalışılan konular",
-    ...topics.map((topic) => `- ${topic.title}`),
+    ...areas.topics.map((topic) => `- ${topic.title}`),
     "",
     "## Eğitim",
     ...education.map((item) => `- ${item.place}: ${item.detail}`),
@@ -26,11 +30,13 @@ export function GET() {
     ...certificates.map((item) => `- ${item}`),
     "",
     "## İletişim ve randevu",
-    `- Adres: ${site.address.street}, ${site.address.building}, ${site.address.district} / ${site.address.city}`,
-    `- Telefon ve WhatsApp: ${site.phoneDisplay}`,
-    `- E-posta: ${site.email}`,
-    `- Instagram: ${site.instagram.href}`,
-    ...site.hours.map((entry) => `- ${entry.days}: ${entry.time}`),
+    `- Adres: ${address.street}, ${address.building}, ${address.district} / ${address.city}`,
+    ...(contact.sameNumber
+      ? [`- Telefon ve WhatsApp: ${contact.phoneDisplay}`]
+      : [`- Telefon: ${contact.phoneDisplay}`, `- WhatsApp: ${contact.whatsappDisplay}`]),
+    `- E-posta: ${contact.email}`,
+    `- Instagram: ${contact.instagram.href}`,
+    ...hours.rows.map((entry) => `- ${entry.days}: ${entry.time}`),
     "- Görüşmeler randevu ile yapılır.",
     "",
     "## Sık sorulan sorular",

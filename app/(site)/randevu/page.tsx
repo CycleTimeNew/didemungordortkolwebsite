@@ -5,7 +5,8 @@ import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { isAppointmentFormEnabled } from "@/lib/env";
-import { emergencyNote, site } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { emergencyNote } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { entity, pageGraph } from "@/lib/structured-data";
 
@@ -24,8 +25,9 @@ const steps = [
   "Görüşme, Üsküdar Bağlarbaşı’ndaki klinikte yapılır.",
 ];
 
-export default function AppointmentPage() {
+export default async function AppointmentPage() {
   const formEnabled = isAppointmentFormEnabled();
+  const content = await getContent();
 
   return (
     <>
@@ -44,7 +46,7 @@ export default function AppointmentPage() {
             {formEnabled ? (
               <>
                 <h2 className="sr-only">Randevu talebi formu</h2>
-                <AppointmentForm />
+                <AppointmentForm whatsappChatHref={content.contact.whatsappChatHref} />
                 <h2 className="display-sm mt-16">Doğrudan ulaşmak isterseniz</h2>
                 <ContactList className="mt-6" />
               </>
@@ -80,7 +82,7 @@ export default function AppointmentPage() {
             <div>
               <h2 className="display-sm">Çalışma saatleri</h2>
               <dl className="mt-4 border-t border-ink/12 text-[0.98rem] tabular-nums">
-                {site.hours.map((entry) => (
+                {content.hours.rows.map((entry) => (
                   <div key={entry.days} className="flex justify-between gap-6 border-b border-ink/12 py-3">
                     <dt>{entry.days}</dt>
                     <dd className="text-ink-soft">{entry.time}</dd>
@@ -94,7 +96,7 @@ export default function AppointmentPage() {
         </div>
       </section>
 
-      <JsonLd data={pageGraph({ ...page, trail: [{ name: "Randevu Talebi", path: page.path }], about: entity.practice })} />
+      <JsonLd data={pageGraph(content, { ...page, trail: [{ name: "Randevu Talebi", path: page.path }], about: entity.practice })} />
     </>
   );
 }

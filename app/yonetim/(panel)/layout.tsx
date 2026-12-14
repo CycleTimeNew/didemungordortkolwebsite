@@ -6,6 +6,7 @@ import { BrandMark } from "@/components/brand-mark";
 const links = [
   { href: "/yonetim", label: "Randevu talepleri" },
   { href: "/yonetim/yazilar", label: "Blog yazıları" },
+  { href: "/yonetim/icerik", label: "Site metinleri" },
 ];
 
 export default function PanelLayout({ children }: { children: ReactNode }) {

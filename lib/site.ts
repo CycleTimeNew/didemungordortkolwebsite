@@ -1,6 +1,8 @@
 /**
- * Every fact shown on the site lives here, so a change to the phone number,
- * the address or the opening hours is made in one place.
+ * What stays the same on the site lives here: the name, the titles, the
+ * schooling, the labels. The texts that the admin can change from the panel
+ * (headline, about page, areas of work, questions, contact details, opening
+ * hours) are in lib/content-schema.ts and are read with getContent().
  */
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://klinikpsikologdidemungor.com").replace(/\/$/, "");
@@ -11,44 +13,7 @@ export const site = {
   roleLong: "Klinik Psikolog ve Aile Danışmanı",
   description:
     "Klinik Psikolog Didem Üngör Dörtkol, Üsküdar Bağlarbaşı’ndaki kliniğinde 18 yaş ve üzeri yetişkinlerle ve çiftlerle Bilişsel Davranışçı Terapi odaklı çalışıyor.",
-  email: "didem_ungor@hotmail.com",
-  phoneDisplay: "+90 533 612 39 63",
-  phoneHref: "tel:+905336123963",
-  whatsappHref: "https://wa.me/905336123963",
-  instagram: {
-    handle: "klinikpsikologdidemungor",
-    href: "https://www.instagram.com/klinikpsikologdidemungor/",
-  },
-  address: {
-    street: "Barbaros Mah. Serçe Sk. No: 24",
-    building: "Kurtuluş Apartmanı, Daire 4",
-    district: "Üsküdar",
-    city: "İstanbul",
-    country: "TR",
-  },
-  hours: [
-    { days: "Pazartesi – Cuma", time: "12.00 – 20.00", schema: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "12:00", closes: "20:00" } },
-    { days: "Cumartesi", time: "09.00 – 14.00", schema: { days: ["Saturday"], opens: "09:00", closes: "14:00" } },
-    { days: "Pazar", time: "Kapalı", schema: null },
-  ],
-} as const;
-
-/**
- * What the map apps are asked to find. It is the written address; replace it
- * with "latitude,longitude" if the pin ever lands on the wrong door.
- */
-const mapDestination = encodeURIComponent("Barbaros Mah. Serçe Sk. No:24, Üsküdar, İstanbul");
-
-/** Google's keyless embed of the same address, for the map on the contact page. */
-export const mapEmbedSrc = `https://www.google.com/maps?q=${mapDestination}&z=16&hl=tr&output=embed`;
-
-/** The same address as a map search, for search engines. */
-export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapDestination}`;
-
-/** Links that open turn-by-turn directions to the practice from wherever the visitor is. */
-export const directions = {
-  google: `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`,
-  apple: `https://maps.apple.com/?daddr=${mapDestination}`,
+  country: "TR",
 } as const;
 
 /** What every contact button says. The WhatsApp icon beside it names the channel. */
@@ -57,8 +22,9 @@ export const contactLabel = "Randevu ve Bilgi Talebi";
 /** The first message, already written when WhatsApp opens. */
 export const whatsappGreeting = "Merhaba, bilgi ve randevu almak istiyorum.";
 
-export function whatsappLink(message: string) {
-  return `${site.whatsappHref}?text=${encodeURIComponent(message)}`;
+/** A WhatsApp chat link (`https://wa.me/...`) with the first message already written. */
+export function whatsappLink(chat: string, message: string) {
+  return `${chat}?text=${encodeURIComponent(message)}`;
 }
 
 export const navigation = [
@@ -70,42 +36,13 @@ export const navigation = [
   { href: "/iletisim", label: "İletişim" },
 ] as const;
 
-export const services = [
-  {
-    slug: "yetiskin",
-    title: "Yetişkin terapisi",
-    audience: "18 yaş ve üzeri yetişkinler",
-    summary: "18 yaş ve üzeri danışanlarla, Bilişsel Davranışçı Terapi temelli bireysel görüşmeler.",
-    detail:
-      "Bireysel görüşmelerde, sizi zorlayan durumları ve bu durumlarda devreye giren düşünce, duygu ve davranışları birlikte ele alıyoruz. Görüşmelerin hedefini ve temposunu sizinle birlikte belirliyorum.",
-  },
-  {
-    slug: "cift",
-    title: "Çift terapisi",
-    audience: "Çiftler",
-    summary: "Aile Danışmanı unvanımla, çiftlerle birlikte yürüttüğüm görüşmeler.",
-    detail:
-      "Çift görüşmelerinde iki tarafın da kendini ifade edebildiği bir zemin kurmayı önemsiyorum. İlişkide tekrar eden döngüleri ve iletişimde zorlanılan noktaları birlikte konuşuyoruz.",
-  },
-] as const;
-
-export const topics = [
-  {
-    title: "Kaygı ve stres yönetimi",
-    text: "Yoğun endişe, gerginlik ve stresin gündelik yaşama etkisini ve bunlarla baş etme yollarını birlikte çalışıyoruz.",
-  },
-  {
-    title: "Depresif süreçler",
-    text: "İsteksizlik, çökkünlük ve keyif alamama gibi yaşantıları anlamaya ve gündelik yaşamı yeniden yapılandırmaya odaklanıyoruz.",
-  },
-  {
-    title: "Özdeğer algısı",
-    text: "Kendinize dair değerlendirmelerinizi ve bu değerlendirmelerin yaşamınıza etkisini ele alıyoruz.",
-  },
-  {
-    title: "Romantik ve sosyal ilişkilerde sınırlar",
-    text: "İlişkilerde ihtiyaçlarınızı ifade etmeyi ve sınır koymayı konuşuyoruz.",
-  },
+/**
+ * The two kinds of therapy offered. Their names and addresses are fixed; the
+ * sentences that describe them are edited from the panel.
+ */
+export const serviceKinds = [
+  { slug: "yetiskin", title: "Yetişkin terapisi", audience: "18 yaş ve üzeri yetişkinler" },
+  { slug: "cift", title: "Çift terapisi", audience: "Çiftler" },
 ] as const;
 
 export const education = [
@@ -253,36 +190,6 @@ export const processSteps = [
   {
     title: "Düzenli görüşmeler",
     text: "Belirlediğimiz hedefler doğrultusunda çalışır, süreci belirli aralıklarla birlikte gözden geçiririz.",
-  },
-] as const;
-
-export const faqs = [
-  {
-    question: "Kimlerle çalışıyorsunuz?",
-    answer: "18 yaş ve üzeri yetişkinlerle bireysel görüşmeler, çiftlerle de çift görüşmeleri yapıyorum.",
-  },
-  {
-    question: "Hangi terapi yaklaşımını kullanıyorsunuz?",
-    answer: "Görüşmelerimde ağırlıklı olarak Bilişsel Davranışçı Terapi (BDT) yaklaşımını kullanıyorum.",
-  },
-  {
-    question: "Randevu nasıl alabilirim?",
-    answer:
-      "Görüşmeler randevu ile yapılır. Randevu talebinizi WhatsApp’tan iletebilirsiniz; size dönüş yapıp uygun bir zamanı birlikte planlarız.",
-  },
-  {
-    question: "Görüşmeler nerede yapılıyor?",
-    answer:
-      "Görüşmeler Üsküdar Bağlarbaşı’ndaki kliniğimde yapılır: Barbaros Mah. Serçe Sk. No: 24, Kurtuluş Apartmanı, Daire 4, Üsküdar / İstanbul.",
-  },
-  {
-    question: "Çalışma saatleriniz nedir?",
-    answer: "Pazartesi – Cuma 12.00 – 20.00, Cumartesi 09.00 – 14.00 saatleri arasında danışan görüyorum. Pazar günleri kapalıdır.",
-  },
-  {
-    question: "Paylaştıklarım gizli kalır mı?",
-    answer:
-      "Görüşmelerde paylaştıklarınız mesleki gizlilik ilkeleri ve 6698 sayılı Kişisel Verilerin Korunması Kanunu çerçevesinde korunur. Ayrıntılar için KVKK aydınlatma metnini okuyabilirsiniz.",
   },
 ] as const;
 

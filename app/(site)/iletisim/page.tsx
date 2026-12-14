@@ -5,7 +5,8 @@ import { JsonLd } from "@/components/json-ld";
 import { MapEmbed } from "@/components/map-embed";
 import { Reveal } from "@/components/motion/reveal";
 import { PageIntro } from "@/components/page-intro";
-import { emergencyNote, site } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { emergencyNote } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { entity, pageGraph } from "@/lib/structured-data";
 
@@ -17,7 +18,10 @@ const page = {
 
 export const metadata: Metadata = pageMetadata(page);
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const content = await getContent();
+  const { address, map } = content.contact;
+
   return (
     <>
       <PageIntro title="İletişim" lead="Görüşmeler randevu ile yapılır. Randevu için WhatsApp’tan yazmanız yeterli." />
@@ -36,11 +40,11 @@ export default function ContactPage() {
             <div>
               <h2 className="display-md">Adres</h2>
               <address className="mt-5 not-italic leading-relaxed">
-                {site.address.street}
+                {address.street}
                 <br />
-                {site.address.building}
+                {address.building}
                 <br />
-                {site.address.district} / {site.address.city}
+                {address.district} / {address.city}
               </address>
               <DirectionsLinks className="mt-6" />
             </div>
@@ -48,7 +52,7 @@ export default function ContactPage() {
             <div>
               <h2 className="display-md">Çalışma saatleri</h2>
               <dl className="mt-5 border-t border-ink/12 tabular-nums">
-                {site.hours.map((entry) => (
+                {content.hours.rows.map((entry) => (
                   <div key={entry.days} className="flex justify-between gap-6 border-b border-ink/12 py-3.5">
                     <dt>{entry.days}</dt>
                     <dd className="text-ink-soft">{entry.time}</dd>
@@ -63,12 +67,15 @@ export default function ContactPage() {
 
         <div className="shell mt-[clamp(3.5rem,7vw,6rem)]">
           <Reveal>
-            <MapEmbed />
+            <MapEmbed
+              src={map.embedSrc}
+              address={{ street: address.street, building: address.building, district: address.district, city: address.city }}
+            />
           </Reveal>
         </div>
       </section>
 
-      <JsonLd data={pageGraph({ ...page, type: "ContactPage", trail: [{ name: "İletişim", path: page.path }], mainEntity: entity.practice })} />
+      <JsonLd data={pageGraph(content, { ...page, type: "ContactPage", trail: [{ name: "İletişim", path: page.path }], mainEntity: entity.practice })} />
     </>
   );
 }

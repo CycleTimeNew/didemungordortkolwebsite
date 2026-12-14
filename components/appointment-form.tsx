@@ -6,7 +6,6 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { submitAppointment } from "@/app/(site)/randevu/actions";
 import { Button } from "@/components/ui/button";
-import { whatsappGreeting, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { appointmentSchema, serviceOptions, type AppointmentInput } from "@/lib/validation";
 
@@ -28,7 +27,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function AppointmentForm() {
+export function AppointmentForm({ whatsappChatHref }: { whatsappChatHref: string }) {
   const uid = useId();
   const openedAt = useRef(0);
   const doneRef = useRef<HTMLDivElement>(null);
@@ -232,7 +231,7 @@ export function AppointmentForm() {
           <p role="alert" className="rounded-xl border border-danger/30 bg-danger/5 px-5 py-4 text-[0.95rem] text-danger">
             {serverError}{" "}
             <a
-              href={whatsappLink(whatsappGreeting)}
+              href={whatsappChatHref}
               target="_blank"
               rel="noopener noreferrer"
               className="link-quiet font-medium"

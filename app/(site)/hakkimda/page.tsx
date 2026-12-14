@@ -6,6 +6,7 @@ import { Drift } from "@/components/motion/drift";
 import { Reveal } from "@/components/motion/reveal";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
+import { getContent } from "@/lib/content";
 import { diplomaImage, portraitImage } from "@/lib/media";
 import { certificates, education, experience, trainings } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -20,13 +21,13 @@ const page = {
 
 export const metadata: Metadata = pageMetadata(page);
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const content = await getContent();
+  const { about } = content;
+
   return (
     <>
-      <PageIntro
-        title="Hakkımda"
-        lead="Klinik psikolog ve aile danışmanıyım. Üsküdar Bağlarbaşı’ndaki kliniğimde 18 yaş ve üzeri yetişkinlerle ve çiftlerle çalışıyorum."
-      />
+      <PageIntro title="Hakkımda" lead={about.lead} />
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell grid gap-x-12 gap-y-14 lg:grid-cols-12">
@@ -38,34 +39,12 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-6 text-[1.0625rem] lg:col-span-7 lg:col-start-6">
-            <p className="font-display text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.32]">
-              Psikoloji lisans eğitimime Doğuş Üniversitesi’nde üstün başarı bursuyla başladım ve bölümü birincilikle tamamladım.
-            </p>
-            <p>
-              Ardından Okan Üniversitesi’nde yetişkin odaklı klinik psikoloji yüksek lisans programına devam ettim. Bu programın ve Dr. Emel
-              Stroup’tan aldığım Bilişsel Davranışçı Terapi süpervizyon eğitiminin ardından uzmanlığımı aldım. Aynı yıl Kadir Has
-              Üniversitesi Aile Danışmanlığı programını tamamlayarak Aile Danışmanı unvanını kazandım.
-            </p>
-            <p>
-              Lisans eğitimim süresince İstanbul Bahçelievler Bakım, Rehabilitasyon ve Aile Danışma Merkezi’nde psikolog olarak görev aldım.
-              Erenköy Ruh ve Sinir Hastalıkları Hastanesi’nde ve NPİstanbul Nöropsikiyatri Hastanesi’nde gönüllü olarak bulundum; psikiyatri
-              servisinde vizitlere ve grup çalışmalarına gözlemci olarak katıldım.
-            </p>
-            <p>
-              Johns Hopkins University’nin yürüttüğü, toplum sağlığına yönelik “Water Pipe Secondhand Smoke Exposure: Characterization of
-              Environmental Toxicants and Tobacco Biomarkers” araştırmasının Türkiye örnekleminde araştırmacı olarak saha çalışmalarında yer
-              aldım.
-            </p>
-            <p>
-              Mesleki yaşamıma özel bir merkezde başladım. Danışan görüşmelerinin yanında kişilik (MMPI), zekâ (WISC-R), dikkat
-              (Cogniplus), bellek (NPT) ve semptom tarama testlerini uyguladım; öğrenciler ve aileleri için eğitim danışmanlığı yaptım,
-              sınav kaygısı ve dikkat eksikliği üzerine çalıştım. Fransız Lape Hastanesi’nde ve Türkiye Hastanesi’nde yatan hastalara
-              terapi sürecinde psikolojik destek sağladım.
-            </p>
-            <p>
-              Şişli Memorial Hastanesi’nde ve Başkent Üniversitesi İstanbul Hastanesi’nde uzun süre hizmet verdikten sonra, bugün
-              Üsküdar Bağlarbaşı’ndaki kendi kliniğimde klinik psikolog olarak danışan görmeye devam ediyorum.
-            </p>
+            {/* The first paragraph opens the page in the display face; the rest read as body text. */}
+            {about.paragraphs.map((paragraph, index) => (
+              <p key={index} className={index === 0 ? "font-display text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.32]" : undefined}>
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </section>
@@ -154,7 +133,7 @@ export default function AboutPage() {
 
       <RequestBand />
       <JsonLd
-        data={pageGraph({
+        data={pageGraph(content, {
           ...page,
           type: "ProfilePage",
           trail: [{ name: "Hakkımda", path: page.path }],

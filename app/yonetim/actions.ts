@@ -4,6 +4,8 @@ import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/admin";
+import { contentSchemas } from "@/lib/content-schema";
+import { sections } from "@/lib/content-sections";
 import { getSessionSupabase } from "@/lib/supabase/server";
 import { slugify } from "@/lib/utils";
 import { loginSchema, postSchema, requestStatusSchema } from "@/lib/validation";
@@ -125,4 +127,61 @@ export async function deletePost(formData: FormData) {
 
   updateTag("posts");
   redirect("/yonetim/yazilar");
+}
+
+/**
+ * Saves one section of the page texts and puts it on the site at once. The
+ * form sends the whole section as one JSON value; it is checked against the
+ * section's shape here, whatever the browser sent.
+ */
+export async function saveContent(_previous: FormState, formData: FormData): Promise<FormState> {
+  const { supabase } = await requireAdmin();
+
+  const section = sections.find((entry) => entry.key === formData.get("section"));
+  if (!section) return { message: "Bölüm bulunamadı. Sayfayı yenileyip yeniden deneyin." };
+
+  const raw = String(formData.get("value") ?? "");
+  let typed: unknown = null;
+  try {
+    if (raw.length <= 80_000) typed = JSON.parse(raw);
+  } catch {
+    // Handled below with the same message as any unreadable value.
+  }
+  if (typed === null) return { message: "Metin okunamadı. Sayfayı yenileyip yeniden deneyin." };
+
+  const parsed = contentSchemas[section.key].safeParse(typed);
+  if (!parsed.success) {
+    // Keyed by where the field sits in the section, e.g. "items.2.answer".
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const field = issue.path.join(".");
+      if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+    }
+    return { message: "Kaydedilmedi. İşaretli alanları düzeltin.", fieldErrors };
+  }
+
+  const { error } = await supabase.from("site_content").upsert({ section: section.key, value: parsed.data }, { onConflict: "section" });
+  if (error) {
+    console.error("admin: content save failed", error.code);
+    return { message: "Kaydedilmedi. Birkaç dakika sonra yeniden deneyin." };
+  }
+
+  updateTag("content");
+  redirect(`/yonetim/icerik?durum=kaydedildi&bolum=${section.slug}`);
+}
+
+/** Drops the stored text of a section, so the site shows the text it was written with again. */
+export async function resetContent(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const section = sections.find((entry) => entry.key === formData.get("section"));
+  if (!section) return;
+
+  const { error } = await supabase.from("site_content").delete().eq("section", section.key);
+  if (error) {
+    console.error("admin: content reset failed", error.code);
+    redirect(`/yonetim/icerik?durum=hata&bolum=${section.slug}`);
+  }
+
+  updateTag("content");
+  redirect(`/yonetim/icerik?durum=sifirlandi&bolum=${section.slug}`);
 }

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
-import { services, topics } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { entity, listNode, pageGraph } from "@/lib/structured-data";
 
@@ -22,18 +22,18 @@ const topicsHeading = "En sık çalıştığım konular";
 
 export const metadata: Metadata = pageMetadata(page);
 
-export default function AreasPage() {
+export default async function AreasPage() {
+  const content = await getContent();
+  const { areas } = content;
+
   return (
     <>
-      <PageIntro
-        title="Çalışma alanlarım"
-        lead="18 yaş ve üzeri yetişkinlerle bireysel görüşmeler, çiftlerle de çift görüşmeleri yapıyorum. Görüşmelerimde ağırlıklı olarak Bilişsel Davranışçı Terapi yaklaşımını kullanıyorum."
-      />
+      <PageIntro title="Çalışma alanlarım" lead={areas.lead} />
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell">
           <ul className="border-t border-ink/12">
-            {services.map((service) => (
+            {areas.services.map((service) => (
               <li key={service.slug} id={service.slug} className="grid scroll-mt-28 gap-x-12 gap-y-5 border-b border-ink/12 py-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-12">
                 <h2 className="display-lg lg:col-span-5">{service.title}</h2>
                 <div className="space-y-5 lg:col-span-6 lg:col-start-7">
@@ -55,7 +55,7 @@ export default function AreasPage() {
             </h2>
           </Reveal>
           <Stagger as="ul" className="border-b border-cream/20 lg:col-span-7 lg:col-start-6">
-            {topics.map((topic) => (
+            {areas.topics.map((topic) => (
               <StaggerItem as="li" key={topic.title} line="top" lineClassName="bg-cream/25">
                 <div className="py-7">
                   <h3 className="display-md">{topic.title}</h3>
@@ -83,11 +83,11 @@ export default function AreasPage() {
 
       <RequestBand />
       <JsonLd
-        data={pageGraph({
+        data={pageGraph(content, {
           ...page,
           trail: [{ name: "Çalışma Alanlarım", path: page.path }],
           about: entity.services,
-          mentions: listNode(topicsHeading, topics),
+          mentions: listNode(topicsHeading, areas.topics),
         })}
       />
     </>

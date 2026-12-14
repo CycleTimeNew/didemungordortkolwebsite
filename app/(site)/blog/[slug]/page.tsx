@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Markdown from "react-markdown";
 import { JsonLd } from "@/components/json-ld";
 import { RequestBand } from "@/components/request-band";
+import { getContent } from "@/lib/content";
 import { shareCard } from "@/lib/metadata";
 import { getPublishedPost } from "@/lib/posts";
 import { site } from "@/lib/site";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
 async function PostBody({ params }: PostPageProps) {
   const { slug } = await params;
-  const post = await getPublishedPost(slug);
+  const [post, content] = await Promise.all([getPublishedPost(slug), getContent()]);
   if (!post) notFound();
 
   return (
@@ -76,7 +77,7 @@ async function PostBody({ params }: PostPageProps) {
           </Markdown>
         </div>
       </div>
-      <JsonLd data={postGraph(post)} />
+      <JsonLd data={postGraph(content, post)} />
     </>
   );
 }

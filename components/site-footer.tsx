@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { InstagramIcon } from "@/components/icons/instagram";
-import { emergencyNote, navigation, site, whatsappGreeting, whatsappLink } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { emergencyNote, navigation, site } from "@/lib/site";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { contact, hours, version } = await getContent();
   return (
-    <footer className="on-dark bg-forest-deep text-cream">
+    // The attribute says which saved version of the panel texts this page was built from.
+    <footer className="on-dark bg-forest-deep text-cream" data-content-version={version ?? "default"}>
       <div className="shell grid gap-x-10 gap-y-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
           <BrandMark className="size-12 text-cream" />
@@ -14,9 +17,9 @@ export function SiteFooter() {
           </p>
           <p className="mt-2 text-[0.95rem] text-cream/70">{site.roleLong}</p>
           <p className="mt-6 max-w-[24rem] text-[0.95rem] leading-relaxed text-cream/70">
-            {site.address.street}, {site.address.building}
+            {contact.address.street}, {contact.address.building}
             <br />
-            {site.address.district} / {site.address.city}
+            {contact.address.district} / {contact.address.city}
           </p>
         </div>
 
@@ -42,18 +45,18 @@ export function SiteFooter() {
           <h2 className="font-sans text-[0.9rem] font-semibold text-cream">İletişim</h2>
           <ul className="mt-4 space-y-2.5 text-[0.95rem]">
             <li>
-              <a href={site.phoneHref} className="text-cream/75 transition-colors duration-300 hover:text-cream">
-                {site.phoneDisplay}
+              <a href={contact.phoneHref} className="text-cream/75 transition-colors duration-300 hover:text-cream">
+                {contact.phoneDisplay}
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className="break-all text-cream/75 transition-colors duration-300 hover:text-cream">
-                {site.email}
+              <a href={contact.mailHref} className="break-all text-cream/75 transition-colors duration-300 hover:text-cream">
+                {contact.email}
               </a>
             </li>
             <li>
               <a
-                href={whatsappLink(whatsappGreeting)}
+                href={contact.whatsappChatHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cream/75 transition-colors duration-300 hover:text-cream"
@@ -63,20 +66,20 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href={site.instagram.href}
+                href={contact.instagram.href}
                 target="_blank"
                 rel="me noopener noreferrer"
                 className="inline-flex items-center gap-2 text-cream/75 transition-colors duration-300 hover:text-cream"
               >
                 <InstagramIcon className="size-[1.05rem]" />
                 <span>
-                  Instagram<span className="sr-only">: @{site.instagram.handle}</span>
+                  Instagram<span className="sr-only">: @{contact.instagram.handle}</span>
                 </span>
               </a>
             </li>
           </ul>
           <dl className="mt-6 space-y-1.5 text-[0.9rem] text-cream/70">
-            {site.hours.map((entry) => (
+            {hours.rows.map((entry) => (
               <div key={entry.days} className="flex justify-between gap-6 tabular-nums">
                 <dt>{entry.days}</dt>
                 <dd>{entry.time}</dd>

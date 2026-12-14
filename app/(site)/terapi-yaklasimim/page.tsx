@@ -9,6 +9,7 @@ import { ProcessSteps } from "@/components/process-steps";
 import { RequestBand } from "@/components/request-band";
 import { pageMetadata } from "@/lib/metadata";
 import { approach, processSteps } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { entity, listNode, pageGraph } from "@/lib/structured-data";
 
 const page = {
@@ -37,7 +38,9 @@ const principles = [
   },
 ];
 
-export default function ApproachPage() {
+export default async function ApproachPage() {
+  const content = await getContent();
+
   return (
     <>
       <PageIntro
@@ -109,7 +112,7 @@ export default function ApproachPage() {
 
       <RequestBand />
       <JsonLd
-        data={pageGraph({
+        data={pageGraph(content, {
           ...page,
           trail: [{ name: "Terapi Yaklaşımım", path: page.path }],
           about: entity.approach,

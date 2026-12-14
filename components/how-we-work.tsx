@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Reveal } from "@/components/motion/reveal";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { workSteps } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -14,7 +14,7 @@ const rise = { hidden: { opacity: 0, y: 26 }, shown: { opacity: 1, y: 0 } };
  * numbered because the order is real; the line between them is drawn as the
  * card comes into view (across on a wide screen, downwards on a phone).
  */
-export function HowWeWork() {
+export function HowWeWork({ whatsappChatHref }: { whatsappChatHref: string }) {
   return (
     <section className="pb-[clamp(3rem,6vw,5rem)] pt-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="nasil-baslik">
       <div className="shell">
@@ -89,7 +89,7 @@ export function HowWeWork() {
           </motion.ol>
 
           <Reveal className="relative mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-cream/20 pt-8 lg:mt-12">
-            <WhatsAppButton variant="light" className="w-full sm:w-auto" />
+            <WhatsAppLink href={whatsappChatHref} variant="light" className="w-full sm:w-auto" />
             <Link href="/terapi-yaklasimim" className="link-quiet py-2 text-[0.98rem] font-medium">
               Terapi yaklaşımımın tamamını okuyun
             </Link>

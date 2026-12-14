@@ -1,18 +1,19 @@
 import { AppleIcon, GoogleMapsIcon } from "@/components/icons/maps";
 import { buttonClasses } from "@/components/ui/button";
-import { directions } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
-
-const apps = [
-  { name: "Google Maps", href: directions.google, icon: GoogleMapsIcon },
-  { name: "Apple Maps", href: directions.apple, icon: AppleIcon },
-] as const;
 
 /**
  * Two shortcuts that open directions to the practice in the visitor's map
  * app, starting from where they are.
  */
-export function DirectionsLinks({ className, size = "md" }: { className?: string; size?: "sm" | "md" }) {
+export async function DirectionsLinks({ className, size = "md" }: { className?: string; size?: "sm" | "md" }) {
+  const { directions } = (await getContent()).contact.map;
+  const apps = [
+    { name: "Google Maps", href: directions.google, icon: GoogleMapsIcon },
+    { name: "Apple Maps", href: directions.apple, icon: AppleIcon },
+  ];
+
   return (
     <div className={className}>
       <p className="text-[0.9rem] font-semibold text-forest">Yol tarifi alın</p>

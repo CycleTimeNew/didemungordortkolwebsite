@@ -2,7 +2,7 @@ import { Mail, Phone } from "lucide-react";
 import type { ComponentType } from "react";
 import { InstagramIcon } from "@/components/icons/instagram";
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
-import { site, whatsappGreeting, whatsappLink } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 type Row = {
@@ -39,26 +39,28 @@ function Rows({ items, className }: { items: Row[]; className?: string }) {
 }
 
 /** The three direct ways to reach the practice, as large tappable rows. */
-export function ContactList({ className }: { className?: string }) {
+export async function ContactList({ className }: { className?: string }) {
+  const { contact } = await getContent();
   return (
     <Rows
       className={className}
       items={[
-        { icon: WhatsAppIcon, label: "WhatsApp", value: "Mesaj yazın", href: whatsappLink(whatsappGreeting), external: true },
-        { icon: Phone, label: "Telefon", value: site.phoneDisplay, href: site.phoneHref, external: false },
-        { icon: Mail, label: "E-posta", value: site.email, href: `mailto:${site.email}`, external: false },
+        { icon: WhatsAppIcon, label: "WhatsApp", value: "Mesaj yazın", href: contact.whatsappChatHref, external: true },
+        { icon: Phone, label: "Telefon", value: contact.phoneDisplay, href: contact.phoneHref, external: false },
+        { icon: Mail, label: "E-posta", value: contact.email, href: contact.mailHref, external: false },
       ]}
     />
   );
 }
 
 /** Social media profiles, in the same rows. They are for following, not for asking for an appointment. */
-export function SocialList({ className }: { className?: string }) {
+export async function SocialList({ className }: { className?: string }) {
+  const { instagram } = (await getContent()).contact;
   return (
     <Rows
       className={className}
       items={[
-        { icon: InstagramIcon, label: "Instagram", value: `@${site.instagram.handle}`, href: site.instagram.href, external: true, rel: "me" },
+        { icon: InstagramIcon, label: "Instagram", value: `@${instagram.handle}`, href: instagram.href, external: true, rel: "me" },
       ]}
     />
   );

@@ -5,13 +5,14 @@ import { Drift } from "@/components/motion/drift";
 import { Reveal } from "@/components/motion/reveal";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { clinicImages, clinicLeadImage } from "@/lib/media";
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
 /**
  * Photographs of the practice. On a phone the three smaller pictures sit in a
  * row that is swiped sideways; from tablet width up they stand next to each other.
  */
-export function ClinicPhotos() {
+export async function ClinicPhotos() {
+  const { address } = (await getContent()).contact;
   return (
     <section className="section-y relative overflow-hidden bg-sand-soft" aria-labelledby="klinik-baslik">
       <div className="shell">
@@ -25,7 +26,7 @@ export function ClinicPhotos() {
               ortamda yan yana geldiğimiz bir yer.
             </p>
             <p className="mt-8 max-w-[30rem] border-t border-ink/12 pt-5 text-[0.95rem] text-ink-soft">
-              {site.address.street}, {site.address.district} / {site.address.city}
+              {address.street}, {address.district} / {address.city}
             </p>
             <Link href="/iletisim" className="link-quiet mt-4 inline-block py-2 font-medium">
               Adres ve yol tarifi

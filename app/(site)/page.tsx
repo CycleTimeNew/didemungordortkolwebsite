@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { ClinicPhotos } from "@/components/clinic-photos";
 import { ExampleApproaches } from "@/components/example-approaches";
 import { FabGate } from "@/components/fab-gate";
@@ -20,8 +21,9 @@ import { RequestBand } from "@/components/request-band";
 import { TrustBar } from "@/components/trust-bar";
 import { buttonClasses } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { getContent } from "@/lib/content";
 import { portraitImage } from "@/lib/media";
-import { services, site, topics } from "@/lib/site";
+import { site } from "@/lib/site";
 import { entity, faqQuestions, pageGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -47,7 +49,20 @@ const profile = [
   },
 ];
 
-export default function HomePage() {
+/** A sentence in which the psychologist's name is marked so that browsers do not translate it. */
+function Named({ text }: { text: string }) {
+  return text.split(site.name).map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 ? <span translate="no">{site.name}</span> : null}
+      {part}
+    </Fragment>
+  ));
+}
+
+export default async function HomePage() {
+  const content = await getContent();
+  const { home, areas } = content;
+
   return (
     <>
       {/* Opening screen: what is offered, by whom, the one way to get in touch (WhatsApp), and why to trust it */}
@@ -55,7 +70,7 @@ export default function HomePage() {
         <div className="shell grid items-center gap-x-12 gap-y-12 pb-[clamp(2.25rem,min(3.6vw,5.5svh),3.25rem)] pt-[clamp(1.5rem,min(3.6vw,5.5svh),3.25rem)] lg:grid-cols-12">
           <HeroText className="lg:col-span-7">
             <HeroLine>
-              <h1 className="display-hero">Duygu, düşünce ve davranış örüntüsünü anlayabilmek için Bilişsel Davranışçı Terapi.</h1>
+              <h1 className="display-hero">{home.headline}</h1>
             </HeroLine>
             <HeroLine className="mt-5 flex items-center gap-4 sm:gap-6 lg:mt-7 lg:block">
               {/* On a phone the portrait sits beside the sentence that names her, so both fit on the first screen. */}
@@ -72,7 +87,7 @@ export default function HomePage() {
                 />
               </div>
               <p className="max-w-[35rem] text-[1rem] leading-[1.6] text-ink-soft sm:text-[1.15rem] lg:text-[clamp(1.1rem,1.35vw,1.3rem)] lg:leading-[1.65]">
-                Klinik Psikolog <span translate="no">Didem Üngör Dörtkol</span> ile yüz yüze Yetişkin &amp; Çift Terapisi (BDT Odaklı).
+                <Named text={home.subheading} />
               </p>
             </HeroLine>
             <HeroLine className="mt-6 lg:mt-9">
@@ -92,7 +107,7 @@ export default function HomePage() {
         <TrustBar />
       </section>
 
-      <HowWeWork />
+      <HowWeWork whatsappChatHref={content.contact.whatsappChatHref} />
 
       <ExampleApproaches />
 
@@ -149,7 +164,7 @@ export default function HomePage() {
               </p>
             </Reveal>
             <Stagger as="ul" className="border-b border-cream/20 lg:col-span-6 lg:col-start-7">
-              {services.map((service) => (
+              {areas.services.map((service) => (
                 <StaggerItem as="li" key={service.slug} line="top" lineClassName="bg-cream/25">
                   <div className="py-7">
                     <h3 className="display-md">{service.title}</h3>
@@ -165,7 +180,7 @@ export default function HomePage() {
               <h3 className="font-sans text-[0.95rem] font-semibold text-cream/80">En sık çalıştığım konular</h3>
             </Reveal>
             <Stagger as="ul" gap={0.16} className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-              {topics.map((topic) => (
+              {areas.topics.map((topic) => (
                 <StaggerItem as="li" key={topic.title} line="top" lineClassName="bg-cream/25">
                   <p className="pt-5 font-display text-[1.6rem] leading-[1.15]">{topic.title}</p>
                 </StaggerItem>
@@ -200,12 +215,12 @@ export default function HomePage() {
 
       <RequestBand />
       <JsonLd
-        data={pageGraph({
+        data={pageGraph(content, {
           path: "/",
           description: site.description,
           type: ["WebPage", "FAQPage"],
           about: entity.practice,
-          mainEntity: faqQuestions(),
+          mainEntity: faqQuestions(content),
           picture: portraitImage,
           fullPerson: true,
         })}

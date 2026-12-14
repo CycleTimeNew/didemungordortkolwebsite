@@ -1,21 +1,8 @@
 import type { StaticImageData } from "next/image";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
-import {
-  approach,
-  awards,
-  certificateIssuer,
-  certificates,
-  credentials,
-  faqs,
-  mapUrl,
-  services,
-  site,
-  siteUrl,
-  topics,
-  trainings,
-  universities,
-} from "@/lib/site";
+import type { Content } from "@/lib/content-schema";
+import { approach, awards, certificateIssuer, certificates, credentials, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
 /*
  * What search engines are told about the site, as one linked graph per page.
@@ -27,7 +14,9 @@ import {
  * however many pages it visits.
  *
  * Nothing here may say more than the pages do: no ratings, no prices, no
- * service or title that a visitor cannot read on the site.
+ * service or title that a visitor cannot read on the site. The contact
+ * details, hours, services, topics and questions come from the same content
+ * the pages show (lib/content.ts), so a change in the panel reaches both.
  */
 
 type Node = Record<string, unknown>;
@@ -56,7 +45,7 @@ const ids = {
 };
 
 const ref = (id: string) => ({ "@id": id });
-const istanbul = { "@type": "City", name: site.address.city };
+const cityNode = ({ contact }: Content) => ({ "@type": "City", name: contact.address.city });
 
 function pictureNode(picture: Picture): Node {
   const url = ids.picture(picture);
@@ -88,7 +77,8 @@ function websiteNode(): Node {
   };
 }
 
-function practiceNode(): Node {
+function practiceNode(content: Content): Node {
+  const { contact, hours, areas } = content;
   return {
     "@type": "MedicalBusiness",
     "@id": ids.practice,
@@ -97,60 +87,54 @@ function practiceNode(): Node {
     url: absoluteUrl("/"),
     logo: ref(ids.picture(logoImage)),
     image: practicePictures.map((picture) => ref(ids.picture(picture))),
-    telephone: site.phoneDisplay,
-    email: site.email,
-    sameAs: [site.instagram.href],
+    telephone: contact.phoneDisplay,
+    email: contact.email,
+    sameAs: [contact.instagram.href],
     founder: ref(ids.person),
     employee: ref(ids.person),
     knowsLanguage: "tr",
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${site.address.street}, ${site.address.building}`,
-      addressLocality: site.address.district,
-      addressRegion: site.address.city,
-      addressCountry: site.address.country,
+      streetAddress: `${contact.address.street}, ${contact.address.building}`,
+      addressLocality: contact.address.district,
+      addressRegion: contact.address.city,
+      addressCountry: contact.address.country,
     },
-    hasMap: mapUrl,
-    areaServed: [istanbul, { "@type": "AdministrativeArea", name: site.address.district }],
-    openingHoursSpecification: site.hours.flatMap((entry) =>
-      entry.schema
-        ? [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: entry.schema.days.map((day) => `https://schema.org/${day}`),
-              opens: entry.schema.opens,
-              closes: entry.schema.closes,
-            },
-          ]
-        : [],
-    ),
+    hasMap: contact.map.url,
+    areaServed: [cityNode(content), { "@type": "AdministrativeArea", name: contact.address.district }],
+    openingHoursSpecification: hours.spec.map((entry) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: entry.days.map((day) => `https://schema.org/${day}`),
+      opens: entry.opens,
+      closes: entry.closes,
+    })),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Randevu ve bilgi talebi",
-      telephone: site.phoneDisplay,
-      email: site.email,
-      url: site.whatsappHref,
+      telephone: contact.phoneDisplay,
+      email: contact.email,
+      url: contact.whatsappHref,
       availableLanguage: "tr",
-      areaServed: site.address.country,
+      areaServed: contact.address.country,
     },
-    knowsAbout: [approach.name, ...topics.map((topic) => topic.title)],
+    knowsAbout: [approach.name, ...areas.topics.map((topic) => topic.title)],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Çalışma alanları",
-      itemListElement: services.map((service) => ({ "@type": "Offer", itemOffered: ref(ids.service(service.slug)) })),
+      itemListElement: areas.services.map((service) => ({ "@type": "Offer", itemOffered: ref(ids.service(service.slug)) })),
     },
   };
 }
 
-function serviceNodes(): Node[] {
-  return services.map((service) => ({
+function serviceNodes(content: Content): Node[] {
+  return content.areas.services.map((service) => ({
     "@type": "Service",
     "@id": ids.service(service.slug),
     name: service.title,
     description: `${service.summary} ${service.detail}`,
     url: ids.service(service.slug),
     provider: ref(ids.practice),
-    areaServed: istanbul,
+    areaServed: cityNode(content),
     audience: { "@type": "PeopleAudience", audienceType: service.audience, suggestedMinAge: 18 },
     availableChannel: {
       "@type": "ServiceChannel",
@@ -177,7 +161,8 @@ function approachNode(): Node {
  * practice; the full form adds her schooling, titles and certificates, and is
  * used on the two pages where a visitor can read them.
  */
-function personNode(full: boolean): Node {
+function personNode(content: Content, full: boolean): Node {
+  const { contact, areas } = content;
   const person: Node = {
     "@type": "Person",
     "@id": ids.person,
@@ -187,7 +172,7 @@ function personNode(full: boolean): Node {
     url: absoluteUrl("/hakkimda"),
     image: ref(ids.picture(portraitImage)),
     knowsLanguage: "tr",
-    sameAs: [site.instagram.href],
+    sameAs: [contact.instagram.href],
     worksFor: ref(ids.practice),
   };
   if (!full) return person;
@@ -200,10 +185,10 @@ function personNode(full: boolean): Node {
   return {
     ...person,
     mainEntityOfPage: absoluteUrl("/hakkimda"),
-    telephone: site.phoneDisplay,
-    email: site.email,
+    telephone: contact.phoneDisplay,
+    email: contact.email,
     workLocation: ref(ids.practice),
-    hasOccupation: { "@type": "Occupation", name: site.role, occupationLocation: istanbul },
+    hasOccupation: { "@type": "Occupation", name: site.role, occupationLocation: cityNode(content) },
     alumniOf: universities.map((entry) => university(entry.name)),
     award: [...awards],
     hasCredential: [
@@ -223,20 +208,20 @@ function personNode(full: boolean): Node {
     ],
     knowsAbout: [
       ref(ids.approach),
-      ...services.map((service) => service.title),
-      ...topics.map((topic) => topic.title),
+      ...areas.services.map((service) => service.title),
+      ...areas.topics.map((topic) => topic.title),
       ...trainings,
     ],
   };
 }
 
 /** The nodes every page carries. */
-function siteNodes(fullPerson: boolean): Node[] {
+function siteNodes(content: Content, fullPerson: boolean): Node[] {
   return [
     websiteNode(),
-    practiceNode(),
-    personNode(fullPerson),
-    ...serviceNodes(),
+    practiceNode(content),
+    personNode(content, fullPerson),
+    ...serviceNodes(content),
     approachNode(),
     ...[logoImage, portraitImage, ...practicePictures].map(pictureNode),
   ];
@@ -277,8 +262,11 @@ type PageInput = {
   nodes?: Node[];
 };
 
-/** Everything a search engine is told on one page, as a single graph. */
-export function pageGraph({ path, title, description, type, trail = [], about, mainEntity, mentions, picture, pictures = [], fullPerson = false, nodes = [] }: PageInput): Node {
+/** Everything a search engine is told on one page, as a single graph. `content` is what getContent() returned. */
+export function pageGraph(
+  content: Content,
+  { path, title, description, type, trail = [], about, mainEntity, mentions, picture, pictures = [], fullPerson = false, nodes = [] }: PageInput,
+): Node {
   const page: Node = {
     "@type": type ?? "WebPage",
     "@id": ids.page(path),
@@ -300,7 +288,7 @@ export function pageGraph({ path, title, description, type, trail = [], about, m
       page,
       ...(trail.length > 0 ? [breadcrumbNode(path, trail)] : []),
       ...nodes,
-      ...siteNodes(fullPerson),
+      ...siteNodes(content, fullPerson),
       ...pictures.map(pictureNode),
     ],
   };
@@ -312,12 +300,12 @@ export const entity = {
   person: ref(ids.person),
   approach: ref(ids.approach),
   blog: ref(ids.blog),
-  services: services.map((service) => ref(ids.service(service.slug))),
+  services: serviceKinds.map((service) => ref(ids.service(service.slug))),
 };
 
 /** The questions and answers shown on the home page. */
-export function faqQuestions(): Node[] {
-  return faqs.map((item) => ({
+export function faqQuestions(content: Content): Node[] {
+  return content.faqs.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -370,9 +358,9 @@ export function blogNode(posts: PostFacts[] = []): Node {
 }
 
 /** One blog post: the page, its place in the blog and the article itself. */
-export function postGraph(post: PostFacts & { content: string }): Node {
+export function postGraph(content: Content, post: PostFacts & { content: string }): Node {
   const path = `/blog/${post.slug}`;
-  return pageGraph({
+  return pageGraph(content, {
     path,
     title: post.title,
     description: post.excerpt || undefined,

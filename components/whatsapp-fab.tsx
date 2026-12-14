@@ -1,14 +1,16 @@
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
-import { contactLabel, whatsappGreeting, whatsappLink } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { contactLabel } from "@/lib/site";
 
 /**
  * Shortcut to the same WhatsApp chat as `WhatsAppButton`; on a phone the label is shortened. It stays
  * on screen everywhere except while a `FabGate` block is in view (see globals.css).
  */
-export function WhatsAppFab() {
+export async function WhatsAppFab() {
+  const { contact } = await getContent();
   return (
     <a
-      href={whatsappLink(whatsappGreeting)}
+      href={contact.whatsappChatHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp’tan randevu ve bilgi talebi"

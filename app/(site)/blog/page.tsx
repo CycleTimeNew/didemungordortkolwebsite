@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
+import { getContent } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/metadata";
 import { blogNode, entity, pageGraph } from "@/lib/structured-data";
@@ -17,7 +18,7 @@ const page = {
 export const metadata: Metadata = pageMetadata(page);
 
 export default async function BlogPage() {
-  const posts = await getPublishedPosts();
+  const [posts, content] = await Promise.all([getPublishedPosts(), getContent()]);
 
   return (
     <>
@@ -66,7 +67,7 @@ export default async function BlogPage() {
 
       <RequestBand />
       <JsonLd
-        data={pageGraph({
+        data={pageGraph(content, {
           ...page,
           type: "CollectionPage",
           trail: [{ name: "Blog", path: page.path }],

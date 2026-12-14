@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
+import { getContent } from "@/lib/content";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { pageGraph } from "@/lib/structured-data";
@@ -14,7 +15,10 @@ const page = {
 
 export const metadata: Metadata = pageMetadata(page);
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const content = await getContent();
+  const { address, email, mailHref } = content.contact;
+
   return (
     <>
       <PageIntro
@@ -29,8 +33,8 @@ export default function PrivacyPage() {
 
             <h2>Veri sorumlusu</h2>
             <p>
-              Klinik Psikolog <span translate="no">{site.name}</span>, {site.address.street}, {site.address.building},{" "}
-              {site.address.district} / {site.address.city}. E-posta: <a href={`mailto:${site.email}`}>{site.email}</a>
+              Klinik Psikolog <span translate="no">{site.name}</span>, {address.street}, {address.building}, {address.district} /{" "}
+              {address.city}. E-posta: <a href={mailHref}>{email}</a>
             </p>
 
             <h2>Bu web sitesi</h2>
@@ -107,7 +111,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <JsonLd data={pageGraph({ ...page, trail: [{ name: "Gizlilik ve KVKK", path: page.path }] })} />
+      <JsonLd data={pageGraph(content, { ...page, trail: [{ name: "Gizlilik ve KVKK", path: page.path }] })} />
     </>
   );
 }
