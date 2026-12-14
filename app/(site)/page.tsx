@@ -55,7 +55,7 @@ export default function HomePage() {
         <div className="shell grid items-center gap-x-12 gap-y-12 pb-[clamp(2.25rem,min(3.6vw,5.5svh),3.25rem)] pt-[clamp(1.5rem,min(3.6vw,5.5svh),3.25rem)] lg:grid-cols-12">
           <HeroText className="lg:col-span-7">
             <HeroLine>
-              <h1 className="display-hero">Kaygı, tükenmişlik ve ilişki döngülerinde yapılandırılmış, bilimsel terapi.</h1>
+              <h1 className="display-hero">Duygu, düşünce ve davranış örüntüsünü anlayabilmek için Bilişsel Davranışçı Terapi.</h1>
             </HeroLine>
             <HeroLine className="mt-5 flex items-center gap-4 sm:gap-6 lg:mt-7 lg:block">
               {/* On a phone the portrait sits beside the sentence that names her, so both fit on the first screen. */}
