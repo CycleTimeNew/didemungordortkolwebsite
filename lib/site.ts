@@ -120,7 +120,7 @@ export const trustPoints = [
   {
     key: "testler",
     title: "Türk Psikologlar Derneği onaylı test yetkinliği",
-    detail: "MMPI ve WISC-R uygulayıcı sertifikaları",
+    detail: "MMPI Kişilik Envanteri ve Nöropsikolojik Testler uygulayıcı sertifikaları",
   },
 ] as const;
 
