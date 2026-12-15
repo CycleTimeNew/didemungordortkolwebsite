@@ -45,6 +45,8 @@ export const metadata: Metadata = {
   // Every public page may be indexed, with full-length snippets and large image previews.
   robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
   formatDetection: { telephone: false, address: false, email: false },
+  // Google Search Console ownership check. The same code is also a TXT record on the domain.
+  verification: { google: "gc3n2h0vlD2Y12tUCt6mWq75wSS_G9apVJAN14cpYzI" },
 };
 
 export const viewport: Viewport = {
