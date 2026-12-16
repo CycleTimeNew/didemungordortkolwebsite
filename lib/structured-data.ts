@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
 import type { Content } from "@/lib/content-schema";
-import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
+import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
 /*
  * What search engines are told about the site, as one linked graph per page.
@@ -63,12 +63,12 @@ function pictureNode(picture: Picture): Node {
 
 const practicePictures: Picture[] = [clinicLeadImage, ...clinicImages];
 
-function websiteNode(): Node {
+function websiteNode(content: Content): Node {
   return {
     "@type": "WebSite",
     "@id": ids.website,
-    name: site.name,
-    alternateName: `${site.role} ${site.name}`,
+    name: `${site.name} | ${site.role}, ${content.contact.address.district}`,
+    alternateName: [site.name, `${site.role} ${site.name}`],
     url: absoluteUrl("/"),
     description: site.description,
     inLanguage: language,
@@ -80,9 +80,10 @@ function websiteNode(): Node {
 function practiceNode(content: Content): Node {
   const { contact, hours, areas } = content;
   return {
-    "@type": ["MedicalBusiness", "ProfessionalService"],
+    "@type": ["MedicalBusiness", "ProfessionalService", "Organization"],
     "@id": ids.practice,
-    name: `${site.role} ${site.name}`,
+    name: `${schemaTitle} ${site.name}`,
+    alternateName: `${site.role} ${site.name}`,
     description: site.description,
     url: absoluteUrl("/"),
     logo: ref(ids.picture(logoImage)),
@@ -103,7 +104,11 @@ function practiceNode(content: Content): Node {
     },
     geo: { "@type": "GeoCoordinates", latitude: mapsPlace.latitude, longitude: mapsPlace.longitude },
     hasMap: mapsPlace.url,
-    areaServed: [cityNode(content), { "@type": "AdministrativeArea", name: contact.address.district }],
+    areaServed: [
+      cityNode(content),
+      { "@type": "AdministrativeArea", name: contact.address.district },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     openingHoursSpecification: hours.spec.map((entry) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: entry.days.map((day) => `https://schema.org/${day}`),
@@ -169,12 +174,12 @@ function personNode(content: Content, full: boolean): Node {
     "@type": "Person",
     "@id": ids.person,
     name: site.name,
-    jobTitle: site.roleLong,
+    jobTitle: schemaTitle,
     description: site.description,
     url: absoluteUrl("/hakkimda"),
     image: ref(ids.picture(portraitImage)),
     knowsLanguage: "tr",
-    sameAs: [contact.instagram.href],
+    sameAs: [contact.instagram.href, mapsPlace.url],
     worksFor: ref(ids.practice),
   };
   if (!full) return person;
@@ -213,6 +218,8 @@ function personNode(content: Content, full: boolean): Node {
       ...areas.services.map((service) => service.title),
       ...areas.topics.map((topic) => topic.title),
       ...trainings,
+      "MMPI",
+      "WISC-R",
     ],
   };
 }
@@ -220,7 +227,7 @@ function personNode(content: Content, full: boolean): Node {
 /** The nodes every page carries. */
 function siteNodes(content: Content, fullPerson: boolean): Node[] {
   return [
-    websiteNode(),
+    websiteNode(content),
     practiceNode(content),
     personNode(content, fullPerson),
     ...serviceNodes(content),

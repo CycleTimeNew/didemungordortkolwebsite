@@ -22,11 +22,18 @@ export const site = {
  * change them, so if the clinic moves, change them here as well.
  */
 export const mapsPlace = {
-  url: "https://maps.google.com/?cid=2736075720505208530",
+  url: "https://maps.google.com/maps?cid=2736075720505208530",
   latitude: 41.016916,
   longitude: 29.032825,
   postalCode: "34662",
 } as const;
+
+/**
+ * The title search engines are given for her and for the practice. The
+ * pages themselves say "Klinik Psikolog"; this wording was asked for in the
+ * structured data only.
+ */
+export const schemaTitle = "Uzman Klinik Psikolog";
 
 /** What every contact button says. The WhatsApp icon beside it names the channel. */
 export const contactLabel = "Randevu ve Bilgi Talebi";
