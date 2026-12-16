@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
 import type { Content } from "@/lib/content-schema";
-import { approach, awards, certificateIssuer, certificates, credentials, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
+import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
 /*
  * What search engines are told about the site, as one linked graph per page.
@@ -80,16 +80,16 @@ function websiteNode(): Node {
 function practiceNode(content: Content): Node {
   const { contact, hours, areas } = content;
   return {
-    "@type": "MedicalBusiness",
+    "@type": ["MedicalBusiness", "ProfessionalService"],
     "@id": ids.practice,
     name: `${site.role} ${site.name}`,
     description: site.description,
     url: absoluteUrl("/"),
     logo: ref(ids.picture(logoImage)),
     image: practicePictures.map((picture) => ref(ids.picture(picture))),
-    telephone: contact.phoneDisplay,
+    telephone: contact.phoneE164,
     email: contact.email,
-    sameAs: [contact.instagram.href],
+    sameAs: [contact.instagram.href, mapsPlace.url],
     founder: ref(ids.person),
     employee: ref(ids.person),
     knowsLanguage: "tr",
@@ -98,9 +98,11 @@ function practiceNode(content: Content): Node {
       streetAddress: `${contact.address.street}, ${contact.address.building}`,
       addressLocality: contact.address.district,
       addressRegion: contact.address.city,
+      postalCode: mapsPlace.postalCode,
       addressCountry: contact.address.country,
     },
-    hasMap: contact.map.url,
+    geo: { "@type": "GeoCoordinates", latitude: mapsPlace.latitude, longitude: mapsPlace.longitude },
+    hasMap: mapsPlace.url,
     areaServed: [cityNode(content), { "@type": "AdministrativeArea", name: contact.address.district }],
     openingHoursSpecification: hours.spec.map((entry) => ({
       "@type": "OpeningHoursSpecification",
@@ -111,7 +113,7 @@ function practiceNode(content: Content): Node {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Randevu ve bilgi talebi",
-      telephone: contact.phoneDisplay,
+      telephone: contact.phoneE164,
       email: contact.email,
       url: contact.whatsappHref,
       availableLanguage: "tr",
@@ -185,7 +187,7 @@ function personNode(content: Content, full: boolean): Node {
   return {
     ...person,
     mainEntityOfPage: absoluteUrl("/hakkimda"),
-    telephone: contact.phoneDisplay,
+    telephone: contact.phoneE164,
     email: contact.email,
     workLocation: ref(ids.practice),
     hasOccupation: { "@type": "Occupation", name: site.role, occupationLocation: cityNode(content) },

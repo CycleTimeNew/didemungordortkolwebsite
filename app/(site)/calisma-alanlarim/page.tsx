@@ -28,7 +28,7 @@ export default async function AreasPage() {
 
   return (
     <>
-      <PageIntro title="Çalışma alanlarım" lead={areas.lead} />
+      <PageIntro crumb="Çalışma Alanlarım" title="Çalışma alanlarım" lead={areas.lead} />
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell">

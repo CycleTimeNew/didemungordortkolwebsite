@@ -22,7 +22,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <PageIntro title="Blog" lead="Psikoloji ve terapi süreci üzerine yazılar." />
+      <PageIntro crumb="Blog" title="Blog" lead="Psikoloji ve terapi süreci üzerine yazılar." />
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell">

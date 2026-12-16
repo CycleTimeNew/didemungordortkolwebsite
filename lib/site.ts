@@ -16,6 +16,18 @@ export const site = {
   country: "TR",
 } as const;
 
+/**
+ * The clinic on Google Maps: its Business Profile, the point the profile
+ * marks, and the postal code. Search engines read these; the panel does not
+ * change them, so if the clinic moves, change them here as well.
+ */
+export const mapsPlace = {
+  url: "https://maps.google.com/?cid=2736075720505208530",
+  latitude: 41.016916,
+  longitude: 29.032825,
+  postalCode: "34662",
+} as const;
+
 /** What every contact button says. The WhatsApp icon beside it names the channel. */
 export const contactLabel = "Randevu ve Bilgi Talebi";
 

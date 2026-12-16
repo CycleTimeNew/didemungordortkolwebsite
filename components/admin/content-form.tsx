@@ -509,8 +509,8 @@ export function ContactForm({ initial }: { initial: SectionValues["contact"] }) 
             hint={
               <>
                 Harita ve yol tarifi bağlantıları bu adresten üretilir. Adres değiştiğinde {faqLink} bölümündeki ilgili yanıtı da güncelleyin.
-                Sayfa başlıklarında ve bazı sabit cümlelerde geçen “Üsküdar Bağlarbaşı” ifadesi buradan değişmez; klinik başka bir semte
-                taşınırsa bunların ayrıca güncellenmesi gerekir.
+                Sayfa başlıklarında ve bazı sabit cümlelerde geçen “Üsküdar Bağlarbaşı” ifadesi, arama motorlarına verilen posta kodu ve
+                Google Haritalar konumu buradan değişmez; klinik taşınırsa bunların ayrıca güncellenmesi gerekir.
               </>
             }
           >

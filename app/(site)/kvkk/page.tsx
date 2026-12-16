@@ -21,7 +21,7 @@ export default async function PrivacyPage() {
 
   return (
     <>
-      <PageIntro
+      <PageIntro crumb="Gizlilik ve KVKK"
         title="Gizlilik ve KVKK aydınlatma metni"
         lead="Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“KVKK”) 10. maddesi uyarınca, bu web sitesini ziyaret eden ve iletişime geçen kişileri bilgilendirmek amacıyla hazırlanmıştır."
       />

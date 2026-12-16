@@ -43,7 +43,7 @@ export default async function ApproachPage() {
 
   return (
     <>
-      <PageIntro
+      <PageIntro crumb="Terapi Yaklaşımım"
         title="Terapi yaklaşımım"
         lead="Görüşmelerimde ağırlıklı olarak Bilişsel Davranışçı Terapi yaklaşımını kullanıyorum."
       />

@@ -31,7 +31,7 @@ export default async function AppointmentPage() {
 
   return (
     <>
-      <PageIntro
+      <PageIntro crumb="Randevu Talebi"
         title="Randevu talebi"
         lead={
           formEnabled

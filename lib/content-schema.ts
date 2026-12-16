@@ -368,6 +368,8 @@ function contactDetails(contact: SectionValues["contact"]) {
     email: contact.email,
     mailHref: `mailto:${contact.email}`,
     phoneDisplay: contact.phone,
+    /** The number as search engines like it: a plus sign and digits only. */
+    phoneE164: `+${phoneNumber}`,
     phoneHref: `tel:+${phoneNumber}`,
     /** True when calls and WhatsApp messages go to the same number. */
     sameNumber: phoneNumber === whatsappNumber,

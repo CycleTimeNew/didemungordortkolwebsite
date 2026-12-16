@@ -24,7 +24,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageIntro title="İletişim" lead="Görüşmeler randevu ile yapılır. Randevu için WhatsApp’tan yazmanız yeterli." />
+      <PageIntro crumb="İletişim" title="İletişim" lead="Görüşmeler randevu ile yapılır. Randevu için WhatsApp’tan yazmanız yeterli." />
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell grid gap-x-12 gap-y-16 lg:grid-cols-12">

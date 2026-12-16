@@ -27,7 +27,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageIntro title="Hakkımda" lead={about.lead} />
+      <PageIntro crumb="Hakkımda" title="Hakkımda" lead={about.lead} />
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell grid gap-x-12 gap-y-14 lg:grid-cols-12">
