@@ -90,7 +90,7 @@ function practiceNode(content: Content): Node {
     image: practicePictures.map((picture) => ref(ids.picture(picture))),
     telephone: contact.phoneE164,
     email: contact.email,
-    sameAs: [contact.instagram.href, mapsPlace.url],
+    sameAs: [contact.instagram.href, mapsPlace.url, mapsPlace.cidUrl],
     founder: ref(ids.person),
     employee: ref(ids.person),
     knowsLanguage: "tr",

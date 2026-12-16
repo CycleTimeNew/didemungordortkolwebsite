@@ -22,7 +22,10 @@ export const site = {
  * change them, so if the clinic moves, change them here as well.
  */
 export const mapsPlace = {
-  url: "https://maps.google.com/maps?cid=2736075720505208530",
+  /** The profile's share link, as Google Maps gives it. */
+  url: "https://maps.app.goo.gl/B2MLvoewaA7pH74V9",
+  /** The same place by its fixed Google id; this form does not depend on a share link. */
+  cidUrl: "https://maps.google.com/maps?cid=2736075720505208530",
   latitude: 41.016916,
   longitude: 29.032825,
   postalCode: "34662",
