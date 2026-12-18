@@ -8,6 +8,8 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { PageIntro } from "@/components/page-intro";
 import { RequestBand } from "@/components/request-band";
 import { getContent } from "@/lib/content";
+import { postsForArea, publishedAmong } from "@/lib/post-links";
+import { getPublishedPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/metadata";
 import { entity, listNode, pageGraph } from "@/lib/structured-data";
 
@@ -20,10 +22,16 @@ const page = {
 
 const topicsHeading = "En sık çalıştığım konular";
 
+/** Posts that explain the way of working each service uses. */
+const servicePosts: Record<string, string[]> = {
+  yetiskin: ["bilissel-davranisci-terapi", "terapiye-ihtiyacim-var"],
+  cift: ["iliskilerde-sinir-problemi", "kisilerarasi-terapi"],
+};
+
 export const metadata: Metadata = pageMetadata(page);
 
 export default async function AreasPage() {
-  const content = await getContent();
+  const [content, posts] = await Promise.all([getContent(), getPublishedPosts()]);
   const { areas } = content;
 
   return (
@@ -39,6 +47,7 @@ export default async function AreasPage() {
                 <div className="space-y-5 lg:col-span-6 lg:col-start-7">
                   <p className="font-display text-[clamp(1.4rem,2vw,1.75rem)] leading-[1.35]">{service.summary}</p>
                   <p className="max-w-[36rem] text-ink-soft">{service.detail}</p>
+                  <PostLinks posts={publishedAmong(servicePosts[service.slug] ?? [], posts)} className="text-ink-soft" linkClassName="text-ink" />
                 </div>
               </li>
             ))}
@@ -60,6 +69,7 @@ export default async function AreasPage() {
                 <div className="py-7">
                   <h3 className="display-md">{topic.title}</h3>
                   <p className="mt-3 max-w-[34rem] text-cream/75">{topic.text}</p>
+                  <PostLinks posts={postsForArea(topic.title, posts)} className="mt-4 text-cream/75" linkClassName="text-cream" />
                 </div>
               </StaggerItem>
             ))}
@@ -91,5 +101,23 @@ export default async function AreasPage() {
         })}
       />
     </>
+  );
+}
+
+/** A short "İlgili yazılar" line linking a service or topic to the posts about it. */
+function PostLinks({ posts, className, linkClassName }: { posts: { slug: string; title: string }[]; className: string; linkClassName: string }) {
+  if (posts.length === 0) return null;
+  return (
+    <p className={`max-w-[36rem] text-[0.95rem] ${className}`}>
+      İlgili yazılar:{" "}
+      {posts.map((post, index) => (
+        <span key={post.slug}>
+          {index > 0 ? ", " : null}
+          <Link href={`/blog/${post.slug}`} className={`link-quiet ${linkClassName}`}>
+            {post.title}
+          </Link>
+        </span>
+      ))}
+    </p>
   );
 }

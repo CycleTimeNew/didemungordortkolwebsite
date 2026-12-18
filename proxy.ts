@@ -2,13 +2,18 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Keeps the admin session fresh. Runs only for the admin panel, so public
- * pages are never touched and stay fully static.
+ * Two jobs, each on its own paths:
+ * - /blog/<slug>: answers 404 for a post that is not published. Pages stream,
+ *   so a missing post found while rendering would still answer 200; the check
+ *   has to happen here, before the page starts. Public pages stay static.
+ * - /yonetim: keeps the admin session fresh.
  */
 export async function proxy(request: NextRequest) {
   const url = process.env.SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
   if (!url || !key) return NextResponse.next();
+
+  if (request.nextUrl.pathname.startsWith("/blog/")) return checkPost(request, url, key);
 
   let response = NextResponse.next({ request });
 
@@ -41,6 +46,60 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+/*
+ * The published slugs, kept for a few minutes. A slug that is not in the list
+ * is looked up on its own before answering 404, so a post published a moment
+ * ago opens straight away.
+ */
+const slugListAge = 5 * 60 * 1000;
+let published: { slugs: Set<string>; at: number } | null = null;
+
+async function readPosts(url: string, key: string, query: string): Promise<string[] | null> {
+  try {
+    const response = await fetch(`${url}/rest/v1/posts?select=slug&published=eq.true${query}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      cache: "no-store",
+    });
+    if (!response.ok) return null;
+    const rows = (await response.json()) as { slug: string }[];
+    return rows.map((row) => row.slug);
+  } catch {
+    return null;
+  }
+}
+
+async function checkPost(request: NextRequest, url: string, key: string) {
+  let slug: string;
+  try {
+    slug = decodeURIComponent(request.nextUrl.pathname.slice("/blog/".length));
+  } catch {
+    return notFound(request);
+  }
+
+  if (!published || Date.now() - published.at > slugListAge) {
+    const slugs = await readPosts(url, key, "");
+    if (slugs) published = { slugs: new Set(slugs), at: Date.now() };
+  }
+  if (published?.slugs.has(slug)) return NextResponse.next();
+
+  const match = await readPosts(url, key, `&slug=eq.${encodeURIComponent(slug)}&limit=1`);
+  // When the database cannot be reached, let the page decide.
+  if (match === null) return NextResponse.next();
+  if (match.length > 0) {
+    published?.slugs.add(slug);
+    return NextResponse.next();
+  }
+  return notFound(request);
+}
+
+/** Shows the site's "not found" page with a 404 status; the address in the browser stays the same. */
+function notFound(request: NextRequest) {
+  const target = request.nextUrl.clone();
+  target.pathname = "/yazi-bulunamadi";
+  target.search = "";
+  return NextResponse.rewrite(target);
+}
+
 export const config = {
-  matcher: ["/yonetim", "/yonetim/:path*"],
+  matcher: ["/blog/:slug", "/yonetim", "/yonetim/:path*"],
 };

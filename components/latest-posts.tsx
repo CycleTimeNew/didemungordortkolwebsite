@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
+import { publishedAmong, subjects } from "@/lib/post-links";
 import { getPublishedPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/utils";
 
-/** The three newest posts. Renders nothing while the blog is empty. */
+/** The three newest posts, then posts by subject. Renders nothing while the blog is empty. */
 export async function LatestPosts() {
-  const posts = (await getPublishedPosts()).slice(0, 3);
+  const all = await getPublishedPosts();
+  const posts = all.slice(0, 3);
   if (posts.length === 0) return null;
+  const groups = subjects
+    .map((subject) => ({ ...subject, posts: publishedAmong(subject.slugs, all) }))
+    .filter((subject) => subject.posts.length > 0);
 
   return (
     <section className="section-y border-t border-ink/10" aria-labelledby="yazilar-baslik">
@@ -34,6 +39,27 @@ export async function LatestPosts() {
             </li>
           ))}
         </ul>
+        {groups.length > 0 ? (
+          <div className="mt-16 border-t border-ink/10 pt-10">
+            <h3 className="display-sm">Konulara göre yazılar</h3>
+            <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {groups.map((group) => (
+                <div key={group.title}>
+                  <h4 className="text-[0.9rem] text-ink-soft">{group.title}</h4>
+                  <ul className="mt-3 space-y-2.5">
+                    {group.posts.map((post) => (
+                      <li key={post.slug}>
+                        <Link href={`/blog/${post.slug}`} className="link-quiet">
+                          {post.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

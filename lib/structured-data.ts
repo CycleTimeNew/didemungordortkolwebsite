@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
 import { coverPath, coverShapes, type CoverShape } from "@/lib/post-cover";
+import { postDescription } from "@/lib/post-descriptions";
 import { videoEmbed, videoPage, videosIn, videoThumbnail } from "@/lib/videos";
 import type { Content } from "@/lib/content-schema";
 import { approach, awards, copyrightYear, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
@@ -64,11 +65,17 @@ function pictureNode(picture: Picture): Node {
   };
 }
 
-/** The credit and copyright line the site's footer shows, carried by every picture of the site. */
+/*
+ * The credit and copyright line the site's footer shows, carried by every
+ * picture of the site. Using a picture needs permission, which is asked for
+ * through the contact page. The photographs' creator is not named because the
+ * site does not say who took them.
+ */
 const pictureRights = {
   creditText: site.name,
   copyrightNotice: `© ${copyrightYear} ${site.name}. Tüm hakları saklıdır.`,
   copyrightHolder: ref(ids.person),
+  acquireLicensePage: absoluteUrl("/iletisim"),
 };
 
 const practicePictures: Picture[] = [clinicLeadImage, ...clinicImages];
@@ -362,6 +369,8 @@ function coverNodes(post: Pick<PostFacts, "slug" | "title">): Node[] {
       caption: post.title,
       encodingFormat: "image/png",
       ...pictureRights,
+      // The site draws its covers itself, from the post's title.
+      creator: ref(ids.person),
     };
   });
 }
@@ -435,7 +444,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
   return pageGraph(content, {
     path,
     title: post.title,
-    description: post.excerpt || undefined,
+    description: postDescription(post),
     trail: [
       { name: "Blog", path: "/blog" },
       { name: post.title, path },
@@ -448,7 +457,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
         "@type": "BlogPosting",
         "@id": ids.article(path),
         headline: post.title,
-        ...(post.excerpt ? { description: post.excerpt } : {}),
+        ...(postDescription(post) ? { description: postDescription(post) } : {}),
         url: absoluteUrl(path),
         datePublished: post.published_at,
         dateModified: post.updated_at,

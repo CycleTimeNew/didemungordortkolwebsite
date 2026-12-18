@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import Markdown from "react-markdown";
 import { JsonLd } from "@/components/json-ld";
 import { RequestBand } from "@/components/request-band";
@@ -9,7 +8,9 @@ import { VideoEmbed } from "@/components/video-embed";
 import { getContent } from "@/lib/content";
 import { shareCard } from "@/lib/metadata";
 import { coverPath, coverShapes } from "@/lib/post-cover";
-import { getPublishedPost } from "@/lib/posts";
+import { postDescription } from "@/lib/post-descriptions";
+import { relatedPosts } from "@/lib/post-links";
+import { getPublishedPost, getPublishedPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
 import { postGraph } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
@@ -17,13 +18,23 @@ import { videoEmbed, videoForUrl, videoPage } from "@/lib/videos";
 
 type PostPageProps = { params: Promise<{ slug: string }> };
 
+/*
+ * Every published post is rendered at build time, so its title, date and text
+ * are in the first HTML response. A slug that is not listed is rendered on its
+ * first request; nothing on the page streams, so an unknown slug answers 404.
+ */
+export async function generateStaticParams() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) return { title: "Yazı bulunamadı", robots: { index: false, follow: false } };
 
   const title = `${post.title} | ${site.name}`;
-  const description = post.excerpt || undefined;
+  const description = postDescription(post);
   const cover = { url: coverPath(post.slug, "16x9"), ...coverShapes["16x9"], alt: post.title };
 
   return {
@@ -45,10 +56,11 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   };
 }
 
-async function PostBody({ params }: PostPageProps) {
+export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
-  const [post, content] = await Promise.all([getPublishedPost(slug), getContent()]);
+  const [post, posts, content] = await Promise.all([getPublishedPost(slug), getPublishedPosts(), getContent()]);
   if (!post) notFound();
+  const related = relatedPosts(post.slug, posts);
 
   return (
     <>
@@ -61,7 +73,7 @@ async function PostBody({ params }: PostPageProps) {
           <span translate="no">{site.name}</span>, <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
         </p>
       </header>
-      <div className="shell pb-[clamp(4.5rem,10vw,9rem)] pt-[clamp(2.5rem,5vw,4rem)]">
+      <div className="shell pb-[clamp(3.5rem,8vw,6rem)] pt-[clamp(2.5rem,5vw,4rem)]">
         <div className="prose-site">
           {/* Raw HTML in the source is not rendered, and images are left out. */}
           <Markdown
@@ -90,25 +102,33 @@ async function PostBody({ params }: PostPageProps) {
           </Markdown>
         </div>
       </div>
+      {related.length > 0 ? (
+        <section className="border-t border-ink/10 pb-[clamp(4.5rem,10vw,9rem)] pt-[clamp(3rem,6vw,5rem)]" aria-labelledby="ilgili-baslik">
+          <div className="shell">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2 id="ilgili-baslik" className="display-lg">
+                İlgili yazılar
+              </h2>
+              <Link href="/blog" className="link-quiet py-2 font-medium">
+                Tüm yazılar
+              </Link>
+            </div>
+            <ul className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
+              {related.map((item) => (
+                <li key={item.slug} className="border-t border-ink/15 pt-6">
+                  <h3 className="display-sm">
+                    <Link href={`/blog/${item.slug}`} className="transition-colors duration-300 hover:text-forest">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  {postDescription(item) ? <p className="mt-3 text-ink-soft">{postDescription(item)}</p> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
       <JsonLd data={postGraph(content, post)} />
-    </>
-  );
-}
-
-function PostFallback() {
-  return (
-    <div className="shell pb-[clamp(4.5rem,10vw,9rem)] pt-[calc(4.75rem+clamp(3rem,8vw,6rem))]" aria-busy="true">
-      <p className="text-ink-soft">Yazı yükleniyor…</p>
-    </div>
-  );
-}
-
-export default function PostPage({ params }: PostPageProps) {
-  return (
-    <>
-      <Suspense fallback={<PostFallback />}>
-        <PostBody params={params} />
-      </Suspense>
       <RequestBand />
     </>
   );
