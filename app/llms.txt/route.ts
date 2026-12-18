@@ -50,6 +50,7 @@ export async function GET() {
     `- [Randevu Talebi](${siteUrl}/randevu)`,
     `- [İletişim](${siteUrl}/iletisim)`,
     `- [Gizlilik ve KVKK aydınlatma metni](${siteUrl}/kvkk)`,
+    `- [Görsel kullanım hakları](${siteUrl}/gorsel-kullanim)`,
     "",
     "Bu site acil durum hizmeti sunmaz. Acil bir durumda 112 Acil Çağrı Merkezi aranmalıdır.",
     "",

@@ -67,14 +67,15 @@ function pictureNode(picture: Picture): Node {
 
 /*
  * The credit and copyright line the site's footer shows, carried by every
- * picture of the site. Using a picture needs permission, which is asked for
- * through the contact page. The photographs' creator is not named because the
+ * picture of the site. The terms are written out on /gorsel-kullanim; using a
+ * picture needs permission, which is asked for through the contact page. The photographs' creator is not named because the
  * site does not say who took them.
  */
 const pictureRights = {
   creditText: site.name,
   copyrightNotice: `© ${copyrightYear} ${site.name}. Tüm hakları saklıdır.`,
   copyrightHolder: ref(ids.person),
+  license: absoluteUrl("/gorsel-kullanim"),
   acquireLicensePage: absoluteUrl("/iletisim"),
 };
 

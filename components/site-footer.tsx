@@ -95,9 +95,14 @@ export async function SiteFooter() {
             © {copyrightYear} <span translate="no">{site.name}</span>. Tüm hakları saklıdır.
           </p>
           <p className="md:max-w-[26rem] md:text-center">{emergencyNote}</p>
-          <Link href="/kvkk" className="link-quiet hover:text-cream">
-            Gizlilik ve KVKK aydınlatma metni
-          </Link>
+          <div className="flex flex-col gap-1.5 md:items-end">
+            <Link href="/kvkk" className="link-quiet hover:text-cream">
+              Gizlilik ve KVKK aydınlatma metni
+            </Link>
+            <Link href="/gorsel-kullanim" className="link-quiet hover:text-cream">
+              Görsel kullanım hakları
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

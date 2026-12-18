@@ -15,6 +15,7 @@ const pages = [
   { path: "/iletisim", priority: 0.7, pictures: [] },
   { path: "/blog", priority: 0.6, pictures: [] },
   { path: "/kvkk", priority: 0.2, pictures: [] },
+  { path: "/gorsel-kullanim", priority: 0.1, pictures: [] },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
