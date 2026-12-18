@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Markdown from "react-markdown";
 import { JsonLd } from "@/components/json-ld";
 import { RequestBand } from "@/components/request-band";
+import { VideoEmbed } from "@/components/video-embed";
 import { getContent } from "@/lib/content";
 import { shareCard } from "@/lib/metadata";
 import { coverPath, coverShapes } from "@/lib/post-cover";
@@ -12,6 +13,7 @@ import { getPublishedPost } from "@/lib/posts";
 import { site } from "@/lib/site";
 import { postGraph } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
+import { videoEmbed, videoForUrl, videoPage } from "@/lib/videos";
 
 type PostPageProps = { params: Promise<{ slug: string }> };
 
@@ -66,6 +68,14 @@ async function PostBody({ params }: PostPageProps) {
             disallowedElements={["img"]}
             components={{
               h1: (props) => <h2 {...props} />,
+              // A paragraph that is only a link to a listed video becomes its player.
+              p: ({ node, children }) => {
+                const only = node?.children.length === 1 ? node.children[0] : undefined;
+                const href = only?.type === "element" && only.tagName === "a" ? String(only.properties.href ?? "") : undefined;
+                const video = videoForUrl(href);
+                if (video) return <VideoEmbed video={video} embedUrl={videoEmbed(video)} pageUrl={videoPage(video)} />;
+                return <p>{children}</p>;
+              },
               a: ({ href, children }) => {
                 const external = typeof href === "string" && /^https?:\/\//.test(href);
                 return (

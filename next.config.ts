@@ -5,9 +5,9 @@ const isDev = process.env.NODE_ENV === "development";
 /*
  * Content Security Policy without nonces, so every public page stays
  * prerendered. Fonts and images are self-hosted and every Supabase and Resend
- * call is made on the server. The one third-party origin is Google, for the
- * map on the contact page, and that frame is only requested after the
- * visitor presses "Haritayı göster".
+ * call is made on the server. The third-party frames are Google's map on the
+ * contact page and YouTube's player in posts with a video; each is only
+ * requested after the visitor presses its button.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -16,7 +16,7 @@ const contentSecurityPolicy = [
   "img-src 'self' blob: data:",
   "font-src 'self'",
   "connect-src 'self'",
-  "frame-src https://www.google.com",
+  "frame-src https://www.google.com https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

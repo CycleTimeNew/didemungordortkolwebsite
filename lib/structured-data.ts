@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
 import { coverPath, coverShapes, type CoverShape } from "@/lib/post-cover";
+import { videoEmbed, videoPage, videosIn, videoThumbnail } from "@/lib/videos";
 import type { Content } from "@/lib/content-schema";
 import { approach, awards, copyrightYear, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
@@ -409,10 +410,28 @@ export function blogNode(posts: PostFacts[] = []): Node {
 }
 
 /** One blog post: the page, its place in the blog and the article itself. */
+function videoNodes(markdown: string): Node[] {
+  return videosIn(markdown).map((video) => ({
+    "@type": "VideoObject",
+    "@id": `${videoPage(video)}#video`,
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: videoThumbnail(video),
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    contentUrl: videoPage(video),
+    embedUrl: videoEmbed(video),
+    inLanguage: language,
+    actor: ref(ids.person),
+    publisher: { "@type": "Organization", name: video.channel },
+  }));
+}
+
 export function postGraph(content: Content, post: PostFacts & { content: string }): Node {
   const path = `/blog/${post.slug}`;
   const covers = coverNodes(post);
   const sources = sourceNodes(post.content);
+  const films = videoNodes(post.content);
   return pageGraph(content, {
     path,
     title: post.title,
@@ -424,6 +443,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
     mainEntity: ref(ids.article(path)),
     nodes: [
       ...covers,
+      ...films,
       {
         "@type": "BlogPosting",
         "@id": ids.article(path),
@@ -443,6 +463,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
         copyrightHolder: ref(ids.person),
         copyrightYear: new Date(post.published_at).getFullYear(),
         ...(sources.length > 0 ? { isBasedOn: sources } : {}),
+        ...(films.length > 0 ? { video: films.map((film) => ref(film["@id"] as string)) } : {}),
       },
       blogNode(),
     ],
