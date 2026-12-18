@@ -1,8 +1,9 @@
 import type { StaticImageData } from "next/image";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
+import { coverPath, coverShapes, type CoverShape } from "@/lib/post-cover";
 import type { Content } from "@/lib/content-schema";
-import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
+import { approach, awards, copyrightYear, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
 /*
  * What search engines are told about the site, as one linked graph per page.
@@ -58,8 +59,16 @@ function pictureNode(picture: Picture): Node {
     height: picture.src?.height ?? picture.height,
     caption: picture.alt,
     inLanguage: language,
+    ...pictureRights,
   };
 }
+
+/** The credit and copyright line the site's footer shows, carried by every picture of the site. */
+const pictureRights = {
+  creditText: site.name,
+  copyrightNotice: `© ${copyrightYear} ${site.name}. Tüm hakları saklıdır.`,
+  copyrightHolder: ref(ids.person),
+};
 
 const practicePictures: Picture[] = [clinicLeadImage, ...clinicImages];
 
@@ -339,6 +348,38 @@ export function listNode(name: string, items: readonly { title: string; text: st
 
 type PostFacts = { slug: string; title: string; excerpt: string; published_at: string; updated_at: string };
 
+/** A post's cover picture in the three shapes Google asks for, widest first; see lib/post-cover.tsx. */
+function coverNodes(post: Pick<PostFacts, "slug" | "title">): Node[] {
+  return (Object.keys(coverShapes) as CoverShape[]).map((shape) => {
+    const url = absoluteUrl(coverPath(post.slug, shape));
+    return {
+      "@type": "ImageObject",
+      "@id": url,
+      url,
+      contentUrl: url,
+      ...coverShapes[shape],
+      caption: post.title,
+      encodingFormat: "image/png",
+      ...pictureRights,
+    };
+  });
+}
+
+/*
+ * Where a post first appeared, as its closing line names and links it:
+ * "İlk yayımlandığı yer: [Milliyet](https://...)" or
+ * "Yayımlandığı yerlerden biri: [Star](https://...)".
+ */
+const sourceLine = /(?:İlk yayımlandığı yer|Yayımlandığı yerlerden biri):\s*\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+function sourceNodes(markdown: string): Node[] {
+  return [...markdown.matchAll(sourceLine)].map(([, outlet, url]) => ({
+    "@type": "CreativeWork",
+    url,
+    publisher: { "@type": "Organization", name: outlet.trim() },
+  }));
+}
+
 /** The blog as a whole. `posts` lists what the page shows; a post page passes none. */
 export function blogNode(posts: PostFacts[] = []): Node {
   return {
@@ -359,6 +400,7 @@ export function blogNode(posts: PostFacts[] = []): Node {
             url: absoluteUrl(`/blog/${post.slug}`),
             datePublished: post.published_at,
             dateModified: post.updated_at,
+            image: absoluteUrl(coverPath(post.slug, "16x9")),
             author: ref(ids.person),
           })),
         }
@@ -369,6 +411,8 @@ export function blogNode(posts: PostFacts[] = []): Node {
 /** One blog post: the page, its place in the blog and the article itself. */
 export function postGraph(content: Content, post: PostFacts & { content: string }): Node {
   const path = `/blog/${post.slug}`;
+  const covers = coverNodes(post);
+  const sources = sourceNodes(post.content);
   return pageGraph(content, {
     path,
     title: post.title,
@@ -379,6 +423,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
     ],
     mainEntity: ref(ids.article(path)),
     nodes: [
+      ...covers,
       {
         "@type": "BlogPosting",
         "@id": ids.article(path),
@@ -387,12 +432,17 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
         url: absoluteUrl(path),
         datePublished: post.published_at,
         dateModified: post.updated_at,
+        image: covers.map((cover) => ref(cover["@id"] as string)),
+        thumbnailUrl: absoluteUrl(coverPath(post.slug, "1x1")),
         inLanguage: language,
         wordCount: post.content.split(/\s+/).filter(Boolean).length,
         mainEntityOfPage: ref(ids.page(path)),
         isPartOf: ref(ids.blog),
         author: ref(ids.person),
         publisher: ref(ids.practice),
+        copyrightHolder: ref(ids.person),
+        copyrightYear: new Date(post.published_at).getFullYear(),
+        ...(sources.length > 0 ? { isBasedOn: sources } : {}),
       },
       blogNode(),
     ],

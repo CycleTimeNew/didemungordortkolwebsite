@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RequestBand } from "@/components/request-band";
 import { getContent } from "@/lib/content";
 import { shareCard } from "@/lib/metadata";
+import { coverPath, coverShapes } from "@/lib/post-cover";
 import { getPublishedPost } from "@/lib/posts";
 import { site } from "@/lib/site";
 import { postGraph } from "@/lib/structured-data";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
   const title = `${post.title} | ${site.name}`;
   const description = post.excerpt || undefined;
+  const cover = { url: coverPath(post.slug, "16x9"), ...coverShapes["16x9"], alt: post.title };
 
   return {
     title: post.title,
@@ -29,6 +31,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     openGraph: {
       type: "article",
       ...shareCard,
+      images: [cover],
       title,
       description,
       url: `/blog/${post.slug}`,
@@ -36,7 +39,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
       modifiedTime: post.updated_at,
       authors: [site.name],
     },
-    twitter: { card: "summary_large_image", title, description, images: shareCard.images.map((image) => image.url) },
+    twitter: { card: "summary_large_image", title, description, images: [cover.url] },
   };
 }
 

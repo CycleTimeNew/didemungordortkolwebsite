@@ -7,6 +7,9 @@
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://klinikpsikologdidemungor.com").replace(/\/$/, "");
 
+/** The year in the footer's copyright line, which the structured data repeats. */
+export const copyrightYear = 2026;
+
 export const site = {
   name: "Didem Üngör Dörtkol",
   role: "Klinik Psikolog",

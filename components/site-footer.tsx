@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { InstagramIcon } from "@/components/icons/instagram";
 import { getContent } from "@/lib/content";
-import { emergencyNote, navigation, site } from "@/lib/site";
+import { copyrightYear, emergencyNote, navigation, site } from "@/lib/site";
 
 export async function SiteFooter() {
   const { contact, hours, version } = await getContent();
@@ -92,7 +92,7 @@ export async function SiteFooter() {
       <div className="border-t border-cream/15">
         <div className="shell flex flex-col gap-3 pb-24 pt-6 text-[0.85rem] text-cream/65 md:flex-row md:items-center md:justify-between">
           <p>
-            © 2026 <span translate="no">{site.name}</span>. Tüm hakları saklıdır.
+            © {copyrightYear} <span translate="no">{site.name}</span>. Tüm hakları saklıdır.
           </p>
           <p className="md:max-w-[26rem] md:text-center">{emergencyNote}</p>
           <Link href="/kvkk" className="link-quiet hover:text-cream">
