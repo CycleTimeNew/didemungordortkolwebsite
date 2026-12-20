@@ -6,7 +6,7 @@ import { RequestBand } from "@/components/request-band";
 import { getContent } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/metadata";
-import { blogNode, entity, pageGraph } from "@/lib/structured-data";
+import { blogNode, entity, pageGraph, postListNode } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
 
 const page = {
@@ -71,8 +71,11 @@ export default async function BlogPage() {
           ...page,
           type: "CollectionPage",
           trail: [{ name: "Blog", path: page.path }],
-          mainEntity: entity.blog,
-          nodes: [blogNode(posts)],
+          about: entity.blog,
+          mainEntity: postListNode(posts),
+          slim: true,
+          // The list above names every post; each post page describes its own article.
+          nodes: [blogNode()],
         })}
       />
     </>

@@ -4,6 +4,8 @@ import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/m
 import { defaultTitle } from "@/lib/metadata";
 import { coverPath, coverShapes, type CoverShape } from "@/lib/post-cover";
 import { postDescription } from "@/lib/post-descriptions";
+import { faqFromMarkdown } from "@/lib/post-faq";
+import { subjects } from "@/lib/post-links";
 import { videoEmbed, videoPage, videosIn, videoThumbnail } from "@/lib/videos";
 import type { Content } from "@/lib/content-schema";
 import { approach, awards, copyrightYear, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
@@ -246,8 +248,14 @@ function personNode(content: Content, full: boolean): Node {
   };
 }
 
-/** The nodes every page carries. */
-function siteNodes(content: Content, fullPerson: boolean): Node[] {
+/**
+ * The nodes every page carries. A slim page (the blog and its posts) keeps
+ * only the site, the practice, Didem Üngör Dörtkol and their two pictures; the
+ * services, the approach and the clinic photographs are described on the
+ * pages that show them and reached from here by their "@id".
+ */
+function siteNodes(content: Content, fullPerson: boolean, slim: boolean): Node[] {
+  if (slim) return [websiteNode(content), practiceNode(content), personNode(content, false), ...[logoImage, portraitImage].map(pictureNode)];
   return [
     websiteNode(content),
     practiceNode(content),
@@ -291,12 +299,16 @@ type PageInput = {
   fullPerson?: boolean;
   /** Further nodes that belong to this page. */
   nodes?: Node[];
+  /** Further properties of the page node itself. */
+  pageFields?: Node;
+  /** Leave out the nodes the page does not show; see `siteNodes`. */
+  slim?: boolean;
 };
 
 /** Everything a search engine is told on one page, as a single graph. `content` is what getContent() returned. */
 export function pageGraph(
   content: Content,
-  { path, title, description, type, trail = [], about, mainEntity, mentions, picture, pictures = [], fullPerson = false, nodes = [] }: PageInput,
+  { path, title, description, type, trail = [], about, mainEntity, mentions, picture, pictures = [], fullPerson = false, nodes = [], pageFields = {}, slim = false }: PageInput,
 ): Node {
   const page: Node = {
     "@type": type ?? "WebPage",
@@ -311,6 +323,7 @@ export function pageGraph(
     ...(mentions ? { mentions } : {}),
     ...(picture ? { primaryImageOfPage: ref(ids.picture(picture)) } : {}),
     ...(trail.length > 0 ? { breadcrumb: ref(ids.breadcrumb(path)) } : {}),
+    ...pageFields,
   };
 
   return {
@@ -319,7 +332,7 @@ export function pageGraph(
       page,
       ...(trail.length > 0 ? [breadcrumbNode(path, trail)] : []),
       ...nodes,
-      ...siteNodes(content, fullPerson),
+      ...siteNodes(content, fullPerson, slim),
       ...pictures.map(pictureNode),
     ],
   };
@@ -422,6 +435,47 @@ export function blogNode(posts: PostFacts[] = []): Node {
   };
 }
 
+/** The posts the blog page lists, in the order it shows them. */
+export function postListNode(posts: Pick<PostFacts, "slug" | "title">[]): Node {
+  return {
+    "@type": "ItemList",
+    "@id": `${absoluteUrl("/blog")}#yazilar`,
+    name: "Blog yazıları",
+    numberOfItems: posts.length,
+    itemListOrder: "https://schema.org/ItemListOrderDescending",
+    itemListElement: posts.map((post, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: absoluteUrl(`/blog/${post.slug}`),
+      name: post.title,
+    })),
+  };
+}
+
+/** The subject group a post belongs to on the site, or the blog's general subject. */
+function postSection(slug: string) {
+  return subjects.find((subject) => subject.slugs.includes(slug))?.title ?? "Psikoloji";
+}
+
+/** The questions a post answers in its "Sık Sorulan Sorular" section, as a FAQPage; none when it has no such section. */
+function faqNode(path: string, markdown: string): Node | undefined {
+  const items = faqFromMarkdown(markdown);
+  if (items.length === 0) return undefined;
+  return {
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(path)}#sss`,
+    url: absoluteUrl(path),
+    name: "Sık Sorulan Sorular",
+    inLanguage: language,
+    isPartOf: ref(ids.website),
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
 /** One blog post: the page, its place in the blog and the article itself. */
 function videoNodes(markdown: string): Node[] {
   return videosIn(markdown).map((video) => ({
@@ -445,10 +499,25 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
   const covers = coverNodes(post);
   const sources = sourceNodes(post.content);
   const films = videoNodes(post.content);
+  const faq = faqNode(path, post.content);
+  // A date, as schema.org asks for lastReviewed.
+  const reviewed = (post.updated_at || post.published_at).slice(0, 10);
   return pageGraph(content, {
     path,
     title: post.title,
     description: postDescription(post),
+    type: ["WebPage", "MedicalWebPage"],
+    slim: true,
+    pageFields: {
+      author: ref(ids.person),
+      publisher: ref(ids.practice),
+      reviewedBy: ref(ids.person),
+      lastReviewed: reviewed,
+      medicalAudience: { "@type": "MedicalAudience", audienceType: "Patient" },
+      // The title and the opening paragraph of the post; see app/(site)/blog/[slug]/page.tsx.
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".prose-site > p:first-of-type"] },
+      ...(faq ? { hasPart: ref(faq["@id"] as string) } : {}),
+    },
     trail: [
       { name: "Blog", path: "/blog" },
       { name: post.title, path },
@@ -457,6 +526,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
     nodes: [
       ...covers,
       ...films,
+      ...(faq ? [faq] : []),
       {
         "@type": "BlogPosting",
         "@id": ids.article(path),
@@ -468,6 +538,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
         image: covers.map((cover) => ref(cover["@id"] as string)),
         thumbnailUrl: absoluteUrl(coverPath(post.slug, "1x1")),
         inLanguage: language,
+        articleSection: postSection(post.slug),
         wordCount: post.content.split(/\s+/).filter(Boolean).length,
         mainEntityOfPage: ref(ids.page(path)),
         isPartOf: ref(ids.blog),
