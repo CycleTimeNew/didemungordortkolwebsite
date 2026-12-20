@@ -47,7 +47,7 @@ export const diplomaImage = {
 export const clinicLeadImage = {
   src: workspace,
   path: "/images/klinik-calisma-alani.jpg",
-  name: "Didem Üngör Dörtkol terapi odası ve isimliği",
+  name: "Didem Üngör Dörtkol psikoterapi odası ve isimliği",
   alt: "Klinikteki oda: bej bir kanepe, sehpanın üzerinde beyaz çiçekler ve “Didem Üngör Dörtkol, Klinik Psikolog” yazan isimlik.",
 };
 
@@ -55,21 +55,21 @@ export const clinicImages = [
   {
     src: beigeSofa,
     path: "/images/klinik-bej-kanepe.jpg",
-    name: "Terapi odası: bej kanepe ve çalışma masası",
+    name: "Psikoterapi odası: bej kanepe ve çalışma masası",
     alt: "Bej kanepe, duvarda tablo ve pencerenin önünde çalışma masası bulunan oda.",
     position: "50% 60%",
   },
   {
     src: creamSofa,
     path: "/images/klinik-krem-kanepe.jpg",
-    name: "Terapi odası: krem kanepe, sehpa ve kitaplık",
+    name: "Psikoterapi odası: krem kanepe, sehpa ve kitaplık",
     alt: "Krem rengi kanepe, yuvarlak ahşap sehpa, mor koltuklar ve kitaplık bulunan oda.",
     position: "50% 50%",
   },
   {
     src: purpleChairs,
     path: "/images/klinik-mor-koltuklar.jpg",
-    name: "Terapi odası: mor koltuklar ve ahşap sehpa",
+    name: "Psikoterapi odası: mor koltuklar ve ahşap sehpa",
     alt: "Gri duvarın önünde iki mor koltuk ve üzerinde çiçekler duran yuvarlak ahşap sehpa.",
     position: "50% 55%",
   },

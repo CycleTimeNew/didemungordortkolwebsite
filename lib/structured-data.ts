@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { coverName } from "@/lib/post-keywords";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
 import { coverPath, coverShapes, type CoverShape } from "@/lib/post-cover";
@@ -367,7 +368,7 @@ function coverNodes(post: Pick<PostFacts, "slug" | "title">): Node[] {
     return {
       "@type": "ImageObject",
       "@id": url,
-      name: `${post.title} yazısının kapak görseli`,
+      name: coverName(post),
       url,
       contentUrl: url,
       ...coverShapes[shape],

@@ -1,0 +1,67 @@
+/*
+ * The search words each blog post is about, used to name its cover picture
+ * for search engines (Search Console lists pictures under this name). They
+ * repeat the post's own subject; a post missing here falls back to its title.
+ */
+const keywords: Record<string, string> = {
+  "toksik-iliski-nedir-belirtileri-ve-saglikli-iliskiden-farklari": "Toksik ilişki nedir, toksik ilişki belirtileri, sağlıklı ilişki",
+  "baglanma-stilleri-nedir-kaygili-ve-kacingan-baglanma": "Bağlanma stilleri, kaygılı bağlanma, kaçıngan bağlanma",
+  "cift-terapisi-nedir-hangi-durumlarda-destek-saglayabilir": "Çift terapisi nedir, ilişki sorunları, çift danışmanlığı",
+  "uykusuzluk-neden-olur-stres-ve-kayginin-uykuya-etkisi": "Uykusuzluk neden olur, stres ve uyku, kaygı ve uykusuzluk",
+  "tukenmislik-sendromu-nedir-belirtileri-ve-bas-etme-yollari": "Tükenmişlik sendromu, tükenmişlik belirtileri, iş stresi",
+  "duygusal-manipulasyon-ve-gaslighting-nedir-belirtileri": "Gaslighting nedir, duygusal manipülasyon, manipülasyon belirtileri",
+  "ozguven-eksikligi-nedir-nedenleri-ve-destekleme-yollari": "Özgüven eksikliği, özgüven nasıl artırılır, özdeğer",
+  "travma-sonrasi-stres-bozuklugu-tssb-nedir-belirtileri": "Travma sonrası stres bozukluğu, TSSB belirtileri, travma",
+  "borderline-kisilik-bozuklugu-nedir-belirtileri": "Borderline kişilik bozukluğu, borderline belirtileri, ilişkiler",
+  "narsist-kisilik-nedir-gizli-ve-kirilgan-narsist": "Narsist kişilik, gizli narsist, kırılgan narsist özellikleri",
+  "panik-atak-nedir-belirtileri-ve-bas-etme-yollari": "Panik atak nedir, panik atak belirtileri, panik atakla baş etme",
+  "pandemi-psikolojisi": "Pandemi psikolojisi, salgın kaygısı, belirsizlik ve stres",
+  "disavurumcu-sanat-terapisi": "Dışavurumcu sanat terapisi, sanat terapisi, yaratıcı terapi",
+  "kisilerarasi-terapi": "Kişilerarası terapi, depresyon tedavisi, ilişki sorunları",
+  "oyun-terapisi": "Oyun terapisi, çocuk terapisi, çocuklarda duygusal sorunlar",
+  "psikodinamik-terapi": "Psikodinamik terapi, psikoterapi yöntemleri, bilinçdışı",
+  "gestalt-terapi": "Geştalt terapi, şimdi ve burada, psikoterapi yöntemleri",
+  "grup-terapisi": "Grup terapisi, grup psikoterapisi, psikoterapi yöntemleri",
+  "psikodrama": "Psikodrama, grup terapisi, rol oyunu",
+  "transaksiyonel-analiz": "Transaksiyonel analiz, ego durumları, iletişim",
+  "bilissel-davranisci-terapi": "Bilişsel davranışçı terapi, BDT, psikoterapi",
+  "hamilelik-dogum-ve-sonrasindaki-ruhsal-bozukluklar": "Doğum sonrası depresyon, hamilelikte ruh sağlığı, lohusalık",
+  "emdr-terapisi": "EMDR terapisi, travma tedavisi, EMDR nedir",
+  "sosyal-medya-estetigi-etkiliyor": "Sosyal medya ve estetik, beden algısı, sosyal medya etkisi",
+  "mevsimsel-depresyon": "Mevsimsel depresyon, kış depresyonu, mevsimsel duygudurum",
+  "siddet-iceren-oyunlar-cocugu-agresiflestiriyor": "Şiddet içeren oyunlar, çocuk ve saldırganlık, dijital oyunlar",
+  "stresi-hepimiz-yasiyoruz-ama-onu-yeterince-taniyor-muyuz": "Stres nedir, stres belirtileri, stresle baş etme",
+  "cocukluk-deyip-gecme": "Çocukluk yaşantıları, çocuk psikolojisi, ebeveynlik",
+  "icinizdeki-cocuga-temas-etmekten-korkmayin": "İçimizdeki çocuk, iç çocuk, çocukluk yaşantıları",
+  "yogun-is-temposu-ve-stres": "İş stresi, yoğun iş temposu, stresle baş etme",
+  "dusunsel-duygulanimci-davranis-terapisi": "Düşünsel duygulanımcı davranış terapisi, akılcı duygusal terapi, BDT",
+  "okul-basarisi": "Okul başarısı, ders başarısı, çocuk ve ergen",
+  "obsesif-kompulsif-bozukluk": "Obsesif kompulsif bozukluk, OKB belirtileri, takıntı",
+  "kronik-agri": "Kronik ağrı, ağrı ve psikoloji, kronik ağrıyla yaşamak",
+  "kisilik": "Kişilik nedir, kişilik özellikleri, kişilik gelişimi",
+  "internet-bagimliligi": "İnternet bağımlılığı, ekran bağımlılığı, dijital bağımlılık",
+  "kaygi-bozukluklari": "Kaygı bozuklukları, anksiyete, yaygın kaygı bozukluğu",
+  "ergenlik": "Ergenlik dönemi, ergen psikolojisi, ergenlik sorunları",
+  "depresyon": "Depresyon nedir, depresyon belirtileri, depresyon tedavisi",
+  "bipolar-bozukluk-manik-depresif-hastalik-iki-uclu-bozukluk": "Bipolar bozukluk, manik depresif hastalık, iki uçlu bozukluk",
+  "dehb-nedir": "DEHB nedir, dikkat eksikliği ve hiperaktivite, DEHB belirtileri",
+  "bagimlilik": "Bağımlılık nedir, bağımlılık türleri, bağımlılık tedavisi",
+  "dikkat-teknoloji-psikolojinizi-bozabilir": "Teknoloji bağımlılığı, teknoloji ve ruh sağlığı, ekran süresi",
+  "iliskilerde-sinir-problemi": "İlişkilerde sınır, sağlıklı sınırlar, sınır koymak",
+  "bazi-bebekler-erkenci-olur": "Erken doğum, prematüre bebek, ebeveyn psikolojisi",
+  "fast-food-ve-anlik-rahatlama-dongusu": "Duygusal yeme, anlık rahatlama, fast food ve psikoloji",
+  "sosyal-medya-bagimlilik-yapar-mi": "Sosyal medya bağımlılığı, sosyal medya bağımlılık yapar mı, dijital bağımlılık",
+  "sosyal-medya-bagimlisi-misiniz": "Sosyal medya bağımlılığı belirtileri, sosyal medya bağımlısı, dijital bağımlılık",
+  "sonbahar-depresyonunu-onlemek-icin-10-oneri": "Sonbahar depresyonu, mevsimsel depresyon, depresyondan korunma",
+  "ben-psikolog-olmak-istiyorum": "Psikolog olmak, psikoloji eğitimi, klinik psikolog",
+  "alkol-ve-madde-bagimliligina-dair-merak-edilenler": "Alkol bağımlılığı, madde bağımlılığı, bağımlılık tedavisi",
+  "yasadigimiz-korku-ve-kaygi-normal-bir-tepki-mi": "Korku ve kaygı, kaygı normal mi, kaygıyla baş etme",
+  "depresyon-tum-bedeni-sarsiyor-siddetine-gore-kisinin-konusmasi-etkilenir-yeme-istegi-azali": "Depresyonun bedensel belirtileri, depresyon ve iştah, depresyon belirtileri",
+  "kimin-hayalindeki-hayati-yasiyoruz": "Kendi hayatını yaşamak, beklentiler, anlamlı yaşam",
+  "terapiye-ihtiyacim-var": "Terapiye ne zaman gidilir, psikoterapi, terapiye ihtiyacım var",
+};
+
+/** The name a post's cover picture is listed under: its search words, or its title. */
+export function coverName(post: { slug: string; title: string }) {
+  return `${keywords[post.slug] ?? post.title} – kapak görseli`;
+}
