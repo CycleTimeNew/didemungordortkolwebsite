@@ -1,11 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { findCategory } from "@/lib/blog-categories";
 
 /**
  * Two jobs, each on its own paths:
  * - /blog/<slug>: answers 404 for a post that is not published. Pages stream,
  *   so a missing post found while rendering would still answer 200; the check
  *   has to happen here, before the page starts. Public pages stay static.
+ * - /blog/kategori/<slug>: the same for a category that does not exist.
+ * - /blog?q=...: marks blog searches as not for search results.
  * - /yonetim: keeps the admin session fresh.
  */
 export async function proxy(request: NextRequest) {
@@ -13,7 +16,10 @@ export async function proxy(request: NextRequest) {
   const key = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
   if (!url || !key) return NextResponse.next();
 
-  if (request.nextUrl.pathname.startsWith("/blog/")) return checkPost(request, url, key);
+  const { pathname } = request.nextUrl;
+  if (pathname === "/blog") return blogSearch(request);
+  if (pathname.startsWith("/blog/kategori/")) return checkCategory(request);
+  if (pathname.startsWith("/blog/")) return checkPost(request, url, key);
 
   let response = NextResponse.next({ request });
 
@@ -92,6 +98,23 @@ async function checkPost(request: NextRequest, url: string, key: string) {
   return notFound(request);
 }
 
+/*
+ * A search on the blog (/blog?q=...) shows the same page as /blog, whose
+ * canonical address is /blog; the header keeps each search's address out of
+ * search results while its links are still followed.
+ */
+function blogSearch(request: NextRequest) {
+  const response = NextResponse.next();
+  if (request.nextUrl.searchParams.has("q")) response.headers.set("X-Robots-Tag", "noindex, follow");
+  return response;
+}
+
+/** /blog/kategori/<slug>: 404 for anything but the eight categories. */
+function checkCategory(request: NextRequest) {
+  const slug = request.nextUrl.pathname.slice("/blog/kategori/".length);
+  return findCategory(slug) ? NextResponse.next() : notFound(request);
+}
+
 /** Shows the site's "not found" page with a 404 status; the address in the browser stays the same. */
 function notFound(request: NextRequest) {
   const target = request.nextUrl.clone();
@@ -101,5 +124,5 @@ function notFound(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/blog/:slug", "/yonetim", "/yonetim/:path*"],
+  matcher: ["/blog", "/blog/:slug", "/blog/kategori/:slug", "/yonetim", "/yonetim/:path*"],
 };

@@ -8,6 +8,8 @@ export type PostSummary = {
   excerpt: string;
   published_at: string;
   updated_at: string;
+  /** The category chosen in the panel, if any; see lib/blog-categories.ts. */
+  category: string | null;
 };
 
 export type Post = PostSummary & { content: string };
@@ -32,7 +34,7 @@ export async function getPublishedPosts(): Promise<PostSummary[]> {
   for (let from = 0; ; from += pageSize) {
     const { data, error } = await supabase
       .from("posts")
-      .select("slug, title, excerpt, published_at, updated_at")
+      .select("slug, title, excerpt, published_at, updated_at, category")
       .eq("published", true)
       .order("published_at", { ascending: false })
       // A second key keeps the order stable across pages when two posts share a date.
@@ -58,7 +60,7 @@ export async function getPublishedPost(slug: string): Promise<Post | null> {
 
   const { data, error } = await supabase
     .from("posts")
-    .select("slug, title, excerpt, content, published_at, updated_at")
+    .select("slug, title, excerpt, content, published_at, updated_at, category")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();

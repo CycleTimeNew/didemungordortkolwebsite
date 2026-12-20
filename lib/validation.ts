@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { categories, type CategorySlug } from "@/lib/blog-categories";
 
 export const serviceOptions = [
   { value: "yetiskin", label: "Yetişkin terapisi" },
@@ -65,5 +66,7 @@ export const postSchema = z.object({
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Adres yalnızca küçük harf, rakam ve tire içerebilir."),
   excerpt: z.string().trim().max(320, "Özet en fazla 320 karakter olabilir."),
   content: z.string().max(60000, "Yazı çok uzun."),
+  // Empty means the site chooses the category itself; see lib/blog-categories.ts.
+  category: z.enum(categories.map((category) => category.slug) as [CategorySlug, ...CategorySlug[]]).nullable(),
   published: z.boolean(),
 });

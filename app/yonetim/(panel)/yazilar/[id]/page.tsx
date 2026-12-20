@@ -16,7 +16,7 @@ async function EditPost({ params }: { params: Params }) {
   const { supabase } = await requireAdmin();
   if (!z.uuid().safeParse(id).success) notFound();
 
-  const { data } = await supabase.from("posts").select("id, title, slug, excerpt, content, published").eq("id", id).maybeSingle();
+  const { data } = await supabase.from("posts").select("id, title, slug, excerpt, content, category, published").eq("id", id).maybeSingle();
   if (!data) notFound();
   const post = data as PostFormValues & { id: string };
 

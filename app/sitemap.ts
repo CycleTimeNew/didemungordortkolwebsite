@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { clinicImages, clinicLeadImage, diplomaImage, portraitImage } from "@/lib/media";
+import { categories, postsInCategory } from "@/lib/blog-categories";
 import { getPublishedPosts } from "@/lib/posts";
 import { siteUrl } from "@/lib/site";
 
@@ -27,6 +28,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: page.priority,
       ...(page.pictures.length > 0 ? { images: page.pictures.map((picture) => `${siteUrl}${picture.path}`) } : {}),
     })),
+    // A category page changes when its newest post does.
+    ...categories.map((category) => {
+      const newest = postsInCategory(category.slug, posts)[0];
+      return {
+        url: `${siteUrl}/blog/kategori/${category.slug}`,
+        ...(newest ? { lastModified: newest.updated_at } : {}),
+        changeFrequency: "weekly" as const,
+        priority: 0.5,
+      };
+    }),
     ...posts.map((post) => ({
       url: `${siteUrl}/blog/${post.slug}`,
       lastModified: post.updated_at,

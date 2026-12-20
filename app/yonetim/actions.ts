@@ -76,7 +76,8 @@ export async function savePost(_previous: FormState, formData: FormData): Promis
   const excerpt = String(formData.get("excerpt") ?? "");
   const content = String(formData.get("content") ?? "");
   const published = formData.get("published") === "on";
-  const typed = { title, slug: rawSlug, excerpt, content, published: published ? "on" : "" };
+  const category = String(formData.get("category") ?? "");
+  const typed = { title, slug: rawSlug, excerpt, content, category, published: published ? "on" : "" };
 
   const parsed = postSchema.safeParse({
     id: rawId || undefined,
@@ -84,6 +85,7 @@ export async function savePost(_previous: FormState, formData: FormData): Promis
     slug: rawSlug || slugify(title),
     excerpt,
     content,
+    category: category || null,
     published,
   });
 

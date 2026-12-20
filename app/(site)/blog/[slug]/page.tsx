@@ -10,9 +10,10 @@ import { shareCard } from "@/lib/metadata";
 import { coverPath, coverShapes } from "@/lib/post-cover";
 import { postDescription } from "@/lib/post-descriptions";
 import { relatedPosts } from "@/lib/post-links";
+import { postCategory } from "@/lib/blog-categories";
 import { getPublishedPost, getPublishedPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
-import { postGraph } from "@/lib/structured-data";
+import { postGraph, categoryPath } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
 import { videoEmbed, videoForUrl, videoPage } from "@/lib/videos";
 
@@ -61,6 +62,7 @@ export default async function PostPage({ params }: PostPageProps) {
   const [post, posts, content] = await Promise.all([getPublishedPost(slug), getPublishedPosts(), getContent()]);
   if (!post) notFound();
   const related = relatedPosts(post.slug, posts);
+  const category = postCategory(post);
 
   return (
     <>
@@ -71,6 +73,10 @@ export default async function PostPage({ params }: PostPageProps) {
         <h1 className="display-xl mt-6 max-w-[22ch]">{post.title}</h1>
         <p className="mt-6 text-[0.95rem] text-ink-soft">
           <span translate="no">{site.name}</span>, <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+          <span aria-hidden="true"> · </span>
+          <Link href={categoryPath(category)} className="link-quiet">
+            {category.name}
+          </Link>
         </p>
       </header>
       <div className="shell pb-[clamp(3.5rem,8vw,6rem)] pt-[clamp(2.5rem,5vw,4rem)]">

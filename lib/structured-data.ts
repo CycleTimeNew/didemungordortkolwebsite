@@ -5,10 +5,10 @@ import { defaultTitle } from "@/lib/metadata";
 import { coverPath, coverShapes, type CoverShape } from "@/lib/post-cover";
 import { postDescription } from "@/lib/post-descriptions";
 import { faqFromMarkdown } from "@/lib/post-faq";
-import { subjects } from "@/lib/post-links";
+import { postCategory, type Category } from "@/lib/blog-categories";
 import { videoEmbed, videoPage, videosIn, videoThumbnail } from "@/lib/videos";
 import type { Content } from "@/lib/content-schema";
-import { approach, awards, copyrightYear, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
+import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
 /*
  * What search engines are told about the site, as one linked graph per page.
@@ -77,12 +77,12 @@ function pictureNode(picture: Picture): Node {
  * named as their creator.
  */
 const pictureRights = {
-  creditText: site.name,
-  copyrightNotice: `© ${copyrightYear} ${site.name}. Tüm hakları saklıdır.`,
+  creditText: `Klinik Psikolog ${site.name}`,
+  copyrightNotice: `© Klinik Psikolog ${site.name}`,
   copyrightHolder: ref(ids.person),
   creator: ref(ids.person),
   license: absoluteUrl("/gorsel-kullanim"),
-  acquireLicensePage: absoluteUrl("/iletisim"),
+  acquireLicensePage: absoluteUrl("/gorsel-kullanim"),
 };
 
 const practicePictures: Picture[] = [clinicLeadImage, ...clinicImages];
@@ -98,6 +98,12 @@ function websiteNode(content: Content): Node {
     inLanguage: language,
     publisher: ref(ids.practice),
     copyrightHolder: ref(ids.person),
+    // The blog's search box; see components/blog-search.tsx.
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${absoluteUrl("/blog")}?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 
@@ -372,7 +378,7 @@ export function listNode(name: string, items: readonly { title: string; text: st
   };
 }
 
-type PostFacts = { slug: string; title: string; excerpt: string; published_at: string; updated_at: string };
+type PostFacts = { slug: string; title: string; excerpt: string; published_at: string; updated_at: string; category?: string | null };
 
 /** A post's cover picture in the three shapes Google asks for, widest first; see lib/post-cover.tsx. */
 function coverNodes(post: Pick<PostFacts, "slug" | "title">): Node[] {
@@ -435,12 +441,12 @@ export function blogNode(posts: PostFacts[] = []): Node {
   };
 }
 
-/** The posts the blog page lists, in the order it shows them. */
-export function postListNode(posts: Pick<PostFacts, "slug" | "title">[]): Node {
+/** The posts a blog page lists, in the order it shows them: the whole blog, or one category. */
+export function postListNode(posts: Pick<PostFacts, "slug" | "title">[], { path = "/blog", name = "Blog yazıları" } = {}): Node {
   return {
     "@type": "ItemList",
-    "@id": `${absoluteUrl("/blog")}#yazilar`,
-    name: "Blog yazıları",
+    "@id": `${absoluteUrl(path)}#yazilar`,
+    name,
     numberOfItems: posts.length,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
     itemListElement: posts.map((post, index) => ({
@@ -452,10 +458,8 @@ export function postListNode(posts: Pick<PostFacts, "slug" | "title">[]): Node {
   };
 }
 
-/** The subject group a post belongs to on the site, or the blog's general subject. */
-function postSection(slug: string) {
-  return subjects.find((subject) => subject.slugs.includes(slug))?.title ?? "Psikoloji";
-}
+/** The address of a category's page. */
+export const categoryPath = (category: Pick<Category, "slug">) => `/blog/kategori/${category.slug}`;
 
 /** The questions a post answers in its "Sık Sorulan Sorular" section, as a FAQPage; none when it has no such section. */
 function faqNode(path: string, markdown: string): Node | undefined {
@@ -502,6 +506,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
   const faq = faqNode(path, post.content);
   // A date, as schema.org asks for lastReviewed.
   const reviewed = (post.updated_at || post.published_at).slice(0, 10);
+  const category = postCategory(post);
   return pageGraph(content, {
     path,
     title: post.title,
@@ -520,6 +525,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
     },
     trail: [
       { name: "Blog", path: "/blog" },
+      { name: category.name, path: categoryPath(category) },
       { name: post.title, path },
     ],
     mainEntity: ref(ids.article(path)),
@@ -538,7 +544,7 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
         image: covers.map((cover) => ref(cover["@id"] as string)),
         thumbnailUrl: absoluteUrl(coverPath(post.slug, "1x1")),
         inLanguage: language,
-        articleSection: postSection(post.slug),
+        articleSection: category.name,
         wordCount: post.content.split(/\s+/).filter(Boolean).length,
         mainEntityOfPage: ref(ids.page(path)),
         isPartOf: ref(ids.blog),

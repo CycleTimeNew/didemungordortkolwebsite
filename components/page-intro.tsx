@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Drift } from "@/components/motion/drift";
 import { HeroLine, HeroText } from "@/components/motion/hero-text";
 import { cn } from "@/lib/utils";
@@ -13,12 +13,15 @@ export function PageIntro({
   title,
   lead,
   crumb,
+  parents = [],
   children,
   className,
 }: {
   title: string;
   lead?: ReactNode;
   crumb?: string;
+  /** Pages between the home page and this one, such as the blog above a category. */
+  parents?: { name: string; href: string }[];
   children?: ReactNode;
   className?: string;
 }) {
@@ -39,6 +42,16 @@ export function PageIntro({
                 Ana Sayfa
               </Link>
             </li>
+            {parents.map((parent) => (
+              <Fragment key={parent.href}>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href={parent.href} className="link-quiet">
+                    {parent.name}
+                  </Link>
+                </li>
+              </Fragment>
+            ))}
             <li aria-hidden="true">/</li>
             <li aria-current="page">{crumb}</li>
           </ol>

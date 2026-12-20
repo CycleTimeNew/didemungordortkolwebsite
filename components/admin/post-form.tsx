@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { savePost } from "@/app/yonetim/actions";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { categories } from "@/lib/blog-categories";
 
 export type PostFormValues = {
   id?: string;
@@ -11,6 +12,7 @@ export type PostFormValues = {
   slug: string;
   excerpt: string;
   content: string;
+  category?: string | null;
   published: boolean;
 };
 
@@ -35,6 +37,7 @@ export function PostForm({ post }: { post?: PostFormValues }) {
     slug: typed?.slug ?? post?.slug ?? "",
     excerpt: typed?.excerpt ?? post?.excerpt ?? "",
     content: typed?.content ?? post?.content ?? "",
+    category: typed?.category ?? post?.category ?? "",
     published: typed ? typed.published === "on" : (post?.published ?? false),
   };
 
@@ -118,6 +121,31 @@ export function PostForm({ post }: { post?: PostFormValues }) {
           Markdown kullanabilirsiniz: ara başlık için satır başına ##, kalın için **metin**, liste için satır başına tire.
         </p>
         <FieldError id="content-hata" message={errors.content} />
+      </div>
+
+      <div>
+        <label htmlFor="category" className="text-[0.92rem] font-medium">
+          Kategori
+        </label>
+        <select
+          id="category"
+          name="category"
+          defaultValue={current.category}
+          aria-invalid={Boolean(errors.category)}
+          aria-describedby={errors.category ? "category-hata category-ipucu" : "category-ipucu"}
+          className={inputClass}
+        >
+          <option value="">Otomatik (sitenin seçtiği kategori)</option>
+          {categories.map((category) => (
+            <option key={category.slug} value={category.slug}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+        <p id="category-ipucu" className="mt-2 text-[0.88rem] text-ink-soft">
+          Yazının blogda hangi konu başlığı altında listeleneceği. Yazının adresi değişmez.
+        </p>
+        <FieldError id="category-hata" message={errors.category} />
       </div>
 
       <label className="flex items-start gap-3 text-[0.98rem]">
