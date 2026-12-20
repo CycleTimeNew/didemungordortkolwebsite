@@ -12,7 +12,14 @@ export type PostSummary = {
 
 export type Post = PostSummary & { content: string };
 
-/** Published posts, newest first. Cached and refreshed when a post changes. */
+/*
+ * The database returns at most this many rows per request (Supabase's
+ * max-rows setting), so the list is read in pages of this size until a short
+ * page shows that nothing is left.
+ */
+const pageSize = 1000;
+
+/** Every published post, newest first. Cached and refreshed when a post changes. */
 export async function getPublishedPosts(): Promise<PostSummary[]> {
   "use cache";
   cacheLife("hours");
@@ -21,18 +28,24 @@ export async function getPublishedPosts(): Promise<PostSummary[]> {
   const supabase = getPublicSupabase();
   if (!supabase) return [];
 
-  const { data, error } = await supabase
-    .from("posts")
-    .select("slug, title, excerpt, published_at, updated_at")
-    .eq("published", true)
-    .order("published_at", { ascending: false })
-    .limit(100);
+  const posts: PostSummary[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from("posts")
+      .select("slug, title, excerpt, published_at, updated_at")
+      .eq("published", true)
+      .order("published_at", { ascending: false })
+      // A second key keeps the order stable across pages when two posts share a date.
+      .order("slug", { ascending: true })
+      .range(from, from + pageSize - 1);
 
-  if (error) {
-    console.error("posts: list failed", error.message);
-    return [];
+    if (error) {
+      console.error("posts: list failed", error.message);
+      return [];
+    }
+    posts.push(...(data ?? []));
+    if (!data || data.length < pageSize) return posts;
   }
-  return data ?? [];
 }
 
 export async function getPublishedPost(slug: string): Promise<Post | null> {
