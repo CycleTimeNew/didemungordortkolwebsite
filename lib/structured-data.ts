@@ -24,7 +24,7 @@ import { approach, awards, copyrightYear, certificateIssuer, certificates, crede
 
 type Node = Record<string, unknown>;
 type Crumb = { name: string; path: string };
-type Picture = { path: string; alt: string; src?: StaticImageData; width?: number; height?: number };
+type Picture = { path: string; name: string; alt: string; src?: StaticImageData; width?: number; height?: number };
 
 const language = "tr-TR";
 
@@ -55,6 +55,7 @@ function pictureNode(picture: Picture): Node {
   return {
     "@type": "ImageObject",
     "@id": url,
+    name: picture.name,
     url,
     contentUrl: url,
     width: picture.src?.width ?? picture.width,
@@ -68,13 +69,15 @@ function pictureNode(picture: Picture): Node {
 /*
  * The credit and copyright line the site's footer shows, carried by every
  * picture of the site. The terms are written out on /gorsel-kullanim; using a
- * picture needs permission, which is asked for through the contact page. The photographs' creator is not named because the
- * site does not say who took them.
+ * picture needs permission, which is asked for through the contact page. The
+ * site owner confirmed that the photographs and the logo are hers, so she is
+ * named as their creator.
  */
 const pictureRights = {
   creditText: site.name,
   copyrightNotice: `© ${copyrightYear} ${site.name}. Tüm hakları saklıdır.`,
   copyrightHolder: ref(ids.person),
+  creator: ref(ids.person),
   license: absoluteUrl("/gorsel-kullanim"),
   acquireLicensePage: absoluteUrl("/iletisim"),
 };
@@ -364,14 +367,13 @@ function coverNodes(post: Pick<PostFacts, "slug" | "title">): Node[] {
     return {
       "@type": "ImageObject",
       "@id": url,
+      name: `${post.title} yazısının kapak görseli`,
       url,
       contentUrl: url,
       ...coverShapes[shape],
       caption: post.title,
       encodingFormat: "image/png",
       ...pictureRights,
-      // The site draws its covers itself, from the post's title.
-      creator: ref(ids.person),
     };
   });
 }
