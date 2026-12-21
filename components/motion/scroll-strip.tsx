@@ -23,7 +23,7 @@ export function ScrollStrip({ words }: { words: readonly string[] }) {
       >
         {row.map((word, index) => (
           <Fragment key={`${word}-${index}`}>
-            <span className={index % 2 === 0 ? "text-sage" : "text-forest/60"}>{word}</span>
+            <span className={index % 2 === 0 ? "text-sage-deep" : "text-forest/60"}>{word}</span>
             <span className="pebble inline-block size-[0.22em] shrink-0 bg-sand" />
           </Fragment>
         ))}

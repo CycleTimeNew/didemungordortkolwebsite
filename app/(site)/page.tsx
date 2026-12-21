@@ -132,17 +132,19 @@ export default async function HomePage() {
             </Link>
           </Reveal>
 
-          <Stagger as="dl" className="border-b border-ink/12 lg:col-span-5 lg:col-start-8">
+          {/* One <dl> per row: the animated wrappers (a hairline span and a motion div) may not sit
+              between a <dl> and its <dt>/<dd>, so each row is its own valid term/description group. */}
+          <Stagger className="border-b border-ink/12 lg:col-span-5 lg:col-start-8">
             {profile.map((row) => (
               <StaggerItem key={row.label} line="top">
-                <div className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[9rem_1fr]">
+                <dl className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[9rem_1fr]">
                   <dt className="text-[0.9rem] font-semibold text-forest">{row.label}</dt>
                   <dd className="space-y-1.5 text-[1rem] leading-snug">
                     {row.lines.map((line) => (
                       <p key={line}>{line}</p>
                     ))}
                   </dd>
-                </div>
+                </dl>
               </StaggerItem>
             ))}
           </Stagger>
