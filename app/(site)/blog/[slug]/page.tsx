@@ -26,11 +26,15 @@ type PostPageProps = { params: Promise<{ slug: string }> };
  */
 export async function generateStaticParams() {
   const posts = await getPublishedPosts();
+  // Cache Components refuses an empty list; a placeholder lets the build
+  // validate the route, and the page answers 404 for an unknown slug.
+  if (posts.length === 0) return [{ slug: "__placeholder__" }];
   return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "__placeholder__") return { title: "Yazı bulunamadı", robots: { index: false, follow: false } };
   const post = await getPublishedPost(slug);
   if (!post) return { title: "Yazı bulunamadı", robots: { index: false, follow: false } };
 
@@ -59,6 +63,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const [post, posts, content] = await Promise.all([getPublishedPost(slug), getPublishedPosts(), getContent()]);
   if (!post) notFound();
   const related = relatedPosts(post.slug, posts);
@@ -134,7 +139,7 @@ export default async function PostPage({ params }: PostPageProps) {
           </div>
         </section>
       ) : null}
-      <JsonLd data={postGraph(content, post)} />
+      <JsonLd data={postGraph(content, post, related)} />
       <RequestBand />
     </>
   );

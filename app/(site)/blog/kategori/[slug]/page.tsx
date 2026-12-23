@@ -9,7 +9,7 @@ import { categories, findCategory, postsInCategory } from "@/lib/blog-categories
 import { getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { getPublishedPosts } from "@/lib/posts";
-import { blogNode, categoryPath, entity, pageGraph, postListNode } from "@/lib/structured-data";
+import { absoluteUrl, categoryLinks, categoryPath, collectionGraph, entity } from "@/lib/structured-data";
 
 type CategoryPageProps = { params: Promise<{ slug: string }> };
 
@@ -44,19 +44,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <RequestBand />
       <JsonLd
-        data={pageGraph(content, {
+        data={collectionGraph(content, {
           path,
           title: `${category.name} | Blog`,
           description: category.description,
-          type: "CollectionPage",
           trail: [
             { name: "Blog", path: "/blog" },
             { name: category.name, path },
           ],
-          about: entity.blog,
-          mainEntity: postListNode(posts, { path, name: `${category.name} yazıları` }),
-          slim: true,
-          nodes: [blogNode()],
+          posts,
+          listName: `${category.name} yazıları`,
+          about: [{ "@type": "Thing", name: category.name, url: absoluteUrl(path) }, entity.blog],
+          related: [{ name: "Blog", path: "/blog" }, ...categoryLinks().filter((item) => item.path !== path)],
         })}
       />
     </>

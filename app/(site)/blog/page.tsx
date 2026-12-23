@@ -9,7 +9,7 @@ import { RequestBand } from "@/components/request-band";
 import { getContent } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/metadata";
-import { blogNode, entity, pageGraph, postListNode } from "@/lib/structured-data";
+import { categoryLinks, collectionGraph, entity } from "@/lib/structured-data";
 
 const page = {
   title: "Blog",
@@ -57,15 +57,13 @@ export default async function BlogPage() {
 
       <RequestBand />
       <JsonLd
-        data={pageGraph(content, {
+        data={collectionGraph(content, {
           ...page,
-          type: "CollectionPage",
           trail: [{ name: "Blog", path: page.path }],
+          posts,
+          listName: "Blog yazıları",
           about: entity.blog,
-          mainEntity: postListNode(posts),
-          slim: true,
-          // The list above names every post; each post page describes its own article.
-          nodes: [blogNode()],
+          related: posts.length > 0 ? categoryLinks() : [],
         })}
       />
     </>
