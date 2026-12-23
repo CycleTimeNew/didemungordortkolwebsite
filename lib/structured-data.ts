@@ -2,10 +2,19 @@ import type { StaticImageData } from "next/image";
 import { coverName } from "@/lib/post-keywords";
 import { clinicImages, clinicLeadImage, logoImage, portraitImage } from "@/lib/media";
 import { defaultTitle } from "@/lib/metadata";
-import { coverPath, coverShapes, type CoverShape } from "@/lib/post-cover";
+import { coverPath, coverShapes, type CoverShape } from "@/lib/cover-path";
 import { postDescription } from "@/lib/post-descriptions";
 import { faqFromMarkdown } from "@/lib/post-faq";
-import { postCategory, type Category } from "@/lib/blog-categories";
+import {
+  conditionsInTitle,
+  externalCitations,
+  internalPostLinks,
+  onlineSessionSentence,
+  postAbstract,
+  postHeadings,
+  timeRequired,
+} from "@/lib/post-jsonld";
+import { postCategory, categories, type Category } from "@/lib/blog-categories";
 import { videoEmbed, videoPage, videosIn, videoThumbnail } from "@/lib/videos";
 import type { Content } from "@/lib/content-schema";
 import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
@@ -46,6 +55,8 @@ const ids = {
   page: (path: string) => `${absoluteUrl(path)}#webpage`,
   breadcrumb: (path: string) => `${absoluteUrl(path)}#breadcrumb`,
   article: (path: string) => `${absoluteUrl(path)}#article`,
+  posts: (path: string) => `${absoluteUrl(path)}#yazilar`,
+  online: (path: string) => `${absoluteUrl(path)}#online-gorusme`,
   /** A picture is identified by its own address. */
   picture: (picture: Picture) => absoluteUrl(picture.path),
 };
@@ -445,7 +456,7 @@ export function blogNode(posts: PostFacts[] = []): Node {
 export function postListNode(posts: Pick<PostFacts, "slug" | "title">[], { path = "/blog", name = "Blog yazıları" } = {}): Node {
   return {
     "@type": "ItemList",
-    "@id": `${absoluteUrl(path)}#yazilar`,
+    "@id": ids.posts(path),
     name,
     numberOfItems: posts.length,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
@@ -454,12 +465,51 @@ export function postListNode(posts: Pick<PostFacts, "slug" | "title">[], { path 
       position: index + 1,
       url: absoluteUrl(`/blog/${post.slug}`),
       name: post.title,
+      item: absoluteUrl(`/blog/${post.slug}`),
     })),
   };
 }
 
+type CollectionInput = {
+  path: string;
+  title: string;
+  description: string;
+  trail: Crumb[];
+  posts: Pick<PostFacts, "slug" | "title">[];
+  listName: string;
+  about: unknown;
+  /** Other collection pages this page links to, such as the category list on /blog. */
+  related?: { name: string; path: string }[];
+};
+
+/** The blog index or a category page: a CollectionPage whose main entity is the visible post list. */
+export function collectionGraph(content: Content, { path, title, description, trail, posts, listName, about, related = [] }: CollectionInput): Node {
+  const list = posts.length > 0 ? postListNode(posts, { path, name: listName }) : undefined;
+  return pageGraph(content, {
+    path,
+    title,
+    description,
+    type: "CollectionPage",
+    trail,
+    about,
+    ...(list ? { mainEntity: ref(list["@id"] as string) } : {}),
+    slim: true,
+    pageFields: {
+      author: ref(ids.person),
+      publisher: ref(ids.practice),
+      ...(related.length > 0 ? { relatedLink: related.map((item) => absoluteUrl(item.path)) } : {}),
+    },
+    nodes: [blogNode(), ...(list ? [list] : [])],
+  });
+}
+
 /** The address of a category's page. */
 export const categoryPath = (category: Pick<Category, "slug">) => `/blog/kategori/${category.slug}`;
+
+/** Category pages the blog index links to, in the order the page shows them. */
+export function categoryLinks(): { name: string; path: string }[] {
+  return categories.map((category) => ({ name: category.name, path: categoryPath(category) }));
+}
 
 /** The questions a post answers in its "Sık Sorulan Sorular" section, as a FAQPage; none when it has no such section. */
 function faqNode(path: string, markdown: string): Node | undefined {
@@ -498,7 +548,65 @@ function videoNodes(markdown: string): Node[] {
   }));
 }
 
-export function postGraph(content: Content, post: PostFacts & { content: string }): Node {
+type RelatedPost = { slug: string; title: string };
+
+function aboutNodes(post: PostFacts, category: Category): Node[] {
+  const about: Node[] = [
+    { "@type": "Thing", name: category.name, url: absoluteUrl(categoryPath(category)) },
+    { "@type": "Thing", name: post.title },
+  ];
+  for (const name of conditionsInTitle(post.title)) {
+    about.push({ "@type": "MedicalCondition", name });
+  }
+  return about;
+}
+
+function mentionNodes(markdown: string, path: string): Node[] {
+  return internalPostLinks(markdown, path).map((link) => ({
+    "@type": "BlogPosting",
+    url: link.href,
+    headline: link.text,
+  }));
+}
+
+function citationNodes(markdown: string): Node[] {
+  return externalCitations(markdown).map((link) => ({
+    "@type": "WebPage",
+    url: link.href,
+    name: link.text,
+  }));
+}
+
+function keywordList(post: PostFacts, category: Category, markdown: string): string[] {
+  const words = [category.name, post.title, ...conditionsInTitle(post.title), ...postHeadings(markdown)];
+  return [...new Set(words.map((word) => word.trim()).filter(Boolean))];
+}
+
+function relatedUrls(path: string, markdown: string, related: RelatedPost[]): string[] {
+  const urls = [
+    ...related.map((item) => absoluteUrl(`/blog/${item.slug}`)),
+    ...internalPostLinks(markdown, path).map((link) => link.href),
+  ];
+  return [...new Set(urls)];
+}
+
+/** Online sessions, only on a post whose own text says she holds them. */
+function onlineServiceNode(path: string, sentence: string): Node {
+  return {
+    "@type": "Service",
+    "@id": ids.online(path),
+    name: /görüşme/i.test(sentence) ? "Online görüşme" : "Online terapi",
+    description: sentence,
+    url: absoluteUrl(path),
+    provider: ref(ids.person),
+    availableChannel: {
+      "@type": "ServiceChannel",
+      name: /görüşme/i.test(sentence) ? "Online görüşme" : "Online terapi",
+    },
+  };
+}
+
+export function postGraph(content: Content, post: PostFacts & { content: string }, related: RelatedPost[] = []): Node {
   const path = `/blog/${post.slug}`;
   const covers = coverNodes(post);
   const sources = sourceNodes(post.content);
@@ -507,12 +615,24 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
   // A date, as schema.org asks for lastReviewed.
   const reviewed = (post.updated_at || post.published_at).slice(0, 10);
   const category = postCategory(post);
+  const about = aboutNodes(post, category);
+  const mentions = mentionNodes(post.content, path);
+  const citations = citationNodes(post.content);
+  const keywords = keywordList(post, category, post.content);
+  const abstract = postAbstract(post.content);
+  const relatedLink = relatedUrls(path, post.content, related);
+  const online = onlineSessionSentence(post.content);
+  const onlineService = online ? onlineServiceNode(path, online) : undefined;
+  const articleMentions = [...mentions, ...(onlineService ? [ref(onlineService["@id"] as string)] : [])];
+
   return pageGraph(content, {
     path,
     title: post.title,
     description: postDescription(post),
     type: ["WebPage", "MedicalWebPage"],
     slim: true,
+    about,
+    ...(articleMentions.length > 0 ? { mentions: articleMentions } : {}),
     pageFields: {
       author: ref(ids.person),
       publisher: ref(ids.practice),
@@ -522,6 +642,8 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
       // The title and the opening paragraph of the post; see app/(site)/blog/[slug]/page.tsx.
       speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".prose-site > p:first-of-type"] },
       ...(faq ? { hasPart: ref(faq["@id"] as string) } : {}),
+      ...(relatedLink.length > 0 ? { relatedLink } : {}),
+      ...(citations.length > 0 ? { citation: citations.map((item) => item.url) } : {}),
     },
     trail: [
       { name: "Blog", path: "/blog" },
@@ -533,11 +655,13 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
       ...covers,
       ...films,
       ...(faq ? [faq] : []),
+      ...(onlineService ? [onlineService] : []),
       {
         "@type": "BlogPosting",
         "@id": ids.article(path),
         headline: post.title,
         ...(postDescription(post) ? { description: postDescription(post) } : {}),
+        ...(abstract ? { abstract } : {}),
         url: absoluteUrl(path),
         datePublished: post.published_at,
         dateModified: post.updated_at,
@@ -546,12 +670,18 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
         inLanguage: language,
         articleSection: category.name,
         wordCount: post.content.split(/\s+/).filter(Boolean).length,
+        timeRequired: timeRequired(post.content),
         mainEntityOfPage: ref(ids.page(path)),
         isPartOf: ref(ids.blog),
         author: ref(ids.person),
         publisher: ref(ids.practice),
         copyrightHolder: ref(ids.person),
         copyrightYear: new Date(post.published_at).getFullYear(),
+        isAccessibleForFree: true,
+        about,
+        ...(keywords.length > 0 ? { keywords } : {}),
+        ...(articleMentions.length > 0 ? { mentions: articleMentions } : {}),
+        ...(citations.length > 0 ? { citation: citations } : {}),
         ...(sources.length > 0 ? { isBasedOn: sources } : {}),
         ...(films.length > 0 ? { video: films.map((film) => ref(film["@id"] as string)) } : {}),
       },

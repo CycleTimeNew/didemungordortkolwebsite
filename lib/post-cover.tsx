@@ -3,7 +3,10 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { psiPath } from "@/components/brand-mark";
+import { coverShapes, type CoverShape } from "@/lib/cover-path";
 import { site } from "@/lib/site";
+
+export { coverPath, coverShapes, isCoverShape, type CoverShape } from "@/lib/cover-path";
 
 /*
  * The cover picture of a blog post: its title on the site's cream paper,
@@ -11,19 +14,6 @@ import { site } from "@/lib/site";
  * it in three shapes (Google asks for 16:9, 4:3 and 1:1), and the 16:9 one is
  * the post's share card.
  */
-
-export const coverShapes = {
-  "16x9": { width: 1200, height: 675 },
-  "4x3": { width: 1200, height: 900 },
-  "1x1": { width: 1200, height: 1200 },
-} as const;
-
-export type CoverShape = keyof typeof coverShapes;
-
-export const isCoverShape = (value: string): value is CoverShape => value in coverShapes;
-
-/** The address of a post's cover, relative to the site. */
-export const coverPath = (slug: string, shape: CoverShape) => `/blog/${slug}/kapak/${shape}`;
 
 const fontFile = (name: string) => readFile(join(process.cwd(), "assets/fonts", name));
 
