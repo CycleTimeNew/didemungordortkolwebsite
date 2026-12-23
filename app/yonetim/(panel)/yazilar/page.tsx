@@ -3,25 +3,20 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/admin";
+import { listAdminPosts } from "@/lib/admin-posts";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Blog yazıları" };
 
-type PostRow = { id: string; slug: string; title: string; published: boolean; published_at: string | null; updated_at: string };
-
 async function Posts() {
   const { supabase } = await requireAdmin();
-  const { data, error } = await supabase
-    .from("posts")
-    .select("id, slug, title, published, published_at, updated_at")
-    .order("updated_at", { ascending: false })
-    .limit(200);
+  const { data, error } = await listAdminPosts(supabase);
 
   if (error) {
     return <p className="text-danger">Yazılar yüklenemedi. Sayfayı yenileyin; sorun sürerse birkaç dakika sonra yeniden deneyin.</p>;
   }
 
-  const posts = (data ?? []) as PostRow[];
+  const posts = data ?? [];
   if (posts.length === 0) {
     return <p className="max-w-[36rem] text-ink-soft">Henüz yazı yok. İlk yazınızı eklediğinizde burada ve sitedeki Blog sayfasında görünür.</p>;
   }
