@@ -10,6 +10,7 @@ const clinicPictures = [clinicLeadImage, ...clinicImages];
 const pages = [
   { path: "", priority: 1, pictures: [portraitImage, ...clinicPictures] },
   { path: "/hakkimda", priority: 0.9, pictures: [portraitImage, diplomaImage] },
+  { path: "/uskudar-psikolog", priority: 0.9, pictures: [portraitImage, clinicLeadImage, ...clinicImages] },
   { path: "/calisma-alanlarim", priority: 0.9, pictures: [] },
   { path: "/terapi-yaklasimim", priority: 0.8, pictures: [] },
   { path: "/randevu", priority: 0.8, pictures: [] },

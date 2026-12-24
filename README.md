@@ -11,6 +11,7 @@ Next.js (App Router), React, TypeScript, Tailwind CSS ve Motion ile yazıldı; V
 | --- | --- |
 | `/` | Ana sayfa |
 | `/hakkimda` | Özgeçmiş, eğitim, deneyim, sertifikalar |
+| `/uskudar-psikolog` | Üsküdar’daki klinik, ilk görüşme, ulaşım, saatler ve randevu |
 | `/calisma-alanlarim` | Yetişkin ve çift terapisi, çalışılan konular |
 | `/terapi-yaklasimim` | Bilişsel Davranışçı Terapi ve süreç |
 | `/blog`, `/blog/[slug]` | Yazılar (veritabanından) |
