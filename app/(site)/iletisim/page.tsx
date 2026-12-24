@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContactList, SocialList } from "@/components/contact-list";
 import { DirectionsLinks } from "@/components/directions-links";
 import { JsonLd } from "@/components/json-ld";
@@ -47,6 +48,13 @@ export default async function ContactPage() {
                 {address.district} / {address.city}
               </address>
               <DirectionsLinks className="mt-6" />
+              <p className="mt-6 text-[0.95rem] text-ink-soft">
+                Kliniğe geliş, ilk görüşme ve sık sorulanlar için{" "}
+                <Link href="/uskudar-psikolog" className="link-quiet font-medium text-ink">
+                  Üsküdar’da psikolog
+                </Link>{" "}
+                sayfasına bakabilirsiniz.
+              </p>
             </div>
 
             <div>
