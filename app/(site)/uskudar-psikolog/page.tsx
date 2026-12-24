@@ -85,7 +85,7 @@ export default async function UskudarPsychologistPage() {
             </p>
             <p className="text-ink-soft">
               Üsküdar’da psikolog ararken çoğu kişi önce unvanı, çalışılan yaş grubunu ve kliniğe düzenli gidip gelemeyeceğini merak
-              eder. Bu sayfa o sorulara kısa ve açık yanıt vermek için duruyor. Eğitimimi ve mesleki geçmişimi{" "}
+              eder. Aşağıda bunları kendi çalışmam üzerinden yazdım. Eğitimimi ve mesleki geçmişimi{" "}
               <Link href="/hakkimda" className="link-quiet font-medium text-ink">
                 Hakkımda
               </Link>{" "}
@@ -141,8 +141,11 @@ export default async function UskudarPsychologistPage() {
               ihtiyaca göre planlarız.
             </p>
             <p>
-              Özel bir hazırlık gerekmez. Aklınızdaki soruları yazıp gelmeniz yeterlidir. Sürecin sonraki adımları ana sayfadaki
-              çalışma özetinde ve terapi yaklaşımı sayfasında duruyor.
+              Özel bir hazırlık gerekmez. Aklınızdaki soruları yazıp gelmeniz yeterlidir. Sonraki adımları{" "}
+              <Link href="/terapi-yaklasimim" className="link-quiet font-medium text-ink">
+                Terapi Yaklaşımım
+              </Link>{" "}
+              sayfasında okuyabilirsiniz.
             </p>
           </div>
         </div>
