@@ -29,7 +29,7 @@ export default async function PrivacyPage() {
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell">
           <div className="prose-site">
-            <p className="text-[0.95rem] text-ink-soft">Son güncelleme: 11 Aralık 2026</p>
+            <p className="text-[0.95rem] text-ink-soft">Son güncelleme: 30 Aralık 2026</p>
 
             <h2>Veri sorumlusu</h2>
             <p>
@@ -50,7 +50,15 @@ export default async function PrivacyPage() {
             <p>
               İletişim sayfasındaki harita Google tarafından sunulur ve yalnızca “Haritayı göster” düğmesine bastığınızda yüklenir. Harita
               yüklendiğinde tarayıcınız Google’a bağlanır; Google bu sırada IP adresiniz gibi teknik verileri işleyebilir ve çerez
-              kullanabilir. Düğmeye basmadığınız sürece Google ile bir bağlantı kurulmaz.
+              kullanabilir. Düğmeye basmadığınız sürece harita için Google ile bir bağlantı kurulmaz.
+            </p>
+            <p>
+              Sitedeki videolar, bir Google hizmeti olan YouTube tarafından sunulur ve YouTube’un gizliliği artırılmış oynatıcısıyla
+              (youtube-nocookie.com) gösterilir. Blog yazılarındaki videolar yalnızca “Videoyu oynat” düğmesine bastığınızda yüklenir.{" "}
+              <Link href="/video/soz-istanbulda-mevsimsel-depresyon">Söz İstanbul’da programının video sayfasında</Link> ise oynatıcı,
+              siz bir düğmeye basmadan, sayfa açılırken yüklenir. Oynatıcı yüklendiğinde tarayıcınız YouTube’a ve Google’a bağlanır; IP
+              adresiniz ve tarayıcı bilginiz gibi teknik veriler, sunucuları yurt dışında bulunabilen bu hizmete iletilir. Google bu
+              verileri kendi gizlilik politikasına göre işleyebilir ve cihazınızda çerez veya benzeri kayıtlar kullanabilir.
             </p>
 
             <h2>Randevu talebi formu</h2>

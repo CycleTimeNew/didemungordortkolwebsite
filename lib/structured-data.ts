@@ -15,7 +15,7 @@ import {
   timeRequired,
 } from "@/lib/post-jsonld";
 import { postCategory, categories, type Category } from "@/lib/blog-categories";
-import { videoEmbed, videoPage, videosIn, videoThumbnail } from "@/lib/videos";
+import { videoEmbed, videoPage, videosIn, videoThumbnail, type Video } from "@/lib/videos";
 import type { Content } from "@/lib/content-schema";
 import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
@@ -530,9 +530,12 @@ function faqNode(path: string, markdown: string): Node | undefined {
   };
 }
 
-/** One blog post: the page, its place in the blog and the article itself. */
-function videoNodes(markdown: string): Node[] {
-  return videosIn(markdown).map((video) => ({
+/**
+ * One video. There is no `contentUrl`: it must be the address of the video
+ * file itself, and YouTube offers none; `embedUrl` is the player's address.
+ */
+function videoNode(video: Video): Node {
+  return {
     "@type": "VideoObject",
     "@id": `${videoPage(video)}#video`,
     name: video.name,
@@ -540,12 +543,19 @@ function videoNodes(markdown: string): Node[] {
     thumbnailUrl: videoThumbnail(video),
     uploadDate: video.uploadDate,
     duration: video.duration,
-    contentUrl: videoPage(video),
     embedUrl: videoEmbed(video),
     inLanguage: language,
     actor: ref(ids.person),
     publisher: { "@type": "Organization", name: video.channel },
-  }));
+  };
+}
+
+type WatchPageInput = { path: string; title: string; description: string; trail: Crumb[]; video: Video };
+
+/** A page about one video: that video is its main entity and the only one it describes. */
+export function watchPageGraph(content: Content, { video, ...page }: WatchPageInput): Node {
+  const film = videoNode(video);
+  return pageGraph(content, { ...page, slim: true, mainEntity: ref(film["@id"] as string), nodes: [film] });
 }
 
 type RelatedPost = { slug: string; title: string };
@@ -606,11 +616,12 @@ function onlineServiceNode(path: string, sentence: string): Node {
   };
 }
 
+/** One blog post: the page, its place in the blog and the article itself. */
 export function postGraph(content: Content, post: PostFacts & { content: string }, related: RelatedPost[] = []): Node {
   const path = `/blog/${post.slug}`;
   const covers = coverNodes(post);
   const sources = sourceNodes(post.content);
-  const films = videoNodes(post.content);
+  const films = videosIn(post.content).map(videoNode);
   const faq = faqNode(path, post.content);
   // A date, as schema.org asks for lastReviewed.
   const reviewed = (post.updated_at || post.published_at).slice(0, 10);

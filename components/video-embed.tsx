@@ -1,9 +1,10 @@
 "use client";
 
 import { Play } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { buttonClasses } from "@/components/ui/button";
-import type { Video } from "@/lib/videos";
+import { videoLength, type Video } from "@/lib/videos";
 
 /**
  * A YouTube video inside a post. Like the map, the player is not requested
@@ -18,9 +19,6 @@ export function VideoEmbed({ video, embedUrl, pageUrl }: { video: Video; embedUr
   useEffect(() => {
     if (shown) frame.current?.focus();
   }, [shown]);
-
-  const minutes = video.duration.match(/(\d+)M/)?.[1] ?? "0";
-  const seconds = (video.duration.match(/(\d+)S/)?.[1] ?? "0").padStart(2, "0");
 
   return (
     <figure className="my-10">
@@ -40,7 +38,7 @@ export function VideoEmbed({ video, embedUrl, pageUrl }: { video: Video; embedUr
             <span aria-hidden="true" className="pebble pointer-events-none absolute -right-16 -top-20 aspect-[5/6] w-[15rem] bg-sand/70" />
             <p className="relative max-w-[30ch] font-display text-[clamp(1.25rem,2.2vw,1.75rem)] leading-tight">{video.name}</p>
             <p className="relative mt-1.5 text-[0.9rem] text-ink-soft">
-              {video.channel}, {minutes}:{seconds}
+              {video.channel}, {videoLength(video)}
             </p>
             <button type="button" onClick={() => setShown(true)} className={buttonClasses({ size: "lg", className: "relative mt-6" })}>
               <Play aria-hidden="true" className="size-4" strokeWidth={1.75} />
@@ -52,7 +50,12 @@ export function VideoEmbed({ video, embedUrl, pageUrl }: { video: Video; embedUr
           </div>
         )}
       </div>
-      <figcaption className="mt-3 text-[0.9rem] text-ink-soft">
+      <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.9rem] text-ink-soft">
+        {video.watchPath ? (
+          <Link href={video.watchPath} className="link-quiet">
+            Videonun sayfasını açın
+          </Link>
+        ) : null}
         <a href={pageUrl} target="_blank" rel="noopener noreferrer" className="link-quiet">
           YouTube’da izleyin
         </a>

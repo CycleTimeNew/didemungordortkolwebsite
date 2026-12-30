@@ -16,6 +16,7 @@ Next.js (App Router), React, TypeScript, Tailwind CSS ve Motion ile yazıldı; V
 | `/blog`, `/blog/[slug]` | Yazılar (veritabanından) |
 | `/iletisim` | Telefon, WhatsApp, e-posta, adres, saatler |
 | `/randevu` | Randevu talebi |
+| `/video/soz-istanbulda-mevsimsel-depresyon` | Söz İstanbul'da kaydının izleme sayfası; oynatıcı sayfayla birlikte yüklenir |
 | `/kvkk` | Gizlilik ve KVKK aydınlatma metni |
 | `/yonetim` | Yönetim paneli: talepler, blog yazıları ve site metinleri (girişle) |
 
