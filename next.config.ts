@@ -6,8 +6,9 @@ const isDev = process.env.NODE_ENV === "development";
  * Content Security Policy without nonces, so every public page stays
  * prerendered. Fonts and images are self-hosted and every Supabase and Resend
  * call is made on the server. The third-party frames are Google's map on the
- * contact page and YouTube's player in posts with a video; each is only
- * requested after the visitor presses its button.
+ * contact page and YouTube's player in posts with a video, each only requested
+ * after the visitor presses its button, and YouTube's player on a video's own
+ * page (/video/...), which loads with the page.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",

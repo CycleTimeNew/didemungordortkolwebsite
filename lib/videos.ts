@@ -12,6 +12,8 @@ export type Video = {
   uploadDate: string;
   /** ISO 8601 duration. */
   duration: string;
+  /** The page on this site that is about this video alone, if it has one. */
+  watchPath?: string;
 };
 
 export const videos: Video[] = [
@@ -31,6 +33,7 @@ export const videos: Video[] = [
     channel: "Söz İstanbulda Sağlık",
     uploadDate: "2017-09-29T14:00:41Z",
     duration: "PT26M5S",
+    watchPath: "/video/soz-istanbulda-mevsimsel-depresyon",
   },
 ];
 
@@ -51,6 +54,13 @@ export function videosIn(markdown: string): Video[] {
     if (video && !found.includes(video)) found.push(video);
   }
   return found;
+}
+
+/** "PT26M5S" -> "26:05". */
+export function videoLength(video: Video): string {
+  const minutes = video.duration.match(/(\d+)M/)?.[1] ?? "0";
+  const seconds = (video.duration.match(/(\d+)S/)?.[1] ?? "0").padStart(2, "0");
+  return `${minutes}:${seconds}`;
 }
 
 export const videoPage = (video: Video) => `https://www.youtube.com/watch?v=${video.id}`;
