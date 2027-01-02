@@ -135,7 +135,7 @@ export default async function AboutPage() {
       <JsonLd
         data={pageGraph(content, {
           ...page,
-          type: "ProfilePage",
+          type: ["ProfilePage", "AboutPage"],
           trail: [{ name: "Hakkımda", path: page.path }],
           mainEntity: entity.person,
           picture: portraitImage,

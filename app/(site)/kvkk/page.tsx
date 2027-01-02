@@ -55,8 +55,7 @@ export default async function PrivacyPage() {
             <p>
               Sitedeki videolar, bir Google hizmeti olan YouTube tarafından sunulur ve YouTube’un gizliliği artırılmış oynatıcısıyla
               (youtube-nocookie.com) gösterilir. Blog yazılarındaki videolar yalnızca “Videoyu oynat” düğmesine bastığınızda yüklenir.{" "}
-              <Link href="/video/soz-istanbulda-mevsimsel-depresyon">Söz İstanbul’da programının video sayfasında</Link> ise oynatıcı,
-              siz bir düğmeye basmadan, sayfa açılırken yüklenir. Oynatıcı yüklendiğinde tarayıcınız YouTube’a ve Google’a bağlanır; IP
+              <Link href="/video">Video sayfalarında</Link> ise oynatıcı, siz bir düğmeye basmadan, sayfa açılırken yüklenir. Oynatıcı yüklendiğinde tarayıcınız YouTube’a ve Google’a bağlanır; IP
               adresiniz ve tarayıcı bilginiz gibi teknik veriler, sunucuları yurt dışında bulunabilen bu hizmete iletilir. Google bu
               verileri kendi gizlilik politikasına göre işleyebilir ve cihazınızda çerez veya benzeri kayıtlar kullanabilir.
             </p>
