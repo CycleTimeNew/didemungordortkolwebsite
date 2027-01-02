@@ -44,6 +44,7 @@ export async function GET() {
     "## Sayfalar",
     `- [Ana Sayfa](${siteUrl}/)`,
     `- [Hakkımda](${siteUrl}/hakkimda): eğitim, klinik deneyim ve sertifikalar`,
+    `- [Üsküdar Psikolog](${siteUrl}/uskudar-psikolog): klinik, ilk görüşme, ulaşım, saatler ve randevu`,
     `- [Çalışma Alanlarım](${siteUrl}/calisma-alanlarim): yetişkin terapisi, çift terapisi ve çalışılan konular`,
     `- [Terapi Yaklaşımım](${siteUrl}/terapi-yaklasimim): Bilişsel Davranışçı Terapi ve sürecin adımları`,
     `- [Blog](${siteUrl}/blog)`,

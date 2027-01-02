@@ -70,9 +70,12 @@ export default async function HomePage() {
         <div className="shell grid items-center gap-x-12 gap-y-12 pb-[clamp(2.25rem,min(3.6vw,5.5svh),3.25rem)] pt-[clamp(1.5rem,min(3.6vw,5.5svh),3.25rem)] lg:grid-cols-12">
           <HeroText className="lg:col-span-7">
             <HeroLine>
-              <h1 className="display-hero">{home.headline}</h1>
+              <h1 className="display-hero">Üsküdar’da Klinik Psikolog Didem Üngör Dörtkol</h1>
             </HeroLine>
-            <HeroLine className="mt-5 flex items-center gap-4 sm:gap-6 lg:mt-7 lg:block">
+            <HeroLine className="mt-5 lg:mt-7">
+              <p className="max-w-[38rem] font-display text-[clamp(1.45rem,2.5vw,2.05rem)] leading-[1.28]">{home.headline}</p>
+            </HeroLine>
+            <HeroLine className="mt-5 flex items-center gap-4 sm:gap-6 lg:mt-6 lg:block">
               {/* On a phone the portrait sits beside the sentence that names her, so both fit on the first screen. */}
               <div className="leaf relative aspect-[4/5] w-[36%] max-w-[11rem] shrink-0 overflow-hidden bg-sand-soft lg:hidden">
                 <Image
@@ -129,6 +132,9 @@ export default async function HomePage() {
             </p>
             <Link href="/hakkimda" className="link-quiet mt-8 inline-block py-2 font-medium">
               Özgeçmişimin tamamını okuyun
+            </Link>
+            <Link href="/uskudar-psikolog" className="link-quiet mt-2 block py-2 font-medium">
+              Üsküdar’daki klinik ve görüşmeler
             </Link>
           </Reveal>
 

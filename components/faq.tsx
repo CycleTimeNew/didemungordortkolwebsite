@@ -2,8 +2,8 @@ import { Plus } from "lucide-react";
 import { getContent } from "@/lib/content";
 
 /** Questions as native disclosure elements: keyboard and screen-reader friendly without script. */
-export async function Faq() {
-  const { faqs } = await getContent();
+export async function Faq({ items }: { items?: readonly { question: string; answer: string }[] }) {
+  const faqs = items ?? (await getContent()).faqs;
   return (
     <div className="border-t border-ink/12">
       {faqs.map((item) => (

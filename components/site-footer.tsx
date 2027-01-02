@@ -34,6 +34,11 @@ export async function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link href="/uskudar-psikolog" className="text-cream/75 transition-colors duration-300 hover:text-cream">
+                Üsküdar Psikolog
+              </Link>
+            </li>
+            <li>
               <Link href="/randevu" className="text-cream/75 transition-colors duration-300 hover:text-cream">
                 Randevu Talebi
               </Link>
