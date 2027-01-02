@@ -35,11 +35,10 @@ export const mapsPlace = {
 } as const;
 
 /**
- * The title search engines are given for her and for the practice. The
- * pages themselves say "Klinik Psikolog"; this wording was asked for in the
- * structured data only.
+ * The title search engines are given for her and for the practice. It matches
+ * the title the pages themselves show.
  */
-export const schemaTitle = "Uzman Klinik Psikolog";
+export const schemaTitle = site.role;
 
 /** What every contact button says. The WhatsApp icon beside it names the channel. */
 export const contactLabel = "Randevu ve Bilgi Talebi";

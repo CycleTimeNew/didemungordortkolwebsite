@@ -16,6 +16,7 @@ import {
 } from "@/lib/post-jsonld";
 import { postCategory, categories, type Category } from "@/lib/blog-categories";
 import { videoEmbed, videoPage, videosIn, videoThumbnail, type Video } from "@/lib/videos";
+import type { GlossaryTerm } from "@/lib/glossary";
 import type { Content } from "@/lib/content-schema";
 import { approach, awards, certificateIssuer, certificates, credentials, mapsPlace, schemaTitle, serviceKinds, site, siteUrl, trainings, universities } from "@/lib/site";
 
@@ -51,6 +52,9 @@ const ids = {
   person: `${siteUrl}/#didem-ungor-dortkol`,
   approach: `${siteUrl}/terapi-yaklasimim#bdt`,
   blog: `${siteUrl}/blog#blog`,
+  glossary: `${siteUrl}/sozluk#sozluk`,
+  videos: `${siteUrl}/video#videolar`,
+  term: (slug: string) => `${siteUrl}/sozluk#${slug}`,
   service: (slug: string) => `${siteUrl}/calisma-alanlarim#${slug}`,
   page: (path: string) => `${absoluteUrl(path)}#webpage`,
   breadcrumb: (path: string) => `${absoluteUrl(path)}#breadcrumb`,
@@ -121,7 +125,7 @@ function websiteNode(content: Content): Node {
 function practiceNode(content: Content): Node {
   const { contact, hours, areas } = content;
   return {
-    "@type": ["MedicalBusiness", "ProfessionalService", "Organization"],
+    "@type": ["MedicalClinic", "MedicalBusiness", "ProfessionalService", "Organization"],
     "@id": ids.practice,
     name: `${schemaTitle} ${site.name}`,
     alternateName: `${site.role} ${site.name}`,
@@ -558,6 +562,99 @@ export function watchPageGraph(content: Content, { video, ...page }: WatchPageIn
   return pageGraph(content, { ...page, slim: true, mainEntity: ref(film["@id"] as string), nodes: [film] });
 }
 
+/** The videos listed on /video, in the order the page shows them. */
+export function videoListNode(items: Video[]): Node {
+  return {
+    "@type": "ItemList",
+    "@id": ids.videos,
+    name: "Videolar",
+    numberOfItems: items.length,
+    itemListElement: items.map((video, index) => {
+      const href = video.watchPath ? absoluteUrl(video.watchPath) : videoPage(video);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        url: href,
+        name: video.name,
+        item: href,
+      };
+    }),
+  };
+}
+
+/** The videos index: a CollectionPage whose main entity is the visible list. */
+export function videosGraph(content: Content, items: Video[]): Node {
+  const list = videoListNode(items);
+  return pageGraph(content, {
+    path: "/video",
+    title: "Videolar",
+    description: "Didem Üngör Dörtkol’un televizyon programlarında yer aldığı kayıtlar.",
+    type: "CollectionPage",
+    trail: [{ name: "Videolar", path: "/video" }],
+    about: entity.person,
+    mainEntity: ref(list["@id"] as string),
+    slim: true,
+    nodes: [list, ...items.map(videoNode)],
+  });
+}
+
+function definedTermNode(term: GlossaryTerm): Node {
+  return {
+    "@type": "DefinedTerm",
+    "@id": ids.term(term.slug),
+    name: term.name,
+    description: term.definition,
+    url: ids.term(term.slug),
+    inDefinedTermSet: ref(ids.glossary),
+  };
+}
+
+/** The psychology glossary: a DefinedTermSet whose terms are the definitions the page shows. */
+export function glossaryGraph(content: Content, terms: GlossaryTerm[]): Node {
+  const path = "/sozluk";
+  const termNodes = terms.map(definedTermNode);
+  const set: Node = {
+    "@type": "DefinedTermSet",
+    "@id": ids.glossary,
+    name: "Psikoloji sözlüğü",
+    description: "Sitedeki yazılarda geçen psikoloji kavramlarının kısa tanımları.",
+    url: absoluteUrl(path),
+    inLanguage: language,
+    hasDefinedTerm: termNodes.map((node) => ref(node["@id"] as string)),
+  };
+  const list: Node = {
+    "@type": "ItemList",
+    "@id": `${absoluteUrl(path)}#terimler`,
+    name: "Sözlük maddeleri",
+    numberOfItems: terms.length,
+    itemListElement: terms.map((term, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: term.name,
+      url: ids.term(term.slug),
+      item: ids.term(term.slug),
+    })),
+  };
+
+  return pageGraph(content, {
+    path,
+    title: "Psikoloji Sözlüğü",
+    description: "Sitedeki yazılarda geçen psikoloji kavramlarının kısa tanımları. Genel bilgilendirme içindir; tanı koymaz.",
+    type: ["CollectionPage", "LearningResource"],
+    trail: [{ name: "Psikoloji Sözlüğü", path }],
+    about: entity.person,
+    mainEntity: ref(ids.glossary),
+    slim: true,
+    pageFields: {
+      author: ref(ids.person),
+      publisher: ref(ids.practice),
+      learningResourceType: "Sözlük",
+      educationalUse: "bilgilendirme",
+    },
+    nodes: [set, list, ...termNodes],
+  });
+}
+
 type RelatedPost = { slug: string; title: string };
 
 function aboutNodes(post: PostFacts, category: Category): Node[] {
@@ -668,9 +765,12 @@ export function postGraph(content: Content, post: PostFacts & { content: string 
       ...(faq ? [faq] : []),
       ...(onlineService ? [onlineService] : []),
       {
-        "@type": "BlogPosting",
+        "@type": ["BlogPosting", "LearningResource"],
         "@id": ids.article(path),
         headline: post.title,
+        learningResourceType: "Blog yazısı",
+        educationalUse: "bilgilendirme",
+        teaches: category.name,
         ...(postDescription(post) ? { description: postDescription(post) } : {}),
         ...(abstract ? { abstract } : {}),
         url: absoluteUrl(path),

@@ -37,4 +37,12 @@ describe("video JSON-LD", () => {
   it("writes a video's length as minutes and seconds", () => {
     assert.deepEqual(videos.map(videoLength), ["1:59", "26:05"]);
   });
+
+  it("gives every listed video its own watch page and never calls her Uzman", () => {
+    assert.deepEqual(
+      videos.map((video) => video.watchPath),
+      ["/video/kanal-b-mevsimsel-depresyon", "/video/soz-istanbulda-mevsimsel-depresyon"],
+    );
+    assert.equal(videos.some((video) => /Uzman/.test(video.description)), false);
+  });
 });

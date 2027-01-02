@@ -38,6 +38,16 @@ export async function SiteFooter() {
                 Randevu Talebi
               </Link>
             </li>
+            <li>
+              <Link href="/sozluk" className="text-cream/75 transition-colors duration-300 hover:text-cream">
+                Psikoloji Sözlüğü
+              </Link>
+            </li>
+            <li>
+              <Link href="/video" className="text-cream/75 transition-colors duration-300 hover:text-cream">
+                Videolar
+              </Link>
+            </li>
           </ul>
         </nav>
 

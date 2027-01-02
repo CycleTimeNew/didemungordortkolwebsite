@@ -47,6 +47,8 @@ export async function GET() {
     `- [Çalışma Alanlarım](${siteUrl}/calisma-alanlarim): yetişkin terapisi, çift terapisi ve çalışılan konular`,
     `- [Terapi Yaklaşımım](${siteUrl}/terapi-yaklasimim): Bilişsel Davranışçı Terapi ve sürecin adımları`,
     `- [Blog](${siteUrl}/blog)`,
+    `- [Psikoloji Sözlüğü](${siteUrl}/sozluk): sitedeki yazılarda geçen kavramların kısa tanımları`,
+    `- [Videolar](${siteUrl}/video): televizyon programı kayıtları`,
     `- [Randevu Talebi](${siteUrl}/randevu)`,
     `- [İletişim](${siteUrl}/iletisim)`,
     `- [Gizlilik ve KVKK aydınlatma metni](${siteUrl}/kvkk)`,

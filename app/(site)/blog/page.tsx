@@ -24,7 +24,15 @@ export default async function BlogPage() {
 
   return (
     <>
-      <PageIntro crumb="Blog" title="Blog" lead="Psikoloji ve terapi süreci üzerine yazılar." />
+      <PageIntro crumb="Blog" title="Blog" lead="Psikoloji ve terapi süreci üzerine yazılar.">
+        <p className="text-[0.95rem] text-ink-soft">
+          Kavramların kısa tanımları için{" "}
+          <Link href="/sozluk" className="link-quiet text-ink">
+            psikoloji sözlüğüne
+          </Link>{" "}
+          bakabilirsiniz.
+        </p>
+      </PageIntro>
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]">
         <div className="shell">

@@ -14,9 +14,12 @@ Next.js (App Router), React, TypeScript, Tailwind CSS ve Motion ile yazıldı; V
 | `/calisma-alanlarim` | Yetişkin ve çift terapisi, çalışılan konular |
 | `/terapi-yaklasimim` | Bilişsel Davranışçı Terapi ve süreç |
 | `/blog`, `/blog/[slug]` | Yazılar (veritabanından) |
+| `/sozluk` | Psikoloji sözlüğü: yazılardaki kavramların kısa tanımları |
 | `/iletisim` | Telefon, WhatsApp, e-posta, adres, saatler |
 | `/randevu` | Randevu talebi |
+| `/video` | Televizyon kayıtlarının listesi |
 | `/video/soz-istanbulda-mevsimsel-depresyon` | Söz İstanbul'da kaydının izleme sayfası; oynatıcı sayfayla birlikte yüklenir |
+| `/video/kanal-b-mevsimsel-depresyon` | Kanal B kaydının izleme sayfası; oynatıcı sayfayla birlikte yüklenir |
 | `/kvkk` | Gizlilik ve KVKK aydınlatma metni |
 | `/yonetim` | Yönetim paneli: talepler, blog yazıları ve site metinleri (girişle) |
 

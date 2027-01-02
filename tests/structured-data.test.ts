@@ -8,7 +8,9 @@ import {
   statesOnlineSessions,
 } from "../lib/post-jsonld";
 import { serializeJsonLd } from "../lib/serialize-json-ld";
-import { collectionGraph, entity, pageGraph, postGraph } from "../lib/structured-data";
+import { glossaryTerms } from "../lib/glossary";
+import { collectionGraph, entity, glossaryGraph, pageGraph, postGraph, videosGraph } from "../lib/structured-data";
+import { videos } from "../lib/videos";
 import {
   abroadPost,
   austriaPost,
@@ -161,6 +163,44 @@ describe("post JSON-LD", () => {
       assert.ok(article[key], key);
     }
     assert.equal((article.image as unknown[]).length, 3);
+    assert.ok(Array.isArray(article["@type"]) && (article["@type"] as string[]).includes("LearningResource"));
+    assert.equal(article.learningResourceType, "Blog yazısı");
+  });
+
+  it("never uses the title Uzman in JSON-LD", () => {
+    const pages = [
+      pageGraph(content, { path: "/", about: entity.practice, fullPerson: true }),
+      postGraph(content, selfWorthPost, related),
+      glossaryGraph(content, glossaryTerms),
+      videosGraph(content, videos),
+    ];
+    for (const data of pages) {
+      assert.equal(/Uzman/.test(JSON.stringify(data)), false);
+    }
+    assert.equal(nodeOf(pages[0], "Person")!.jobTitle, "Klinik Psikolog");
+    assert.ok((nodeOf(pages[0], "MedicalClinic")!["@type"] as string[]).includes("MedicalBusiness"));
+  });
+});
+
+describe("glossary and videos JSON-LD", () => {
+  it("marks each visible glossary definition as a DefinedTerm", () => {
+    const data = glossaryGraph(content, glossaryTerms);
+    const set = nodeOf(data, "DefinedTermSet")!;
+    const terms = graphOf(data).filter((node) => node["@type"] === "DefinedTerm");
+    assert.equal(terms.length, glossaryTerms.length);
+    assert.equal((set.hasDefinedTerm as unknown[]).length, glossaryTerms.length);
+    assert.equal(terms[0].name, glossaryTerms[0].name);
+    assert.equal(terms[0].description, glossaryTerms[0].definition);
+    assert.ok(nodeOf(data, "LearningResource"));
+    JSON.parse(serializeJsonLd(data));
+  });
+
+  it("lists both videos on the videos index as VideoObjects", () => {
+    const data = videosGraph(content, videos);
+    const films = graphOf(data).filter((node) => node["@type"] === "VideoObject");
+    assert.equal(films.length, 2);
+    assert.equal(nodeOf(data, "CollectionPage")!.mainEntity && (nodeOf(data, "ItemList")!.numberOfItems as number), 2);
+    JSON.parse(serializeJsonLd(data));
   });
 });
 

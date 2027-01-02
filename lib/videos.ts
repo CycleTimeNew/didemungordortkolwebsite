@@ -20,16 +20,17 @@ export const videos: Video[] = [
   {
     id: "K-b7l_TfZEc",
     name: "Mevsimsel Depresyon, Kanal B",
-    description: "Kanal B haberinde Uzman Psikolog Didem Üngör Dörtkol, mevsim geçişlerinde artan depresyonu anlatıyor.",
+    description: "Kanal B haberinde Klinik Psikolog Didem Üngör Dörtkol, mevsim geçişlerinde artan depresyonu anlatıyor.",
     channel: "Fatih Selim Dörtkol",
     uploadDate: "2017-10-16T19:07:17Z",
     duration: "PT1M59S",
+    watchPath: "/video/kanal-b-mevsimsel-depresyon",
   },
   {
     id: "A_SX1ROaz8U",
     name: "Söz İstanbul'da: Didem Üngör Dörtkol ile mevsimsel depresyon",
     description:
-      "Söz İstanbul'da programında Uzman Psikolog Didem Üngör Dörtkol; mevsimsel depresyonu, depresyonun belirtilerini, tanı yöntemlerini ve tedavi sürecini anlatıyor.",
+      "Söz İstanbul'da programında Klinik Psikolog Didem Üngör Dörtkol; mevsimsel depresyonu, depresyonun belirtilerini, tanı yöntemlerini ve tedavi sürecini anlatıyor.",
     channel: "Söz İstanbulda Sağlık",
     uploadDate: "2017-09-29T14:00:41Z",
     duration: "PT26M5S",
